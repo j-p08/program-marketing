@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn your GED in Portland</title>
+<meta name="claude:search" content="A one-page website about preparing for the GED with Portland Community College. Explains why a GED helps, what classes offer, four steps to get started and common cost questions. Turquoise, navy and white poster look with an open door and a mountain view. A landing page for a student class project.">
+<meta name="description" content="How Portland Community College can help you prepare for the GED, what it costs and how to get started. A student class project.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<style>
+/* Colors used across the page. Change them here. */
+:root {
+  color-scheme: light;
+  --turquoise: #008EAA; /* PCC Turquoise: main color */
+  --white: #FAFAFA;     /* Glacier White: main color */
+  --navy: #003865;      /* Panther Navy: supporting color */
+  --gray: #595959;      /* Rain Gray: supporting color */
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--gray);
+  font: 17px/1.55 Outfit, "Trebuchet MS", Arial, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+h2, h3, dt, main a, main strong { color: var(--navy); }
+p { max-width: 62ch; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* Each section is a full-width band with its content centered. */
+section, header, footer { padding: clamp(44px, 6vw, 84px) max(5vw, 18px); }
+.wrap { max-width: 1160px; margin: 0 auto; }
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+}
+main .button { color: var(--white); }
+.button:hover { background: var(--white); color: var(--navy); }
+
+/* Top of the page */
+.note { background: var(--navy); color: var(--white); text-align: center; font-size: 15px; padding: 8px 18px; }
+.note p { max-width: none; }
+header { background: var(--turquoise); color: var(--white); padding-bottom: 0; padding-top: clamp(32px, 4vw, 56px); }
+header .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
+.intro { align-self: center; padding-bottom: 48px; }
+.intro p { font-size: 24px; line-height: 1.4; margin: 20px 0 30px; max-width: 30ch; } /* large, so white is readable on turquoise */
+header a:focus-visible { outline-color: var(--white); }
+header svg { display: block; width: 100%; max-height: 560px; }
+
+/* Why earn a GED */
+.why .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; align-items: center; }
+.why p { margin-top: 18px; }
+.bar { background: var(--gray); color: var(--white); padding: 14px 18px; border-radius: 6px; margin-top: 6px; }
+.bar b { font-size: 34px; line-height: 1; }
+.bar.more { background: var(--turquoise); width: 100%; }
+.bar.less { width: 79.7%; margin-bottom: 20px; } /* 770 is 79.7% of 966 */
+.small { font-size: 15px; }
+
+/* What PCC offers */
+.offer { background: var(--navy); color: var(--white); }
+.offer h2, .offer h3, .offer a { color: var(--white); }
+.offer a:focus-visible { outline-color: var(--white); }
+.offer ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; margin-top: 36px; }
+.offer li { border-top: 3px solid var(--turquoise); padding-top: 16px; }
+.offer li p { margin-top: 6px; }
+
+/* Steps */
+.steps ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 36px 0; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center;
+  width: 56px; height: 56px; margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--turquoise); color: var(--white);
+  font-size: 26px; font-weight: 700;
+}
+.steps li p { margin-top: 6px; }
+
+/* Common questions */
+.questions { padding-top: 0; }
+.questions dl { margin-top: 32px; }
+.questions div.q { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px 48px; padding: 26px 0; border-top: 2px solid var(--turquoise); }
+.questions dt { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.questions dd strong { display: block; color: var(--turquoise); font-size: 28px; line-height: 1.15; margin-bottom: 8px; }
+
+/* Last call to action and footer */
+.last { background: var(--turquoise); text-align: center; }
+.last h2 { color: var(--white); }
+.last .button { margin-top: 26px; }
+.last a:focus-visible { outline-color: var(--white); }
+footer { background: var(--navy); color: var(--white); padding-block: 32px; font-size: 15px; }
+footer p { max-width: 80ch; }
+
+/* Phones and small screens */
+@media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) {
+  header .wrap, .why .wrap, .offer ul, .questions div.q { grid-template-columns: 1fr; }
+  .intro { padding-bottom: 0; }
+  header svg { max-height: 380px; }
+}
+@media (max-width: 520px) {
+  .steps ol { grid-template-columns: 1fr; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
+  .steps li::before { grid-row: span 2; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="note"><p>Student class project. Not an official Portland Community College page.</p></div>
+
+<header>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Your GED® can open the door to a better job or college.</h1>
+      <p>Portland Community College can help you get ready for the test, in person or online.</p>
+      <a class="button" href="https://www.pcc.edu/ged/">Visit PCC's GED page</a>
+    </div>
+
+    <!-- Drawing: an open door with a mountain view behind it -->
+    <svg viewBox="0 0 560 560" role="img" aria-label="An open door with the sun, a mountain and a path beyond it">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc6d4"/><stop offset=".75" stop-color="#FAFAFA"/></linearGradient>
+        <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFA"/><stop offset="1" stop-color="#FAFAFA"/></linearGradient>
+        <clipPath id="opening"><rect x="190" y="40" width="250" height="440"/></clipPath>
+      </defs>
+      <!-- light on the floor -->
+      <path d="M190 480H440L540 560H110Z" fill="#FAFAFA"/>
+      <!-- door frame -->
+      <path d="M172 480V22H458V480H440V40H190V480Z" fill="#FAFAFA"/>
+      <path d="M440 40H458V480H440Z" fill="#c9d3d9"/>
+      <!-- view through the door -->
+      <g clip-path="url(#opening)">
+        <rect x="190" y="40" width="250" height="440" fill="url(#sky)"/>
+        <circle cx="368" cy="226" r="42" fill="#FAFAFA"/>
+        <path d="M150 340L262 172Q272 160 283 173L410 340Z" fill="#003865"/>
+        <path d="M262 172Q272 160 283 173L312 212L294 206L281 224L268 204L250 214L236 211Z" fill="#fff"/>
+        <path d="M283 173L410 340H300L281 224L294 206L312 212Z" fill="#595959" opacity=".55"/>
+        <path d="M190 330Q260 292 330 322T440 306V400H190Z" fill="#4fb0c2"/>
+        <path d="M190 372Q290 326 440 366V480H190Z" fill="#008EAA"/>
+        <path d="M322 350C292 372 352 392 310 420C284 438 236 456 222 480H408C404 448 356 440 362 416C370 390 318 374 334 350Z" fill="url(#path)"/>
+      </g>
+      <!-- the door itself, swung open -->
+      <path d="M190 40L64 2V538L190 480Z" fill="#003865"/>
+      <path d="M64 2L52 6V534L64 538Z" fill="#002747"/>
+      <path d="M170 74L88 52V240L170 244ZM170 278L88 280V492L170 448Z" fill="#0b4a7c"/>
+      <circle cx="82" cy="262" r="9" fill="#FAFAFA"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="why">
+  <div class="wrap">
+    <div>
+      <h2>Why earn a GED?</h2>
+      <p>Many jobs and college programs ask for a high school diploma or a GED. If you left school without a diploma, a GED gives you another way forward.</p>
+      <p>More education often goes with higher pay.</p>
+    </div>
+    <div>
+      <h3>Typical weekly pay for full-time U.S. workers in 2025</h3>
+      <p>With a high school diploma</p>
+      <div class="bar more"><b>$966</b></div>
+      <p>Without one</p>
+      <div class="bar less"><b>$770</b></div>
+      <p class="small">National figures for people 25 and older, from the <a href="https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm">U.S. Bureau of Labor Statistics</a>. Your own results will depend on your job and experience.</p>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <h2>What PCC offers</h2>
+    <ul>
+      <li><h3>Classes that cover the test</h3><p>Build your skills in reading, writing, math, social studies and science.</p></li>
+      <li><h3>Two ways to learn</h3><p>Take classes in person or online.</p></li>
+      <li><h3>Help with costs</h3><p>You may qualify for a class fee waiver. Free practice tests and free official GED tests may also be available.</p></li>
+      <li><h3>Support for what comes next</h3><p>Students who finish their GED through PCC can apply for a $1,500 scholarship toward PCC credit classes. A limited number are available each year. <a href="https://www.pcc.edu/ged/pcc-ged-completer-scholarship/">Eligibility rules</a> apply.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>How to get started</h2>
+    <ol>
+      <li><h3>Apply to PCC</h3><p>Fill out the <a href="https://connect.pcc.edu/portal/app_login">online application</a>. Spring term applications are due March 17.</p></li>
+      <li><h3>Take the placement tests</h3><p>The CASAS reading and math tests show which classes fit you. Take them <a href="https://www.pcc.edu/testing/casas-placement-testing/">on campus</a> or remotely. The remote tests need a Windows computer.</p></li>
+      <li><h3>Go to an intake session</h3><p>You'll meet your Adult Ed Navigator, learn about your class options and ask about a fee waiver. Check <a href="https://www.pcc.edu/ged/">PCC's GED page</a> for the next dates.</p></li>
+      <li><h3>Register and pay</h3><p>Your navigator helps you sign up. Payment is due when you register.</p></li>
+    </ol>
+    <p><strong>Questions?</strong> Call PCC at <a href="tel:+19717226255">971-722-6255</a> or email <a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>.</p>
+  </div>
+</section>
+
+<section class="questions">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <dl>
+      <div class="q"><dt>How much do classes cost?</dt><dd><strong>$37 to $158</strong><p>Some classes also need a textbook, which costs extra. PCC's class schedule lists the cost of each class.</p></dd></div>
+      <div class="q"><dt>Can I get a fee waiver?</dt><dd><strong>You may qualify</strong><p>For example, you may qualify if you receive SNAP or DHS assistance. Ask at your intake session. You need to apply again each term.</p></dd></div>
+      <div class="q"><dt>How much do the GED tests cost?</dt><dd><strong>$44 each, or $176 for all four</strong><p>This is the price in Oregon. You pay for the tests separately from your classes. Once you start class, ask your instructor if you qualify for free tests.</p></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap">
+    <h2>Ready to take the first step?</h2>
+    <a class="button" href="https://www.pcc.edu/ged/">Visit PCC's GED page</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Student class project. Not an official Portland Community College page. Details were checked in December 2026 and may change, so please confirm them with PCC. GED® is a registered trademark of the American Council on Education.</p>
+  </div>
+</footer>
+
+</body>
+</html>

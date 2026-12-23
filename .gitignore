@@ -1,0 +1,43 @@
+# Files listed here are skipped by Git and are not uploaded to GitHub.
+
+# Secrets, passwords, and API keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*secret*
+*password*
+*credential*
+*api_key*
+*api-key*
+*apikey*
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Temporary files made by the computer or apps
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+tmp/
+temp/
+node_modules/
+
+# Large files (videos, zipped folders, design files)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+*.dmg
+*.psd
+*.ai

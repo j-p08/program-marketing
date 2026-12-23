@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+## Project
+- Name: program-marketing
+- What it does: Creates a marketing campaign for the PCC Adult Education and GED prep program.
+- Who it is for: Adults 18 to 40 who don't have a high school diploma and want a better job or a path to higher education.
+
+## How to work with me
+- I am a beginner. Explain what you do in simple words.
+- Work in small steps and tell me what you changed after each step.
+- Ask me before installing any new package or tool.
+- Ask me before deleting any file.
+
+## Safety rules
+- Never use real personal data, passwords, or API keys in the code. Use fake sample data.
+- Never share or upload anything outside this folder without asking me.
+
+## Tech choices
+Web page: one HTML file with CSS inside it. HTML holds the words, and CSS controls the look.
+Putting it online: GitHub Pages, which is free for public projects.
+Colors: PCC Turquoise #008EAA, Glacier White #FAFAFA, Panther Navy #003865, and Rain Gray #595959.
+Flyer: a PDF.
+Backup plan: Google Sites, if GitHub is too hard to use.
