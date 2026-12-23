@@ -10,6 +10,7 @@
 - Work in small steps and tell me what you changed after each step.
 - Ask me before installing any new package or tool.
 - Ask me before deleting any file.
+- After finishing each task, make a commit with a short, clear message that says what changed. Upload it to GitHub at the end of each session. Never commit secrets, passwords, or API keys.
 
 ## Safety rules
 - Never use real personal data, passwords, or API keys in the code. Use fake sample data.
