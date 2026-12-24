@@ -2,7 +2,7 @@
 
 ## Current task
 
-None yet.
+None yet. The team design is done (see TEAM.md). Next step: the Planner writes work/tasks.md.
 
 ## Tries used (out of 3)
 
