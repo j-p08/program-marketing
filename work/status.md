@@ -2,7 +2,9 @@
 
 ## Current task
 
-None yet. The team design is done (see TEAM.md). Next step: the Planner writes work/tasks.md.
+Task 1: Make sure every fact on the page is right. Not started yet.
+
+The Planner wrote seven tasks in work/tasks.md. The team lead checked them against SPEC.md, and every must-have has a task.
 
 ## Tries used (out of 3)
 
