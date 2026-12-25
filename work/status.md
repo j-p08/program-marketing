@@ -2,19 +2,21 @@
 
 ## Current task
 
-Task 1: Make sure every fact on the page is right. Not started yet.
+Task 1: Check every fact on the page. Not started yet.
+
+The plan in work/tasks.md was approved on December 25, 2026.
 
 The Planner wrote seven tasks in work/tasks.md. The team lead checked them against SPEC.md, and every must-have has a task.
 
 The Planner is now set up as a subagent in .claude/agents/planner.md. It rewrote work/tasks.md in the new format on December 25, 2026. The plan still has seven tasks.
 
-## Tries used (out of 3)
+## Tries used
 
-0
+0 out of 3
 
 ## Waiting for my approval
 
-Nothing right now. The plan in work/tasks.md was approved on December 25, 2026.
+Nothing right now.
 
 ## Open questions
 
