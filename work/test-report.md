@@ -1,47 +1,48 @@
 # Test report
 
-- **Task:** 1. Check every fact on the page
-- **Try:** 2 out of 3
+- **Task:** 2. Check the page's links, look, and phone layout
+- **Try:** 1 out of 3 (counted again after the user's decisions)
 - **Date:** December 26, 2026
 - **Answer:** Pass
-- **Reason:** Both problems from try 1 are fixed, and every fact on the page matches its source. The pay figures rest on the user's own check of the BLS website, not on mine.
+- **Reason:** Every Done means point is a Yes, and no "Never" rule is broken. The BLS link rests on the user's own check, not mine.
 
 ## Checks
 
 | Done means point | Result | What I saw |
 |---|---|---|
-| 1. Every PCC fact matches PCC's website | **Yes** | I opened PCC's pages again and compared them with the whole current page. Everything matches. See "PCC facts" below. |
-| 2. Every other fact matches a trusted source: GED test price | **Yes** | GED.com's Oregon page and PCC's testing page both say $44 per subject. PCC says there are four subjects, and 4 x $44 = $176. GED.com also says you pay for the test online when you schedule it. |
-| 2. Every other fact matches a trusted source: pay figures | **Yes, checked by the user.** I could not check it myself. | The Bureau of Labor Statistics (BLS) website blocked automated requests on try 1, so I did not try again. The team lead reports that the user compared $966, $770, 2025, full-time, and age 25 and older with the BLS page and answered "Numbers match" on December 26, 2026. |
-| 3. Build notes list each fact with its source link and date | **Yes** | The missing row, "You pay for the tests separately from your classes", is there with two sources that support it. I found a source for every other fact on the page. The notes give December 26, 2026 as the date for all of them. |
-| 4. Any fact without a source is removed | **Yes** | The SNAP and DHS sentence is gone from `index.html`. I found no fact on the page without a source. |
+| 1. All five page parts are there | **Yes** | Headline and pitch; "What PCC offers" with "Help with costs"; four numbered steps; the "Visit PCC's GED page" button at the top and bottom; three cost questions. |
+| 2. Every web link opens the right page, and the phone and email links are right | **Yes** | I opened four of the five web addresses today, and each was the right page. The user checked the fifth (BLS). The phone and email match PCC's GED page. See "Links" below. |
+| 3. At 375 pixels wide, text is readable, nothing is cut off, no sideways scrolling | **Yes** | Chrome reported a true width of 375, and the content was also 375 wide. That stayed true with the page's `overflow-x: clip` rule turned off. The page did not scroll sideways, and no text or box crossed the edge. The smallest text is 15px. I looked at the whole page from top to bottom and saw nothing cut off or overlapping. |
+| 4. Main colors are the four in `SPEC.md`, and text is easy to read | **Yes** | All four color codes match, and the text and backgrounds use only those four. Navy with white is 11.47 to 1, and gray with white is 6.71. Turquoise with white is 3.69, which is enough because it is used only for text 24px or larger. The door drawing adds a few other shades. |
+| 5. The page is one HTML file with its CSS inside it | **Yes** | `index.html` is the only page file, and all its CSS is inside it. The Google font link is gone. While loading, the page requested only `index.html` itself, and nothing from any other site. |
+| 6. Says it is a student project, no PCC logo, no form | **Yes** | The student project note is at the top and bottom. The only picture is the door drawing. There are no forms, input boxes, image files, or scripts. |
 
-### Fixes from try 1
+### The new font
 
-1. **SNAP and DHS sentence:** fixed. The words no longer appear in `index.html`. In the build notes they appear only in the record of what changed. I found no mention of them on PCC's GED, online classes, scholarship, CASAS, or testing pages.
-2. **Missing source row:** fixed.
+- This computer now shows all the text I sampled in Trebuchet MS.
+- I looked at the whole page at 1280 pixels wide (computer size). Nothing was cut off or out of place.
+- Some devices may not have Trebuchet MS, so I also tried Arial, the next font in the list. Nothing crossed the edge at 375 or 1280, and the whole page looked fine at 375.
+- In Trebuchet MS, nothing crossed the edge at 320 or 768 pixels either.
 
-### PCC facts
+### Links
 
-| Fact on the page | Result | What PCC says |
+| Link | Result | What opened |
 |---|---|---|
-| Classes cost $37 to $158 | Yes | GED page and online classes page |
-| Fees run from $60 to $190 per term, depending on schedule | Yes | GED page |
-| Some classes need a textbook | Yes | GED page |
-| The class schedule lists the cost of each class | Yes | GED page. I also opened one winter class, ABE 0787, and it shows its fee. |
-| You may qualify for a fee waiver; ask at intake; apply each term | Yes | GED page |
-| Free practice tests and official tests may be available; ask your instructor when you start class | Yes | Online classes page |
-| Scholarship: up to $1,500, credit classes, limited number, rules apply | Yes | Scholarship page: up to $1,500 over two terms, up to 16 a year |
-| Apply online; spring applications in by March 17 | Yes | GED page. Its "Apply now" link goes to the same address as ours. No year is given. |
-| CASAS reading and math tests, on campus or remote, Windows computer | Yes | GED page and CASAS page |
-| The tests show which classes fit you | Yes | ABE 0787 recommends certain CASAS scores |
-| Intake session, navigator, class options, help registering, pay when you register | Yes | GED page |
-| 971-722-6255 and ged-group@pcc.edu | Yes | GED page. The phone and email links use the same number and address. |
-| Class subjects; in person or online; who accepts a GED; trademark | Yes | GED page |
+| https://www.pcc.edu/ged/ (used three times) | Yes | "Adult Education & GED Test Prep at PCC" |
+| https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | Yes | "PCC GED Completer scholarship" |
+| https://connect.pcc.edu/portal/app_login | Yes | "Panther Portal Login Page". PCC's GED page links to the same address. |
+| https://www.pcc.edu/testing/casas-placement-testing/ | Yes | "CASAS placement testing" |
+| https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm | Yes, checked by the user | On December 26, 2026, the user was asked to click it and say whether it opens the BLS page with the pay numbers. The user answered, "Yes, it opens". BLS blocks our automated requests, so I did not open it. |
+| Phone 971-722-6255 | Yes | Same number as PCC's GED page. I did not call it. |
+| Email ged-group@pcc.edu | Yes | Same address as PCC's GED page. I did not send an email. |
+
+### Words and facts
+
+No words or facts changed since the last commit. Everything from `<body>` down is identical. The only two changes are the removed Google font link and "Outfit" removed from the font list.
 
 ### "Never" rules
 
-I found no PCC logo, form, password, API key, or private personal information in the page or build notes. The phone and email are PCC's public contacts. I found no invented facts.
+I found no PCC logo, passwords, API keys, or private personal information.
 
 ## What to fix
 
@@ -49,15 +50,12 @@ Nothing
 
 ## Needs a person
 
-- Decide whether to keep both class price ranges. This is question 4 in `work/status.md`. Both match PCC's website, so it is a choice about clarity, not a mistake, and it does not block this pass. If the wording changes, that part needs to be checked again.
+Nothing
 
 ## Other notes
 
 These did not affect the answer.
 
-- **Application page could confuse readers.** PCC's application page says the process is different for "Community Education/non-credit" courses and asks those students not to apply there. PCC also calls Adult Education a non-credit program. But PCC's GED page sends GED students to this same application, so our link is right. A reader who is unsure can call PCC.
-- The large price, "$37 to $158", is the lower of PCC's two ranges. Someone who reads only the large text could expect to pay less than they will.
-- The scholarship is only for people who finished their GED within the last year. The page links to the rules but does not say this.
-- PCC has not posted new intake dates. The last one listed was December 9. The page sends people there for "the next dates".
-- PCC is closed December 19, 2026 through January 3, 2027. Applications sent during that time are processed starting January 4.
-- The March 17 date will need an update after spring sign-ups.
+- I tested in Chrome on a computer, not on a real phone or in Safari.
+- On a phone, the answer "$44 each, or $176 for all four" leaves the word "four" alone on a second line. It is still easy to read.
+- Whether to keep both class price ranges is still an open question for the user in `work/status.md`. It is not part of this task.

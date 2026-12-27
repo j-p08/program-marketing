@@ -77,3 +77,96 @@ Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.ht
 - **Intake dates.** Every session listed on PCC's GED page has passed (the last was December 9). Our page sends people there for the next dates, which PCC has not posted yet.
 - **Winter break.** PCC's application page says PCC is closed December 19, 2026 through January 3, 2027. Applications sent then are processed from January 4. Our page does not mention this.
 - **March 17.** PCC does not give the year. This date will go out of date after spring sign-ups.
+
+## Task 2: Check the page's links, look, and phone layout (new try 1, after the user's decisions)
+
+**Files changed:** `index.html` (font only), `work/build-notes.md`, and this task's status in `work/tasks.md`.
+
+**Date checked:** December 26, 2026
+
+### The user's answers (December 26, 2026)
+
+The Tester answered Escalate on the first try 1, because two points needed the user. The user decided, and the tries went back to 0.
+
+1. **Pay figures link:** the user clicked "U.S. Bureau of Labor Statistics" on the page and said it opens the BLS page with the pay numbers. The user checked this, not an agent.
+2. **Google font:** the user said not to load it, and to remove it.
+
+### What changed in `index.html`, and why
+
+The page no longer contacts Google for its font. It uses a font already on the visitor's device.
+
+- Removed line 9: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">`
+- Old: `font: 17px/1.55 Outfit, "Trebuchet MS", Arial, sans-serif;`
+- New: `font: 17px/1.55 "Trebuchet MS", Arial, sans-serif;`
+
+No words, facts, colors, or layout rules changed. I recorded every request Chrome made while loading the page, and the only one was for `index.html` itself.
+
+### Results
+
+| Done means point | Result | How I checked and what I saw |
+|---|---|---|
+| All five page parts are there | Pass | Read the page code and screenshots. Headline and pitch at the top; "What PCC offers" with "Help with costs"; four steps; "Visit PCC's GED page" button at the top and bottom; three cost questions. |
+| Every link works | Pass | See "Links" below. The user checked the BLS link. I checked the others on the first try 1, and they have not changed. |
+| Works at 375 pixels wide | Pass | See "Layout with the new font" below. |
+| Main colors and easy-to-read text | Pass | The main colors are the four in `SPEC.md`. See "Contrast" below. The door drawing also uses a few lighter and darker shades. |
+| One HTML file with its CSS inside it | Pass | All of the CSS is inside `index.html`, and nothing is loaded from another site. |
+| Student project, no logo, no form | Pass | The student project note is at the top and bottom. The page has no image files, forms, input boxes, or scripts. The only picture is the door drawing. |
+
+### Layout with the new font
+
+I set the width inside Chrome, and the page reported the same width back each time. This computer used Trebuchet MS for all the text.
+
+| Width | Content width | Result |
+|---|---|---|
+| 375 | 375 | Pass |
+| 320 | 320 | Pass |
+| 1280 | 1280 | Pass |
+
+At each width, I looked at screenshots from top to bottom. Nothing was cut off or overlapping, no text or box went past the edge, and the page did not scroll sideways. The content width was the same with the `overflow-x: clip` rule turned off, so that rule is not hiding a problem. The smallest text is 15px.
+
+Some devices, such as many Android phones, may not have Trebuchet MS. I measured all three widths again in Arial, the next font in the list, and nothing went past the edge. I did not look at the Arial screenshots.
+
+At 375, the answer "$44 each, or $176 for all four" leaves "four" alone on a second line. The Tester saw the same thing before the font change. It is easy to read, so I left it.
+
+### Links
+
+On the first try 1, I opened each web link except BLS with `curl` and read the page title, not just the status code. The links have not changed, so I did not open them again.
+
+| Link on the page | What opened |
+|---|---|
+| https://www.pcc.edu/ged/ (used three times) | "Adult Education & GED Test Prep at PCC" |
+| https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | "PCC GED Completer scholarship", with the scholarship rules |
+| https://connect.pcc.edu/portal/app_login | "Panther Portal Login Page", where people apply for admission. PCC's GED page links to the same address. |
+| https://www.pcc.edu/testing/casas-placement-testing/ | "CASAS placement testing", with drop-in times on campus |
+| https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm | The BLS page with the pay numbers. Checked by the user, not by an agent, because BLS blocks our automated requests. |
+| `tel:+19717226255` | Matches 971-722-6255 on PCC's GED page |
+| `mailto:ged-group@pcc.edu` | Matches the email link on PCC's GED page |
+
+I compared the phone and email values. I did not call or email anyone.
+
+### Contrast
+
+Normal text needs at least 4.5 to 1. Large text (24px, or about 18.7px if bold) needs at least 3 to 1. I measured every text and background pair again after the font change, and the numbers are the same.
+
+| Pair | Contrast | Used for |
+|---|---|---|
+| White and navy, either way around | 11.47 | Top note, "What PCC offers", footer, headings, links, and buttons |
+| Gray and white, either way around | 6.71 | Body text, and the $770 bar |
+| White and turquoise, either way around | 3.69 | Large text only: headline, pitch (24px), $966, step numbers, the bold answers (28px), and the last heading |
+
+Button hover is navy text on white, 11.47. I worked that out from the CSS colors and did not hover over a button.
+
+**For later edits:** white and turquoise together only pass for large text. Do not use that pair for small text. This matters for the flyer too.
+
+### How to try it
+
+Open `index.html` in Chrome. To see the phone size, right-click the page, choose Inspect, click the phone and tablet icon, and set the width to 375.
+
+### Needs a person
+
+Nothing for this task.
+
+### Unsure about
+
+- I tested in Chrome on a computer, not on a real phone or in Safari. The font may look a little different on other devices.
+- PCC's application page says the process is different for non-credit students. The Tester noted this in Task 1. Our link is the same one PCC's GED page uses.
