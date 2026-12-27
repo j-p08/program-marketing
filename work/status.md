@@ -4,7 +4,7 @@
 
 Task 2: Check the page's links, look, and phone layout. Not started yet.
 
-Task 1 (Check every fact on the page) passed on try 2 on December 26, 2026. The user checked the pay figures against the BLS website, because it blocked the agents.
+Task 1 (Check every fact on the page) passed on try 2 on December 26, 2026. The user also checked it by hand and agreed it meets its Done means. The user checked the pay figures against the BLS website, because it blocked the agents.
 
 The plan in work/tasks.md was approved on December 25, 2026.
 
