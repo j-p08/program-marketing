@@ -1,3 +1,79 @@
 # Build notes
 
 _The Builder writes here after each task._
+
+## Task 1: Check every fact on the page (try 2)
+
+**Files changed:** `index.html`, `work/build-notes.md`
+
+**Pay figures:** checked by the user, not by the Builder. See "Pay figures" below.
+
+### What changed in try 2
+
+The Tester sent try 1 back with two fixes. Both are done, and nothing else on the page changed.
+
+1. **`index.html`, "Can I get a fee waiver?"**
+   - Old: "For example, you may qualify if you receive SNAP or DHS assistance. Ask at your intake session. You need to apply again each term."
+   - New: "Ask at your intake session. You need to apply again each term."
+   - Why: PCC says this about its Spanish GED program. I looked again on December 26, 2026 and did not find it on PCC's main GED page, online classes page, testing page, or scholarship page. I also removed its source row and its "Unsure about" note below.
+2. **"Fact sources" table below:** added the missing row for "You pay for the tests separately from your classes".
+
+### What changed in try 1, and why
+
+| Old wording | New wording | Why |
+|---|---|---|
+| Many jobs and college programs ask for a high school diploma or a GED. | Many employers, community colleges and universities accept a GED in place of a high school diploma. | PCC says a GED is accepted. I found no source for "ask for". |
+| can apply for a $1,500 scholarship | can apply for a scholarship of up to $1,500 | PCC's rules say "up to $1,500 over two terms". |
+| $37 to $158 (one price range only) | Kept $37 to $158, and added: "That is the range PCC lists for classes. PCC also says fees run from $60 to $190 per term, depending on your class schedule." | PCC's GED page gives both ranges. |
+| Spring term applications are due March 17. | Spring term applications must be in by March 17. | Closer to PCC's words, "must be submitted by March 17". Same fact. |
+
+No fact was removed.
+
+### How to try it
+
+Open `index.html` in a web browser. The try 2 change is in the second common question, "Can I get a fee waiver?". The try 1 changes are in "Why earn a GED?", "What PCC offers", step 1, and the first common question.
+
+### Fact sources
+
+The Builder opened and read all of these on December 26, 2026.
+
+| Fact on the page | Source |
+|---|---|
+| Classes are in person or online | https://www.pcc.edu/ged/ |
+| Many employers, community colleges and universities accept a GED | https://www.pcc.edu/ged/ |
+| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ |
+| Class fee waiver: may qualify, covered at intake, submit again each term | https://www.pcc.edu/ged/ |
+| Free practice tests and free official GED tests; ask your instructor about eligibility when you start class | https://www.pcc.edu/ged/online/ (see "Unsure about") |
+| Scholarship: up to $1,500, for credit classes, after finishing the GED through PCC, limited number (up to 16 a year), rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ |
+| Step 1: apply online; spring applications in by March 17 | https://www.pcc.edu/ged/ (its "Apply now" link goes to https://connect.pcc.edu/portal/app_login) |
+| Step 2: CASAS reading and math tests, on campus or remote; remote needs a Windows computer | https://www.pcc.edu/ged/ and https://www.pcc.edu/testing/casas-placement-testing/ |
+| Step 3: intake session, Adult Ed Navigator, class options, fee waiver | https://www.pcc.edu/ged/ |
+| Step 4: navigator helps you register; pay when you register | https://www.pcc.edu/ged/ |
+| Phone 971-722-6255 and email ged-group@pcc.edu | https://www.pcc.edu/ged/ |
+| Classes range from $37 to $158 | https://www.pcc.edu/ged/ and https://www.pcc.edu/ged/online/ |
+| Fees range from $60 to $190 per term | https://www.pcc.edu/ged/ |
+| Some classes need a textbook | https://www.pcc.edu/ged/ |
+| The class schedule lists the cost of each class | https://www.pcc.edu/schedule/winter/abe/ (I read the listings for ABE 0782, 0787, 0790, 0791, 0792 and 0793. Winter 2027 fees are $62.20 or $90.80 per class.) |
+| GED tests cost $44 each in Oregon | https://www.ged.com/policies/oregon.html and https://www.pcc.edu/testing/high-school-equivalency/ |
+| You pay for the tests separately from your classes | https://www.ged.com/policies/oregon.html (says you pay for the test online with a debit or credit card when you schedule it) and https://www.pcc.edu/ged/ (says you pay for classes when you register) |
+| $176 for all four tests | Math: 4 subjects x $44. PCC's testing page says there are four subjects. |
+| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ |
+
+### Pay figures (checked by the user)
+
+The Bureau of Labor Statistics (BLS) website refused the Builder's automated request (error 403). The user was asked to compare the page with BLS in their own browser, and answered "Numbers match" on December 26, 2026. No agent has seen the BLS page.
+
+Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm
+
+- $966 typical weekly pay with a high school diploma
+- $770 typical weekly pay without one
+- The figures are for 2025, for full-time U.S. workers age 25 and older
+- "More education often goes with higher pay" was not asked about separately. The two figures above support it.
+
+### Unsure about
+
+- **Two price ranges.** PCC does not explain why they differ. PCC can confirm at 971-722-6255.
+- **Free tests.** PCC lists these on its online classes page. Our page says "may also be available", so I kept it.
+- **Intake dates.** Every session listed on PCC's GED page has passed (the last was December 9). Our page sends people there for the next dates, which PCC has not posted yet.
+- **Winter break.** PCC's application page says PCC is closed December 19, 2026 through January 3, 2027. Applications sent then are processed from January 4. Our page does not mention this.
+- **March 17.** PCC does not give the year. This date will go out of date after spring sign-ups.

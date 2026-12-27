@@ -25,12 +25,12 @@ A first version of the web page, `index.html`, already has all five parts from t
 1. **Check every fact on the page**
    - **Goal:** Make sure every fact in `index.html` is correct and has a source.
    - **Done means:**
-     - [ ] Every PCC fact matches PCC's website. This includes prices, fee waivers, dates, steps, phone, email, and the scholarship.
-     - [ ] Every other fact, such as the pay figures and the GED test price, matches a trusted source.
-     - [ ] `work/build-notes.md` lists each fact with its source link and the date it was checked.
-     - [ ] Any fact without a source is removed from the page.
+     - [x] Every PCC fact matches PCC's website. This includes prices, fee waivers, dates, steps, phone, email, and the scholarship.
+     - [x] Every other fact, such as the pay figures and the GED test price, matches a trusted source.
+     - [x] `work/build-notes.md` lists each fact with its source link and the date it was checked.
+     - [x] Any fact without a source is removed from the page.
    - **Depends on:** None
-   - **Status:** todo
+   - **Status:** done
 
 2. **Check the page's links, look, and phone layout**
    - **Goal:** Make `index.html` match the spec and work well on a phone.
