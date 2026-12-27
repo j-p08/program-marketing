@@ -10,6 +10,8 @@ The Planner wrote seven tasks in work/tasks.md. The team lead checked them again
 
 The Planner is now set up as a subagent in .claude/agents/planner.md. It rewrote work/tasks.md in the new format on December 25, 2026. The plan still has seven tasks.
 
+The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has not built anything yet.
+
 ## Tries used
 
 0 out of 3
