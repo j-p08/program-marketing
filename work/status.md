@@ -12,6 +12,8 @@ The Planner is now set up as a subagent in .claude/agents/planner.md. It rewrote
 
 The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has not built anything yet.
 
+The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has not tested anything yet.
+
 ## Tries used
 
 0 out of 3
