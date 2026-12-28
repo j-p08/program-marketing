@@ -10,7 +10,7 @@
 - Work in small steps and tell me what you changed after each step.
 - Ask me before installing any new package or tool.
 - Ask me before deleting any file.
-- After finishing each task, make a commit with a short, clear message that says what changed. Ask me before uploading to GitHub at the end of each session. Never commit secrets, passwords, or API keys.
+- After finishing each task, make a commit with a short, clear message that says what changed. For tasks in work/tasks.md, ask me first and commit only after my yes. Ask me before uploading to GitHub at the end of each session. Never commit secrets, passwords, or API keys.
 - Follow the contracts, workflow, and rules in TEAM.md. Keep work/status.md up to date.
 
 ## Safety rules
