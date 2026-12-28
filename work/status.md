@@ -10,7 +10,7 @@ Task 4 (Ask three people to read the page) is done, on try 1, December 27, 2026.
 
 Task 6 (Write three social media posts) passed on try 1 on December 27, 2026. The user chose Facebook (January 5, 2027), Instagram (January 7), and LinkedIn (January 12). They are drafts, and nothing has been posted. Before posting: get the user's yes, check PCC's GED page for new intake session dates (none were listed after December 9, 2026), and add an image for Instagram.
 
-Task 5 (Make the flyer) is done, on try 1, December 27, 2026. The Tester passed everything except the phone scan, which only a person can do. The user then scanned the QR code with a phone and said it opened the page. A paper copy has not been checked yet. Print one before handing any out.
+Task 5 (Make the flyer) is done, on try 1, December 27, 2026. The Tester passed everything except the phone scan, which only a person can do. The user then scanned the QR code with a phone and said it opened the page. The user then checked a printed copy and said it looks great and everything works.
 
 Task 3 (Put the page online) passed on try 1 on December 27, 2026. The user said yes before the GitHub project was made public and GitHub Pages was turned on. The page is live at https://j-p08.github.io/program-marketing/
 
