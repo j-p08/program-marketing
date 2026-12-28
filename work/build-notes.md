@@ -347,3 +347,60 @@ No new facts were added. PCC's website was not opened again for this task. The s
 
 - **Phone and paper.** No agent can scan with a real phone or print on paper. The user needs to do both.
 - **After printing.** Paper cannot be updated. If the web address stops working or a fact changes, old copies will be wrong.
+
+## Task 6: Write three social media posts (try 1)
+
+**Files changed:** `posts.md` (new), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+
+**Date:** December 27, 2026
+
+### What was made, and why
+
+Drafts only. Nothing was posted, and no social media account was opened. The user chose the platforms: Facebook, Instagram, and LinkedIn.
+
+| Post | Date | Main point | Characters | Limit |
+|---|---|---|---|---|
+| Facebook | Tuesday, January 5, 2027 | A GED can help, and PCC can help you get ready | 457 | 63,206 |
+| Instagram | Thursday, January 7, 2027 | Ways to lower the cost | 534 | 2,200 |
+| LinkedIn | Tuesday, January 12, 2027 | The first step: Apply to PCC | 480 | 3,000 |
+
+- The student project note comes right after the main point, because apps often hide the end of a post behind "more".
+- The LinkedIn post also invites people to share the page.
+- Class prices are left off, because the two price ranges are still an open question.
+- The March 17 date is left off, because PCC does not give the year (see Task 1).
+
+### How to try it
+
+Open `posts.md`. The text to copy is inside the three boxes.
+
+### Fact sources
+
+No new facts were added. PCC's website was not opened again for this task. The original sources are in the Task 1 table.
+
+| In the posts | Post | Where it is in `index.html` |
+|---|---|---|
+| A GED can open the door to a better job or college | Facebook | Headline |
+| Many employers, community colleges and universities accept it in place of a diploma | Facebook | "Why earn a GED?", first paragraph |
+| PCC can help you get ready for the test, in person or online | Facebook | Pitch under the headline |
+| Reading, writing, math, social studies and science | Facebook | "What PCC offers", first item |
+| Classes in person or online | Facebook | "What PCC offers", second item |
+| May qualify for a class fee waiver | Instagram | "What PCC offers", third item |
+| Ask about the waiver at the intake session | Instagram, LinkedIn | "How to get started", step 3, and "Can I get a fee waiver?" |
+| Free practice tests and free official GED tests may also be available | Instagram | "What PCC offers", third item |
+| Scholarship: up to $1,500 toward PCC credit classes, after finishing the GED through PCC, limited number each year, eligibility rules apply | Instagram | "What PCC offers", fourth item |
+| First step: Apply to PCC, online | LinkedIn | "How to get started", step 1 |
+| Placement tests, intake session, then register and pay | LinkedIn | "How to get started", steps 2 to 4 |
+| At intake: meet the Adult Ed Navigator and learn about class options | LinkedIn | "How to get started", step 3 |
+| Student class project, not official | All | Top note and footer |
+
+### Checked
+
+- Each post has the full web address once. The live page matched `index.html`.
+- A script counted the characters, including spaces, line breaks, and the link. The dates fall on the weekdays listed.
+
+### Unsure about
+
+- **Platform limits.** I did not look these up on the platforms' own help pages. The posts are far below them.
+- **How the posts look.** I did not preview them in any app.
+- **Instagram image.** Instagram needs one. Making it is not part of this task.
+- **Before posting.** Check that the facts on the page are still right, because the posts go out after the December 2026 fact check.

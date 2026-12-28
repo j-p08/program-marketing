@@ -1,0 +1,176 @@
+# Checks Task 6: "Write three social media posts".
+# How to run it, from the project folder (needs no internet):
+#   python3 -B -m unittest discover -s tests -v
+#
+# These tests only read. They do not open social media or post anything.
+#
+# They cannot prove that nothing was posted, or that a post is not a student
+# story in other words. A person has to read the posts and check those.
+#
+# Limits checked December 27, 2026:
+#   LinkedIn, 3,000: https://www.linkedin.com/help/linkedin/answer/a528176
+#   Instagram, 2,200: Meta's developer page for "IG User Media" (caption)
+#   Facebook, 63,206: only found in Mashable (2011) and Hootsuite's blog, not on
+#   a page from Meta, so this test uses a much lower number, 2,200, to be safe.
+
+import datetime
+import getpass
+import os
+import re
+import unittest
+from html.parser import HTMLParser
+
+URL = "https://j-p08.github.io/program-marketing/"
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS = os.path.join(PROJECT, "posts.md")
+PAGE = os.path.join(PROJECT, "index.html")
+
+# The platforms and dates the user chose, and the length limit used here.
+PLAN = {
+    "Facebook": (datetime.date(2027, 1, 5), 2200),
+    "Instagram": (datetime.date(2027, 1, 7), 2200),
+    "LinkedIn": (datetime.date(2027, 1, 12), 3000),
+}
+
+
+class Words(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.skip, self.found = 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("head", "style", "script"):
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("head", "style", "script"):
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.found.append(data)
+
+
+def tidy(text):
+    return re.sub(r"\s+", " ", text)
+
+
+class Posts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(POSTS, encoding="utf-8") as f:
+            cls.file = f.read()
+        with open(PAGE, encoding="utf-8") as f:
+            reader = Words()
+            reader.feed(f.read())
+        cls.page = tidy("".join(reader.found))
+        cls.names, cls.sections, cls.posts = [], {}, {}
+        for part in re.split(r"(?m)^## ", cls.file)[1:]:
+            name = re.match(r"Post \d+: (\w+)", part).group(1)
+            boxes = re.findall(r"```text\n(.*?)\n```", part, re.S)
+            assert len(boxes) == 1, name + " needs exactly one box"
+            cls.names.append(name)
+            cls.sections[name], cls.posts[name] = part, boxes[0]
+
+    def test_exactly_three_posts_on_the_chosen_platforms(self):
+        self.assertEqual(sorted(self.names), sorted(PLAN))
+        self.assertEqual(self.file.count("```"), 6)
+
+    def test_each_main_point_is_different(self):
+        points = [re.search(r"\*\*Main point:\*\* (.+)", s).group(1) for s in self.sections.values()]
+        self.assertEqual(len(set(points)), 3)
+
+    def test_dates_and_weekdays(self):
+        for name, (day, _) in PLAN.items():
+            with self.subTest(post=name):
+                expected = "{:%A}, {:%B} {}, {}".format(day, day, day.day, day.year)
+                self.assertIn("**Date:** " + expected + "\n", self.sections[name])
+
+    def test_web_address_once_and_no_other_link(self):
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertEqual(re.findall(r"(?:https?://|www\.)\S+", post), [URL])
+
+    def test_length(self):
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertLessEqual(len(post), PLAN[name][1])
+                self.assertIn("**Length:** {} characters".format(len(post)), self.sections[name])
+
+    def test_student_note_is_near_the_top(self):
+        note = "(Student class project, not an official PCC post.)"
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertEqual(post.split("\n\n")[1], note)
+
+    def test_facts_are_on_the_web_page(self):
+        # (post, words in the post, words on the page)
+        for name, said, source in (
+                ("Facebook", "can open the door to a better job or college",
+                 "can open the door to a better job or college"),
+                ("Facebook", "Many employers, community colleges and universities accept it in place of a high school diploma",
+                 "Many employers, community colleges and universities accept a GED in place of a high school diploma"),
+                ("Facebook", "can help you get ready for the test",
+                 "can help you get ready for the test, in person or online"),
+                ("Facebook", "reading, writing, math, social studies and science",
+                 "reading, writing, math, social studies and science"),
+                ("Facebook", "in person or online", "Take classes in person or online"),
+                ("Instagram", "You may qualify for a class fee waiver.", "You may qualify for a class fee waiver."),
+                ("Instagram", "Ask at your intake session.", "Ask at your intake session."),
+                ("Instagram", "Free practice tests and free official GED tests may also be available.",
+                 "Free practice tests and free official GED tests may also be available."),
+                ("Instagram", "Students who finish their GED through PCC can apply for a scholarship of up to $1,500 "
+                 "toward PCC credit classes. A limited number are available each year. Eligibility rules apply.",
+                 "Students who finish their GED through PCC can apply for a scholarship of up to $1,500 "
+                 "toward PCC credit classes. A limited number are available each year. Eligibility rules apply."),
+                ("LinkedIn", "Apply to PCC online", "Apply to PCC"),
+                ("LinkedIn", "meet their Adult Ed Navigator, learn about class options and can ask about a fee waiver",
+                 "meet your Adult Ed Navigator, learn about your class options and ask about a fee waiver")):
+            with self.subTest(post=name, fact=said):
+                self.assertIn(said, tidy(self.posts[name]))
+                self.assertIn(source, self.page)
+
+    def test_money_words_keep_their_limits(self):
+        for name, post in self.posts.items():
+            for line in post.splitlines():
+                with self.subTest(post=name, line=line):
+                    if "waiver" in line:
+                        self.assertRegex(line, r"may qualify|can ask about")
+                    if re.search(r"\bfree\b", line, re.I):
+                        self.assertIn("may also be available", line)
+                    if "$" in line:
+                        self.assertIn("up to $1,500", line)
+                        self.assertEqual(line.count("$"), 1)
+
+    def test_every_number_is_on_the_web_page(self):
+        for name, post in self.posts.items():
+            for number in re.findall(r"\$?\d[\d,.]*", post.replace(URL, "")):
+                with self.subTest(post=name, number=number):
+                    self.assertIn(number, self.page)
+
+    def test_steps_are_in_the_same_order_as_the_page(self):
+        post, page = tidy(self.posts["LinkedIn"]), self.page[self.page.index("How to get started"):]
+        for text, steps in ((post, ("Apply to PCC", "placement tests", "an intake session", "registering and paying")),
+                            (page, ("Apply to PCC", "Take the placement tests", "Go to an intake session", "Register and pay"))):
+            places = [text.index(step) for step in steps]
+            self.assertEqual(places, sorted(places))
+
+    def test_does_not_speak_as_pcc_or_tell_a_story(self):
+        # "we" and "our" would sound like PCC. "I" and "my" would sound like a story.
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertIsNone(re.search(r"\b(we|our|ours|us|i|i'm|my|me|he|she|his|her)\b", post, re.I))
+                self.assertNotRegex(post, "[\"\u201c\u201d]")
+
+    def test_no_personal_information(self):
+        text = self.file.replace(URL, "")
+        self.assertNotIn(getpass.getuser(), text)
+        self.assertNotIn("/Users/", text)
+        self.assertIsNone(re.search(r"\S+@\S+|\d{3}[-. ]\d{3}[-. ]\d{4}", text))
+
+    def test_file_says_nothing_was_posted(self):
+        self.assertIn("Nothing has been posted", self.file)
+
+
+if __name__ == "__main__":
+    unittest.main()

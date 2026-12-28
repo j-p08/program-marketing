@@ -81,14 +81,14 @@ A first version of the web page, `index.html`, already has all five parts from t
 6. **Write three social media posts**
    - **Goal:** Write three posts in `posts.md` that send people to the web page.
    - **Done means:**
-     - [ ] There are exactly three posts, and each has its own main point.
-     - [ ] Each post has a platform, a date, and the web address.
-     - [ ] Each post fits its platform's length limit.
-     - [ ] Every fact matches the web page.
-     - [ ] There are no student stories, real or made up.
-     - [ ] Human gate: nothing was posted without a yes from the user.
+     - [x] There are exactly three posts, and each has its own main point.
+     - [x] Each post has a platform, a date, and the web address.
+     - [x] Each post fits its platform's length limit.
+     - [x] Every fact matches the web page.
+     - [x] There are no student stories, real or made up.
+     - [x] Human gate: nothing was posted without a yes from the user.
    - **Depends on:** 3
-   - **Status:** todo
+   - **Status:** done
 
 7. **Write the video script**
    - **Goal:** Write a script for a 30-second video in `video-script.md`.

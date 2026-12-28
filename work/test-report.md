@@ -1,30 +1,35 @@
 # Test report
 
-- **Task:** 5, Make the flyer
+- **Task:** 6, Write three social media posts
 - **Try:** 1 out of 3
 - **Date:** December 27, 2026
 
-**In short:** everything an agent can check passes. The one thing left is a scan with a real phone, which only the user can do.
+**In short:** the three posts are ready to use as drafts. Nothing needs fixing.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| Human gate: yes before any tool was installed | Pass | The Builder says nothing was installed. I found no new files from this evening in the usual app and tool folders. Chrome and the Mac's built-in tools are enough to make the flyer: I rebuilt the PDF with Chrome in a temporary folder, and it looked identical. |
-| One letter-size page, readable when printed | Pass | 1 page, 8.5 x 11 inches. All text is at least 0.45 inch from the edge. The smallest text is 12pt. I looked at pictures of the PDF in color and in black and white: nothing is cut off or overlapping, and all text is easy to read. I did not print it on paper. |
-| Headline, what PCC offers, first step, web address | Pass | All four are there. |
-| Scanning the QR code with a phone opens the page | Fail: Could not check | An agent has no phone. The Mac's built-in QR reader read the code from pictures of the finished PDF, in color and black and white, at three sizes. Each time it gave exactly `https://j-p08.github.io/program-marketing/`. That address opens the live page, which matches `index.html`. No problem was found. |
-| Facts match the web page, colors match `SPEC.md` | Pass | Every fact and number on the flyer is on the web page. I also compared the offers, first step, and phone number with three PCC pages today, and they agree. All four colors are in the PDF with the exact values. |
-| Says it is a student project, no PCC logo | Pass | The note is in bold at the bottom. The only pictures are the door drawing and the QR code. |
+| Exactly three posts, each with its own main point | Pass | Facebook: a GED can help, and PCC can help you get ready. Instagram: ways to lower the cost. LinkedIn: the first step, Apply to PCC. |
+| Each has a platform, a date, and the web address | Pass | Facebook is Tuesday, January 5, 2027. Instagram is Thursday, January 7. LinkedIn is Tuesday, January 12. These match the user's choices, and the weekdays are right. Each post has the full address once. The address opens the live page, which is identical to `index.html`. |
+| Each fits its platform's length limit | Pass | My own count, with spaces, line breaks, and the link: Facebook 457, Instagram 534, LinkedIn 480. LinkedIn's help page says 3,000, and Meta's developer page says 2,200 for Instagram. For Facebook's 63,206, I found only news and marketing sites, not a page from Meta. |
+| Every fact matches the web page | Pass | I compared every fact with `index.html`. The limiting words are all kept: "may qualify", "may also be available", "up to $1,500", "a limited number", and "eligibility rules apply". The four steps are in the right order. I also opened PCC's GED, online classes, and scholarship pages today, and they agree. |
+| No student stories, real or made up | Pass | I read all three posts. None describes a person or has a quote. |
+| Human gate: nothing was posted without a yes | Pass | The user said "Only write them, post nothing". The team lead says no agent was given access to a social media account, and the Builder reports posting nothing. The Builder's setup file gives it no browser tool. I did not open any social media account to look. |
+
+I also checked that each post says "Student class project, not an official PCC post" as its second paragraph, and that no post says "we" or "our" as if PCC wrote it. There are no passwords, API keys, or personal information in `posts.md`.
 
 ## Tests I ran
 
-All 17 tests passed.
+All 30 tests passed.
 
 | Test | New or old | Result |
 |---|---|---|
-| `tests/test_task5_flyer.py`: page size, edge space, text size, words, facts, numbers, colors, QR code, live page, student note, no picture files, no username or folder path (13 tests) | New | Pass |
+| `tests/test_task6_posts.py`: number of posts, dates, link, length, facts, limiting words, step order, student note, wording, personal information (13 tests) | New | Pass |
+| `tests/test_task5_flyer.py`: the flyer (13 tests) | Old | Pass |
 | `tests/test_task3_online.py`: the page is online and unchanged (4 tests) | Old | Pass |
+
+To check the new tests, I made 11 mistakes on purpose in a temporary copy of the posts, such as removing "up to". The tests caught all 11.
 
 ## What to fix
 
@@ -32,22 +37,18 @@ Nothing
 
 ## Needs a person
 
-1. Open `flyer.pdf` and print one copy at 100% ("Actual size").
-2. Check that nothing is cut off and the text is easy to read.
-3. Point a phone camera at the QR code on the paper and tap the link. It should open `https://j-p08.github.io/program-marketing/`, with the headline "Your GED® can open the door to a better job or college."
-
-If you can't print now, scanning the code from the computer screen checks the Done means point. Print one copy before handing any out.
-
-If it works, every Done means point is met. If it does not, note what the phone showed so the Builder can fix it.
+Nothing for this task. Posting still needs the user's yes.
 
 ## Other notes
 
-- **Prices:** class prices are left off on purpose, because showing PCC's two price ranges is still an open question.
-- **Paper color:** the background is plain white, not Glacier White, to save ink. I did not count this as a problem.
-- **GED name:** PCC's website says GED® "may not be used without permission". The flyer and the web page both use the name with a trademark note. This is worth asking the teacher about before handing out copies widely.
-- **After printing:** paper copies can't be updated if a fact or the web address changes.
-- **If the web page changes in Task 4:** the "live page" test will fail until the new version is uploaded, and the flyer's facts will need another check.
+- **Intake sessions:** two posts mention the intake session. Today PCC's GED page lists no session after December 9, 2026. Before posting in January, check that PCC has added new dates.
+- **Fact check before posting:** the posts go out after the December 2026 check, so look at PCC's page again on the day.
+- **Instagram:** it needs an image, and none has been made. Links in captions can't be tapped, so the web address may need to go in the profile. `posts.md` says both.
+- **Not previewed:** I did not see how the posts look inside any app.
+- **Project finish date:** the posting dates are after the January 3, 2027 finish date. The task only asks for posts that are ready to use.
+- **Prices:** class prices are left off on purpose, because that question is still open.
+- **GED name:** whether it is okay to use GED® is still an open question in `work/status.md`. It applies to the posts too.
 
 ## Verdict
 
-Escalate. A real phone scan is a Done means point that only a person can check. Everything else passes, and there is nothing for the Builder to fix.
+Pass. Every Done means point is met, all 30 tests pass, and I found no broken "Never" rule.
