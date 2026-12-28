@@ -1,12 +1,10 @@
 # Status
 
-- **Current task:** Task 2, Check the page's links, look, and phone layout (not started)
+- **Current task:** Task 3, Put the page online
 - **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 1, December 28, 2026). The user approved it the same day.
-- **Next owner:** The user, to say when to start Task 2
-- **User's decisions for Task 1 (December 28, 2026):**
-  1. The user's own December 26 check of the BLS pay figures counts for this round.
-  2. The user accepts the 5 test failures caused by the offline page, for Task 1. These are `test_opens_without_signing_in`, `test_opens_in_private_chrome_window`, `test_same_words_as_approved_version`, `test_web_address_opens_this_page`, and `test_shown_address_opens_the_page`. Any other failure still counts.
+- **Last verdict:** Pass (Task 2, December 28, 2026). The user approved it the same day. None yet for Task 3
+- **Next owner:** Builder
+- **Plan for this run:** the user asked for the next 3 tasks (2, 3 and 4), one at a time, with a stop at every human gate
 
 ## History
 
@@ -26,12 +24,24 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 28, 2026, Task 1, try 1 (after the user's decisions), Builder: added the missing fact and its PCC sources to the build notes. The page did not change
 - December 28, 2026, Task 1, try 1 (after the user's decisions), Tester: passed. 60 of 65 tests passed, and the 5 failures are the ones the user accepted. Waiting for the user's approval
 - December 28, 2026, Task 1, team lead: the user approved the task, so it is marked done and committed. Task 2 is next and has not started
+- December 28, 2026, Task 1, team lead: the user's decisions for this task were that their December 26 check of the pay figures counts, and that the 5 test failures caused by the offline page were accepted for Task 1 only
+- December 28, 2026, Task 2, try 1, team lead: the user asked to run the next 3 tasks (2, 3 and 4), one at a time. Sent Task 2 to the Builder
+- December 28, 2026, Task 2, try 1, Builder: checked the links, look, and phone layout and left the page unchanged. The BLS website blocked the link check, so that link rests on the user's check from December 26. Marked the task ready for testing
+- December 28, 2026, Task 2, try 1, Tester: escalated. Nothing wrong was found on the page. BLS blocked the link check, and 5 of 84 tests fail because the page is offline
+- December 28, 2026, Task 2, team lead: the user chose to go online first, so Task 2 is paused. Checked what would become public and asked for the user's yes. Nothing on GitHub was changed
+- December 28, 2026, Task 3 (publishing step only), team lead: the user said "Yes, go online". Made the GitHub project public and turned on GitHub Pages. The page opens and matches index.html. Task 3 still needs the Builder and Tester
+- December 28, 2026, Task 2, team lead: the user said their December 26 check of the BLS link counts. The page is online again, so the 5 offline failures no longer need accepting. Tries stay at 0. Sent the task to the Tester
+- December 28, 2026, Task 2, try 1 (after the user's decision), Tester: passed. All 84 tests passed. Waiting for the user's approval
+- December 28, 2026, Task 2, team lead: the user approved the task, so it is marked done and committed
+- December 28, 2026, Task 3, try 1, team lead: sent the task to the Builder. The user already said yes to going online, and the page is live
 
 ## Notes
 
 **The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md was met at that time.
 
-**The web page is offline.** On December 27, 2026, after the project was finished, the user asked to make the GitHub project private and accepted that the page and QR code might stop working. The project is now private, and the page address gives a 404 "not found". The flyer's QR code and the links in the posts and video script do not work while the page is offline. Tests that open the live page are expected to fail.
+**The web page is online again.** On December 28, 2026, after being told what people could see, the user said "Yes, go online". The team lead then made the GitHub project public and turned on GitHub Pages. The page opens at https://j-p08.github.io/program-marketing/ and is identical to index.html. Nothing new was uploaded. Every later upload to GitHub will be public, so ask the user first.
+
+Earlier note, no longer true: The web page is offline. On December 27, 2026, after the project was finished, the user asked to make the GitHub project private and accepted that the page and QR code might stop working. The project is now private, and the page address gives a 404 "not found". The flyer's QR code and the links in the posts and video script do not work while the page is offline. Tests that open the live page are expected to fail.
 
 Task 7 (Write the video script) is done, on try 1, December 27, 2026. The Tester passed everything except the time a person takes to read it. The user then reported that it takes 25 to 30 seconds to read aloud. It is only a script. Nothing was filmed.
 
@@ -61,7 +71,7 @@ TEAM.md now has a section called "The loop" (December 28, 2026). It says how the
 
 ## Waiting for my approval
 
-1. Upload the newer commits to the GitHub project, which is now private. The user said not yet.
+1. Upload the newer commits to the GitHub project. It is public again, so an upload would make them public. The user said not yet.
 
 ## Open questions
 
@@ -70,4 +80,4 @@ TEAM.md now has a section called "The loop" (December 28, 2026). It says how the
 3. PCC lists two class price ranges: $37 to $158, and $60 to $190 per term. Is it okay to show both? (Both are on the page now. If the wording changes, that part needs a new check.)
 4. Answered December 27, 2026: this did not come up. All three readers were counted as correct on the first step.
 5. Is it okay to use the name GED® on the flyer and web page? PCC's website says it may not be used without permission. The Tester suggests asking the teacher before handing out many copies.
-6. While the web page is offline, 5 tests that open it fail, so the Tester can't pass any new task. How should the team treat those tests? (Decide before starting a new task.)
+6. Answered December 28, 2026: the page is online again, so the 5 tests that open it pass.

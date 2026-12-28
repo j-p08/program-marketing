@@ -35,14 +35,14 @@ A first version of the web page, `index.html`, already has all five parts from t
 2. **Check the page's links, look, and phone layout**
    - **Goal:** Make `index.html` match the spec and work well on a phone.
    - **Done means:**
-     - [ ] All five page parts in `SPEC.md` are there: headline and pitch, what PCC offers (with ways to lower the cost), four steps, a button to PCC's GED page, and three cost questions.
-     - [ ] Every web link opens the right page, and the phone and email links use the right number and address.
-     - [ ] At 375 pixels wide, all text is readable, nothing is cut off, and there is no sideways scrolling.
-     - [ ] The main colors are the four in `SPEC.md`, and text is easy to read against its background.
-     - [ ] The page is one HTML file with its CSS inside it.
-     - [ ] The page says it is a student project, has no PCC logo, and has no form.
+     - [x] All five page parts in `SPEC.md` are there: headline and pitch, what PCC offers (with ways to lower the cost), four steps, a button to PCC's GED page, and three cost questions.
+     - [x] Every web link opens the right page, and the phone and email links use the right number and address.
+     - [x] At 375 pixels wide, all text is readable, nothing is cut off, and there is no sideways scrolling.
+     - [x] The main colors are the four in `SPEC.md`, and text is easy to read against its background.
+     - [x] The page is one HTML file with its CSS inside it.
+     - [x] The page says it is a student project, has no PCC logo, and has no form.
    - **Depends on:** 1
-   - **Status:** todo
+   - **Status:** done
 
 3. **Put the page online**
    - **Goal:** Publish the page on GitHub Pages so anyone can open it.

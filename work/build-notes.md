@@ -84,20 +84,22 @@ Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.ht
 - **Which application.** PCC's GED page links "Apply now" to the Panther Portal, and so do we. But the portal page tells people in "Community Education/non-credit" courses not to apply there, and PCC's GED page calls Adult Education "a non-credit program". I followed the GED page. PCC can confirm at 971-722-6255.
 - **In person or online.** PCC's Winter 2027 schedule lists social studies (ABE 0792) and science (ABE 0793) online only. Math, reading and writing are listed both ways. The page is still correct, because PCC says classes are held in person and online, but not every subject is offered both ways each term.
 
-## Task 2: Check the page's links, look, and phone layout (new try 1, after the user's decisions)
+## Task 2: Check the page's links, look, and phone layout (new round, try 1)
 
-**Files changed:** `index.html` (font only), `work/build-notes.md`, and this task's status in `work/tasks.md`.
+**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `index.html` did not change.
 
-**Date checked:** December 26, 2026
+**Date checked:** December 28, 2026
+
+**Result:** the page meets every Done means point. One link, BLS, rests on the user's own check on December 26, 2026, because BLS refused my request again (error 403).
 
 ### The user's answers (December 26, 2026)
 
-The Tester answered Escalate on the first try 1, because two points needed the user. The user decided, and the tries went back to 0.
+The Tester answered Escalate on the first try 1 of the earlier round, because two points needed the user.
 
 1. **Pay figures link:** the user clicked "U.S. Bureau of Labor Statistics" on the page and said it opens the BLS page with the pay numbers. The user checked this, not an agent.
 2. **Google font:** the user said not to load it, and to remove it.
 
-### What changed in `index.html`, and why
+### Earlier round (December 26, 2026): what changed in `index.html`, and why
 
 The page no longer contacts Google for its font. It uses a font already on the visitor's device.
 
@@ -105,46 +107,45 @@ The page no longer contacts Google for its font. It uses a font already on the v
 - Old: `font: 17px/1.55 Outfit, "Trebuchet MS", Arial, sans-serif;`
 - New: `font: 17px/1.55 "Trebuchet MS", Arial, sans-serif;`
 
-No words, facts, colors, or layout rules changed. I recorded every request Chrome made while loading the page, and the only one was for `index.html` itself.
-
-### Results
+### Results (December 28, 2026)
 
 | Done means point | Result | How I checked and what I saw |
 |---|---|---|
-| All five page parts are there | Pass | Read the page code and screenshots. Headline and pitch at the top; "What PCC offers" with "Help with costs"; four steps; "Visit PCC's GED page" button at the top and bottom; three cost questions. |
-| Every link works | Pass | See "Links" below. The user checked the BLS link. I checked the others on the first try 1, and they have not changed. |
-| Works at 375 pixels wide | Pass | See "Layout with the new font" below. |
+| All five page parts are there | Pass | Read the page code and pictures of the whole page. Headline and pitch at the top; "What PCC offers" with "Help with costs"; four steps; "Visit PCC's GED page" button at the top and bottom; three cost questions. |
+| Every link works | Pass, with BLS checked by the user | See "Links" below. |
+| Works at 375 pixels wide | Pass | See "Layout" below. |
 | Main colors and easy-to-read text | Pass | The main colors are the four in `SPEC.md`. See "Contrast" below. The door drawing also uses a few lighter and darker shades. |
-| One HTML file with its CSS inside it | Pass | All of the CSS is inside `index.html`, and nothing is loaded from another site. |
+| One HTML file with its CSS inside it | Pass | There is one style block inside `index.html`. Chrome's only request while loading the page was for `index.html` itself. |
 | Student project, no logo, no form | Pass | The student project note is at the top and bottom. The page has no image files, forms, input boxes, or scripts. The only picture is the door drawing. |
 
-### Layout with the new font
+### Layout
 
-I set the width inside Chrome, and the page reported the same width back each time. This computer used Trebuchet MS for all the text.
+I opened the local file in Chrome without a window, set the width, and measured the page.
 
-| Width | Content width | Result |
-|---|---|---|
-| 375 | 375 | Pass |
-| 320 | 320 | Pass |
-| 1280 | 1280 | Pass |
+| Width | Content width | Sideways scrolling | Text or boxes past the edge | Text overlapping |
+|---|---|---|---|---|
+| 375 | 375 | None | None | None |
+| 320, 414, 520, 681, 901 and 1280 | Same as the width | None | None | None |
 
-At each width, I looked at screenshots from top to bottom. Nothing was cut off or overlapping, no text or box went past the edge, and the page did not scroll sideways. The content width was the same with the `overflow-x: clip` rule turned off, so that rule is not hiding a problem. The smallest text is 15px.
+- I also tried to scroll sideways at each width, and the page did not move.
+- The results were the same with the `overflow-x: clip` rule turned off, so that rule is not hiding a problem.
+- The results were the same in Arial, the next font in the list. Some devices, such as many Android phones, may not have Trebuchet MS.
+- The smallest text is 15px.
+- I looked at pictures of the whole page, top to bottom, at 375 and 1280. Nothing was cut off or overlapping. The other widths and Arial were measured only.
 
-Some devices, such as many Android phones, may not have Trebuchet MS. I measured all three widths again in Arial, the next font in the list, and nothing went past the edge. I did not look at the Arial screenshots.
-
-At 375, the answer "$44 each, or $176 for all four" leaves "four" alone on a second line. The Tester saw the same thing before the font change. It is easy to read, so I left it.
+At 375, the answer "$44 each, or $176 for all four" leaves "four" alone on a second line. It is easy to read, so I left it.
 
 ### Links
 
-On the first try 1, I opened each web link except BLS with `curl` and read the page title, not just the status code. The links have not changed, so I did not open them again.
+I opened each web link with `curl` and read the page title, not just the status code.
 
-| Link on the page | What opened |
+| Link on the page | What opened on December 28, 2026 |
 |---|---|
-| https://www.pcc.edu/ged/ (used three times) | "Adult Education & GED Test Prep at PCC" |
-| https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | "PCC GED Completer scholarship", with the scholarship rules |
-| https://connect.pcc.edu/portal/app_login | "Panther Portal Login Page", where people apply for admission. PCC's GED page links to the same address. |
-| https://www.pcc.edu/testing/casas-placement-testing/ | "CASAS placement testing", with drop-in times on campus |
-| https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm | The BLS page with the pay numbers. Checked by the user, not by an agent, because BLS blocks our automated requests. |
+| https://www.pcc.edu/ged/ (used three times) | Opened (200): "Adult Education & GED Test Prep at PCC" |
+| https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | Opened (200): "PCC GED Completer scholarship", with the scholarship rules |
+| https://connect.pcc.edu/portal/app_login | Opened (200): "Panther Portal Login Page", where people apply for admission. PCC's GED page links to the same address. |
+| https://www.pcc.edu/testing/casas-placement-testing/ | Opened (200): "CASAS placement testing", with drop-in times |
+| https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm | Refused my request (403, "Access Denied"). I did not try to get around it. The user opened it on December 26, 2026 and said it is the right page. |
 | `tel:+19717226255` | Matches 971-722-6255 on PCC's GED page |
 | `mailto:ged-group@pcc.edu` | Matches the email link on PCC's GED page |
 
@@ -152,7 +153,7 @@ I compared the phone and email values. I did not call or email anyone.
 
 ### Contrast
 
-Normal text needs at least 4.5 to 1. Large text (24px, or about 18.7px if bold) needs at least 3 to 1. I measured every text and background pair again after the font change, and the numbers are the same.
+Normal text needs at least 4.5 to 1. Large text (24px, or about 18.7px if bold) needs at least 3 to 1. I measured the text and background colors in Chrome at 375 and 1280, and every pair passes.
 
 | Pair | Contrast | Used for |
 |---|---|---|
@@ -160,17 +161,13 @@ Normal text needs at least 4.5 to 1. Large text (24px, or about 18.7px if bold) 
 | Gray and white, either way around | 6.71 | Body text, and the $770 bar |
 | White and turquoise, either way around | 3.69 | Large text only: headline, pitch (24px), $966, step numbers, the bold answers (28px), and the last heading |
 
-Button hover is navy text on white, 11.47. I worked that out from the CSS colors and did not hover over a button.
+When the mouse is over a button, it changes to navy text on white, 11.47. I turned on that state in Chrome to check it.
 
 **For later edits:** white and turquoise together only pass for large text. Do not use that pair for small text. This matters for the flyer too.
 
 ### How to try it
 
 Open `index.html` in Chrome. To see the phone size, right-click the page, choose Inspect, click the phone and tablet icon, and set the width to 375.
-
-### Needs a person
-
-Nothing for this task.
 
 ### Unsure about
 
