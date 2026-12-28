@@ -1,6 +1,19 @@
 # Status
 
-## Current task
+- **Current task:** None. All seven tasks are done.
+- **Tries used:** 0 out of 3 (no task is in progress)
+- **Last verdict:** Escalate (Task 7, try 1, December 27, 2026). Settled the same day, when the user timed the script at 25 to 30 seconds.
+- **Next owner:** The user, to choose what happens next
+
+## History
+
+After every step of the loop, add one short line at the bottom of this list. Say which agent worked and what happened. Never change or remove older lines.
+
+Format: `- Date, Task number, try number, agent: what happened`
+
+No loop steps yet. Replace this sentence with the first line.
+
+## Notes
 
 **The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md was met at that time.
 
@@ -31,10 +44,6 @@ The Builder is now set up as a subagent in .claude/agents/builder.md (December 2
 The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested all seven tasks. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
 
 TEAM.md now has a section called "The loop" (December 28, 2026). It says how the Builder and Tester take turns on a task. The loop has not been run.
-
-## Tries used
-
-No task is in progress.
 
 ## Waiting for my approval
 
