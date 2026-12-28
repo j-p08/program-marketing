@@ -1,37 +1,30 @@
 # Test report
 
-- **Task:** 3. Put the page online
+- **Task:** 5, Make the flyer
 - **Try:** 1 out of 3
 - **Date:** December 27, 2026
+
+**In short:** everything an agent can check passes. The one thing left is a scan with a real phone, which only the user can do.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| Human gate: the user said yes first | Pass | The user's yes, "yes, make it public and turn on GitHub Pages", was passed to me by the team lead, who saw the chat and said the Builder acted only after it. I did not see the time of the yes myself. GitHub shows Pages was first built on December 27 at 6:58 PM Pacific. Nothing was uploaded for this task: the last upload was on December 26. See "Other notes" for a date on GitHub that looked odd. |
-| The user was asked before switching to Google Sites | Pass | Not needed. GitHub Pages worked, and the team lead says Google Sites was not used. |
-| The page opens in a private browser window without signing in | Pass | It opened in a private (incognito) Chrome window with a new, empty profile, run by a command. The headline and the student project note were there. It also opened with `curl`: code 200, no redirects, no sign-in. |
-| The online page shows the same words as the version that passed Task 2 | Pass | The online page is identical to `index.html` in commit `aa27c1d`, byte for byte. |
-| The final web address is in `work/build-notes.md` | Pass | https://j-p08.github.io/program-marketing/ is there, and it is the same address GitHub gives for the page. |
+| Human gate: yes before any tool was installed | Pass | The Builder says nothing was installed. I found no new files from this evening in the usual app and tool folders. Chrome and the Mac's built-in tools are enough to make the flyer: I rebuilt the PDF with Chrome in a temporary folder, and it looked identical. |
+| One letter-size page, readable when printed | Pass | 1 page, 8.5 x 11 inches. All text is at least 0.45 inch from the edge. The smallest text is 12pt. I looked at pictures of the PDF in color and in black and white: nothing is cut off or overlapping, and all text is easy to read. I did not print it on paper. |
+| Headline, what PCC offers, first step, web address | Pass | All four are there. |
+| Scanning the QR code with a phone opens the page | Fail: Could not check | An agent has no phone. The Mac's built-in QR reader read the code from pictures of the finished PDF, in color and black and white, at three sizes. Each time it gave exactly `https://j-p08.github.io/program-marketing/`. That address opens the live page, which matches `index.html`. No problem was found. |
+| Facts match the web page, colors match `SPEC.md` | Pass | Every fact and number on the flyer is on the web page. I also compared the offers, first step, and phone number with three PCC pages today, and they agree. All four colors are in the PDF with the exact values. |
+| Says it is a student project, no PCC logo | Pass | The note is in bold at the bottom. The only pictures are the door drawing and the QR code. |
 
 ## Tests I ran
 
-All of these are in `tests/test_task3_online.py`. There were no older tests.
+All 17 tests passed.
 
 | Test | New or old | Result |
 |---|---|---|
-| Opens without signing in | New | Pass |
-| Same words as the approved version | New | Pass |
-| Opens in a private Chrome window | New | Pass |
-| Address is in the build notes | New | Pass |
-
-I also pointed the "same words" test at an older version of the page, to make sure it can fail. It did.
-
-Checks I did by hand:
-
-- **Newer commits:** not uploaded. GitHub's only branch, `main`, is at `0510e24`. Commit `713223a` is only on this computer.
-- **Secrets:** I searched every uploaded version of every file for common password and key patterns and found none. This can't prove there are none.
-- **Personal information:** I found no personal email address, phone number, or computer username in the uploaded files. Commits show the GitHub username and a GitHub "noreply" address.
+| `tests/test_task5_flyer.py`: page size, edge space, text size, words, facts, numbers, colors, QR code, live page, student note, no picture files, no username or folder path (13 tests) | New | Pass |
+| `tests/test_task3_online.py`: the page is online and unchanged (4 tests) | Old | Pass |
 
 ## What to fix
 
@@ -39,16 +32,22 @@ Nothing
 
 ## Needs a person
 
-Nothing
+1. Open `flyer.pdf` and print one copy at 100% ("Actual size").
+2. Check that nothing is cut off and the text is easy to read.
+3. Point a phone camera at the QR code on the paper and tap the link. It should open `https://j-p08.github.io/program-marketing/`, with the headline "Your GED® can open the door to a better job or college."
+
+If you can't print now, scanning the code from the computer screen checks the Done means point. Print one copy before handing any out.
+
+If it works, every Done means point is met. If it does not, note what the phone showed so the Builder can fix it.
 
 ## Other notes
 
-- **A date that looked odd:** GitHub's event list says the project was "made public" on December 23, before the user's yes. That time matches the project's creation to the second, and the uploads made on December 24 and 25 are missing from the public event feed. So GitHub probably reused the creation date, and the project was private until now, as the Builder said. I can't prove this.
-- **Earlier uploads:** there were uploads to GitHub from December 23 to 26, before this task. I did not check whether the user said yes to each one, and I did not count them as part of this task.
-- **Not tested:** a real phone or Safari.
-- **Everything uploaded is public:** this includes the `work/` files and agent instructions. Two of them, `CLAUDE.md` and `work/build-notes.md`, also open at the web address.
-- **For Task 4:** if the page's wording changes, the "same words" test will fail until `APPROVED_VERSION` in the test file is updated to the newly approved commit.
+- **Prices:** class prices are left off on purpose, because showing PCC's two price ranges is still an open question.
+- **Paper color:** the background is plain white, not Glacier White, to save ink. I did not count this as a problem.
+- **GED name:** PCC's website says GED® "may not be used without permission". The flyer and the web page both use the name with a trademark note. This is worth asking the teacher about before handing out copies widely.
+- **After printing:** paper copies can't be updated if a fact or the web address changes.
+- **If the web page changes in Task 4:** the "live page" test will fail until the new version is uploaded, and the flyer's facts will need another check.
 
 ## Verdict
 
-Pass. The page is online, opens without signing in, and is identical to the version that passed Task 2. Every Done means point and every test passed, and I found no broken "Never" rules.
+Escalate. A real phone scan is a Done means point that only a person can check. Everything else passes, and there is nothing for the Builder to fix.

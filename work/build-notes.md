@@ -236,3 +236,114 @@ The project at https://github.com/j-p08/program-marketing and all its uploaded c
 ### Unsure about
 
 - I did not test the live page on a real phone or in Safari.
+
+## Task 4: Ask three people to read the page (try 1, first part only)
+
+**Not ready for testing.** The task stays `todo` until the user reports the three readers' answers.
+
+**Files changed:** `reader-questions.md` (new) and `work/build-notes.md`. `index.html` did not change.
+
+**Date:** December 27, 2026
+
+### What was made, and why
+
+`reader-questions.md` has two parts:
+
+1. A message the user can copy and send, with the web address, the two questions, and a reply date of January 1.
+2. A part marked "DO NOT SEND", with a guide to correct answers and an empty results table.
+
+The message does not mention the GED or applying, so it does not give away the answers. No agent contacted anyone.
+
+### How to try it
+
+Open `reader-questions.md`. Copy the message from the box in Part 1 and send it to three people. Record results in Part 2 without names or personal details.
+
+### Fact sources
+
+No new facts were added. The web address is https://j-p08.github.io/program-marketing/ (from Task 3). The answer guide comes only from `index.html`, whose sources are in the Task 1 table.
+
+| In the answer guide | Where it is in `index.html` |
+|---|---|
+| Classes that help you get ready for the GED test, in person or online | Pitch at the top, and "What PCC offers" |
+| Possible help with costs, and the scholarship | "What PCC offers" |
+| Apply to PCC first, with the online application | "How to get started", step 1 |
+| Later steps: placement tests, intake session, register and pay | "How to get started", steps 2 to 4 |
+
+### Waiting on the user
+
+- Send the message to three people.
+- Report whether each reader got both questions right, and what was confusing.
+
+### Unsure about
+
+- **"Visit PCC's GED page" as the first step.** The last part of the page says "Ready to take the first step?" above a button to PCC's GED page, but step 1 in the list is "Apply to PCC". Readers may give either answer. The guide says to ask one follow-up question. The user can change that rule.
+
+## Task 5: Make the flyer (try 1)
+
+**Files changed:** `flyer.pdf` (new, the one to print), `flyer.html` (new, the editable source), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+
+**Date:** December 27, 2026
+
+### What was made, and why
+
+A one-page flyer with the web page's headline and door drawing, "What PCC offers", "First step: Apply to PCC", a QR code, and the web address. The student project note is at the bottom.
+
+- Class prices are left off, because the two price ranges are still an open question.
+- The March 17 date is left off, because it would make a printed flyer go out of date.
+- The paper is left white to save ink. Glacier White `#FAFAFA` is used for the words on turquoise. The other main colors are turquoise, navy, and gray from `SPEC.md`. The door drawing has the same extra shades as on the web page, and the QR code is black on white so it scans well.
+
+### Tools used
+
+Nothing was installed. I used Google Chrome to make the PDF, and the Mac's built-in tools (through `swift`) to make and read the QR code. No online QR service was used.
+
+### How to rebuild the PDF
+
+After editing `flyer.html`, run this in the project folder:
+
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --user-data-dir="$(mktemp -d)" --no-pdf-header-footer --print-to-pdf="$PWD/flyer.pdf" "file://$PWD/flyer.html"`
+
+The QR code is a drawing inside `flyer.html`. It only needs to change if the web address changes.
+
+### Results
+
+| Done means point | What I saw |
+|---|---|
+| User said yes before any install | Not needed. Nothing was installed. |
+| One letter-size page, readable when printed | 1 page, 8.5 x 11 inches, with 0.5 inch margins. The smallest text is 12pt (the bottom note), and body text is 13pt. I looked at pictures of the PDF in color and in black and white. |
+| Headline, offer, first step, web address | All there. |
+| QR code opens the page | A QR reader on this computer read the code from pictures of the finished PDF, in color and in black and white. It gave exactly https://j-p08.github.io/program-marketing/. The live page matches `index.html`. **Not scanned with a real phone yet.** |
+| Facts and colors match | See the table below. |
+| Student project, no PCC logo | The note is at the bottom. The only pictures are the door drawing and the QR code. |
+
+The black part of the QR code is about 1.7 inches wide, with an empty border 4 squares wide on every side.
+
+Contrast uses the numbers in Task 2: white on turquoise is 3.69, so it is used only for the 31pt headline and 18pt pitch. All smaller text is navy or gray on white.
+
+The PDF's hidden details hold a title, the date and time, and the Chrome version. I found no name or folder path.
+
+### Fact sources
+
+No new facts were added. PCC's website was not opened again for this task. The sources for these facts are in the Task 1 table.
+
+| On the flyer | Where it is in `index.html` |
+|---|---|
+| Headline, and help getting ready for the test in person or online | Top of the page |
+| Reading, writing, math, social studies and science | "What PCC offers", first item |
+| Classes in person or online | "What PCC offers", second item |
+| May qualify for a class fee waiver; free practice tests and official tests may be available | "What PCC offers", third item |
+| Scholarship of up to $1,500 toward PCC credit classes after finishing the GED through PCC; limited number each year; eligibility rules apply | "What PCC offers", fourth item (slightly shorter wording) |
+| First step: Apply to PCC, with an online application | "How to get started", step 1 |
+| All four steps are on the web page | "How to get started" |
+| 971-722-6255 | "Questions?" line under the steps |
+| Details checked in December 2026; GED trademark | Footer |
+
+### How to try it
+
+1. Open `flyer.pdf`.
+2. Point a phone camera at the QR code. It should open https://j-p08.github.io/program-marketing/.
+3. Print one copy at 100% (Actual size). Check that nothing is cut off, then scan the code on the paper.
+
+### Unsure about
+
+- **Phone and paper.** No agent can scan with a real phone or print on paper. The user needs to do both.
+- **After printing.** Paper cannot be updated. If the web address stops working or a fact changes, old copies will be wrong.

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GED flyer: student class project</title>
+<style>
+/* One US Letter page. Everything stays 0.5 inch from the edge for home printers. */
+@page { size: 8.5in 11in; margin: 0; }
+:root {
+  --turquoise: #008EAA; /* PCC Turquoise */
+  --white: #FAFAFA;     /* Glacier White */
+  --navy: #003865;      /* Panther Navy */
+  --gray: #595959;      /* Rain Gray */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  width: 8.5in; height: 11in; padding: .5in;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: #fff; color: var(--gray);
+  font: 13pt/1.4 "Trebuchet MS", Arial, sans-serif;
+}
+h1, h2, h3, strong, .address { color: var(--navy); }
+
+/* Top: headline and drawing. White on turquoise is only for text 18pt or larger. */
+.top { background: var(--turquoise); color: var(--white); display: flex; align-items: flex-end; padding-left: .4in; height: 3.05in; }
+.top div { flex: 1; align-self: center; }
+.top h1 { color: var(--white); font-size: 31pt; line-height: 1.1; }
+.top p { font-size: 18pt; line-height: 1.3; margin-top: .18in; }
+.top svg { width: 2.75in; height: 2.75in; flex: none; }
+
+h2 { font-size: 24pt; line-height: 1.1; }
+h3 { font-size: 15pt; line-height: 1.25; }
+ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .2in .45in; margin-top: .15in; }
+li { border-top: 3pt solid var(--turquoise); padding-top: .08in; }
+
+/* First step and QR code */
+.start { border: 3pt solid var(--navy); padding: .1in .15in .1in .3in; display: flex; align-items: center; gap: .35in; }
+.start div { flex: 1; }
+.start p { margin-top: .08in; }
+.start svg { width: 2.1in; height: 2.1in; flex: none; }
+.address { display: block; font-size: 15pt; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+footer { font-size: 12pt; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>Your GED® can open the door to a better job or college.</h1>
+    <p>Portland Community College can help you get ready for the test, in person or online.</p>
+  </div>
+    <svg viewBox="0 0 560 560" role="img" aria-label="An open door with the sun, a mountain and a path beyond it">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc6d4"/><stop offset=".75" stop-color="#FAFAFA"/></linearGradient>
+        <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFA"/><stop offset="1" stop-color="#FAFAFA"/></linearGradient>
+        <clipPath id="opening"><rect x="190" y="40" width="250" height="440"/></clipPath>
+      </defs>
+      <!-- light on the floor -->
+      <path d="M190 480H440L540 560H110Z" fill="#FAFAFA"/>
+      <!-- door frame -->
+      <path d="M172 480V22H458V480H440V40H190V480Z" fill="#FAFAFA"/>
+      <path d="M440 40H458V480H440Z" fill="#c9d3d9"/>
+      <!-- view through the door -->
+      <g clip-path="url(#opening)">
+        <rect x="190" y="40" width="250" height="440" fill="url(#sky)"/>
+        <circle cx="368" cy="226" r="42" fill="#FAFAFA"/>
+        <path d="M150 340L262 172Q272 160 283 173L410 340Z" fill="#003865"/>
+        <path d="M262 172Q272 160 283 173L312 212L294 206L281 224L268 204L250 214L236 211Z" fill="#fff"/>
+        <path d="M283 173L410 340H300L281 224L294 206L312 212Z" fill="#595959" opacity=".55"/>
+        <path d="M190 330Q260 292 330 322T440 306V400H190Z" fill="#4fb0c2"/>
+        <path d="M190 372Q290 326 440 366V480H190Z" fill="#008EAA"/>
+        <path d="M322 350C292 372 352 392 310 420C284 438 236 456 222 480H408C404 448 356 440 362 416C370 390 318 374 334 350Z" fill="url(#path)"/>
+      </g>
+      <!-- the door itself, swung open -->
+      <path d="M190 40L64 2V538L190 480Z" fill="#003865"/>
+      <path d="M64 2L52 6V534L64 538Z" fill="#002747"/>
+      <path d="M170 74L88 52V240L170 244ZM170 278L88 280V492L170 448Z" fill="#0b4a7c"/>
+      <circle cx="82" cy="262" r="9" fill="#FAFAFA"/>
+    </svg>
+</header>
+
+<section>
+  <h2>What PCC offers</h2>
+  <ul>
+    <li><h3>Classes that cover the test</h3><p>Build your skills in reading, writing, math, social studies and science.</p></li>
+    <li><h3>Two ways to learn</h3><p>Take classes in person or online.</p></li>
+    <li><h3>Help with costs</h3><p>You may qualify for a class fee waiver. Free practice tests and free official GED tests may also be available.</p></li>
+    <li><h3>Support for what comes next</h3><p>Finish your GED through PCC and you can apply for a scholarship of up to $1,500 toward PCC credit classes. Limited number each year. Eligibility rules apply.</p></li>
+  </ul>
+</section>
+
+<section class="start">
+  <div>
+    <h2>First step: Apply to PCC</h2>
+    <p>Scan the code with your phone camera. It opens a student-made web page with the link to PCC's online application and all four steps to get started.</p>
+    <p>Or type this address:</p>
+    <a class="address" href="https://j-p08.github.io/program-marketing/">https://j-p08.github.io/<wbr>program-marketing/</a>
+  </div>
+  <!-- QR code for https://j-p08.github.io/program-marketing/ (keep the white border around it) -->
+  <svg viewBox="0 0 41 41" role="img" aria-label="QR code that opens https://j-p08.github.io/program-marketing/" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#000" stroke="#000" stroke-width=".04" d="M4 4h7v1h-7zM12 4h3v1h-3zM18 4h1v1h-1zM21 4h5v1h-5zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h3v1h-3zM20 5h2v1h-2zM25 5h2v1h-2zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h4v1h-4zM19 6h1v1h-1zM21 6h6v1h-6zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM16 7h2v1h-2zM19 7h1v1h-1zM23 7h2v1h-2zM26 7h3v1h-3zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM16 8h1v1h-1zM19 8h4v1h-4zM26 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h2v1h-2zM19 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM19 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM5 12h7v1h-7zM13 12h4v1h-4zM19 12h3v1h-3zM26 12h2v1h-2zM31 12h2v1h-2zM36 12h1v1h-1zM4 13h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h2v1h-2zM25 13h1v1h-1zM27 13h2v1h-2zM30 13h2v1h-2zM33 13h4v1h-4zM4 14h1v1h-1zM7 14h2v1h-2zM10 14h1v1h-1zM13 14h6v1h-6zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h3v1h-3zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM28 15h2v1h-2zM32 15h3v1h-3zM4 16h5v1h-5zM10 16h2v1h-2zM15 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h3v1h-3zM5 17h2v1h-2zM11 17h2v1h-2zM14 17h3v1h-3zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h2v1h-2zM27 17h1v1h-1zM30 17h1v1h-1zM34 17h3v1h-3zM5 18h1v1h-1zM8 18h4v1h-4zM14 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM28 18h3v1h-3zM35 18h1v1h-1zM5 19h1v1h-1zM7 19h3v1h-3zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM19 19h1v1h-1zM23 19h9v1h-9zM33 19h2v1h-2zM4 20h3v1h-3zM8 20h3v1h-3zM13 20h2v1h-2zM16 20h2v1h-2zM19 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h2v1h-2zM36 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM23 21h2v1h-2zM27 21h2v1h-2zM30 21h2v1h-2zM33 21h4v1h-4zM4 22h1v1h-1zM6 22h2v1h-2zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h4v1h-4zM20 22h3v1h-3zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h2v1h-2zM5 23h3v1h-3zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h4v1h-4zM21 23h1v1h-1zM24 23h3v1h-3zM28 23h2v1h-2zM31 23h6v1h-6zM4 24h3v1h-3zM8 24h1v1h-1zM10 24h5v1h-5zM17 24h2v1h-2zM20 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM31 24h3v1h-3zM35 24h2v1h-2zM4 25h5v1h-5zM12 25h1v1h-1zM17 25h4v1h-4zM22 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM8 26h6v1h-6zM16 26h1v1h-1zM18 26h2v1h-2zM24 26h2v1h-2zM30 26h4v1h-4zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h1v1h-1zM19 27h2v1h-2zM23 27h4v1h-4zM28 27h1v1h-1zM30 27h2v1h-2zM33 27h2v1h-2zM36 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h5v1h-5zM20 28h2v1h-2zM23 28h2v1h-2zM26 28h1v1h-1zM28 28h5v1h-5zM36 28h1v1h-1zM12 29h1v1h-1zM16 29h3v1h-3zM21 29h1v1h-1zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM12 30h1v1h-1zM14 30h2v1h-2zM17 30h1v1h-1zM19 30h2v1h-2zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM17 31h2v1h-2zM20 31h3v1h-3zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h5v1h-5zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM18 32h4v1h-4zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM35 32h2v1h-2zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM18 33h4v1h-4zM23 33h1v1h-1zM25 33h1v1h-1zM27 33h2v1h-2zM32 33h3v1h-3zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h2v1h-2zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h4v1h-4zM30 34h2v1h-2zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM14 35h3v1h-3zM20 35h1v1h-1zM22 35h4v1h-4zM29 35h2v1h-2zM32 35h3v1h-3zM4 36h7v1h-7zM13 36h3v1h-3zM20 36h3v1h-3zM26 36h4v1h-4zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg>
+</section>
+
+<footer>
+  <p><strong>Student class project. Not an official Portland Community College flyer.</strong> Details were checked in December 2026 and may change, so please confirm them with PCC at 971-722-6255. GED® is a registered trademark of the American Council on Education.</p>
+</footer>
+
+</body>
+</html>
