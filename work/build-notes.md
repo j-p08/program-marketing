@@ -170,3 +170,69 @@ Nothing for this task.
 
 - I tested in Chrome on a computer, not on a real phone or in Safari. The font may look a little different on other devices.
 - PCC's application page says the process is different for non-credit students. The Tester noted this in Task 1. Our link is the same one PCC's GED page uses.
+
+## Task 3: Put the page online (try 1)
+
+**The page is online.** Final web address, for Tasks 4 to 7:
+
+**https://j-p08.github.io/program-marketing/**
+
+**Files changed:** `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+
+**Date published and checked:** December 27, 2026
+
+### The user's yes
+
+On December 27, 2026, after being told what people would be able to see, the user said: "yes, make it public and turn on GitHub Pages". This came before either step was done.
+
+Google Sites was not needed, because GitHub Pages worked.
+
+### What was done
+
+1. Checked that the GitHub project was still private, Pages was off, and GitHub's `index.html` matched the version that passed Task 2 (`aa27c1d`).
+2. Made the project public:
+   `gh repo edit j-p08/program-marketing --visibility public --accept-visibility-change-consequences`
+3. Turned on GitHub Pages from the top of `main`:
+   `gh api --method POST repos/j-p08/program-marketing/pages -f 'source[branch]=main' -f 'source[path]=/'`
+
+Nothing was pushed, committed, installed, or deleted.
+
+GitHub started two builds at the same moment. It cancelled one, so the status said `errored` for a short time. The other build finished, and the status is now `built`.
+
+### Results
+
+| Done means point | What I saw |
+|---|---|
+| The user said yes first | Yes. See "The user's yes" above. |
+| Asked before switching to Google Sites | Not needed. |
+| Opens in a private window without signing in | It opened with no sign-in using `curl` (code 200, no redirects) and in a private (incognito) Chrome session run by a command. I looked at the top part of the page there. No person has tried it by hand yet. |
+| Same words as the version that passed Task 2 | The online page is identical to `aa27c1d:index.html`, character for character. |
+| Final web address is written here | Yes, above. |
+
+### How to test it
+
+1. In Chrome, press Command + Shift + N to open a private window.
+2. Go to https://j-p08.github.io/program-marketing/. It should open without asking anyone to sign in.
+3. Check that the headline is "Your GED® can open the door to a better job or college." and the top note says it is a student project.
+4. Open it on a phone too, if possible.
+
+To compare the words again, run this in the project folder. No output means they match:
+`curl -fsS https://j-p08.github.io/program-marketing/ | diff - <(git show aa27c1d:index.html)`
+
+### What people can see now
+
+The project at https://github.com/j-p08/program-marketing and all its uploaded commits are public, including old versions, `work/`, `.claude/agents/`, and `CLAUDE.md`. The `.md` files I tried (`CLAUDE.md` and `work/build-notes.md`) also open at the web address.
+
+- **Secrets:** none found in any version of any file. The search looks for common patterns, so it can't prove there are none.
+- **Personal information:** the GitHub username `j-p08` and a GitHub "noreply" address are on every commit, with dates, times, and a US Pacific time zone. No personal email address was found.
+- **Contacts in the files:** only PCC's public GED phone number and email.
+
+### For later tasks
+
+- Every `git push` now goes public, and a changed `index.html` updates the live page. Ask the user first.
+- Commit `713223a` and the current changes in `work/` are not uploaded. The page does not need them.
+- **To undo:** turn Pages off with `gh api --method DELETE repos/j-p08/program-marketing/pages`, then make the project private with the command in step 2, using `private`. Ask the user first. This does not remove copies other people already made.
+
+### Unsure about
+
+- I did not test the live page on a real phone or in Safari.

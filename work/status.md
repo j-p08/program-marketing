@@ -2,7 +2,9 @@
 
 ## Current task
 
-Task 3: Put the page online. Not started yet. It needs a yes from the user before anything is made public.
+Task 4: Ask three people to read the page. Not started yet. Only the user contacts readers.
+
+Task 3 (Put the page online) passed on try 1 on December 27, 2026. The user said yes before the GitHub project was made public and GitHub Pages was turned on. The page is live at https://j-p08.github.io/program-marketing/
 
 Task 2 (Check the page's links, look, and phone layout) passed on December 26, 2026. The user also checked it by hand and agreed it meets its Done means. The user confirmed that the BLS link opens the right page, and decided to remove the Google font.
 
@@ -14,13 +16,13 @@ The Planner wrote seven tasks in work/tasks.md. The team lead checked them again
 
 The Planner is now set up as a subagent in .claude/agents/planner.md. It rewrote work/tasks.md in the new format on December 25, 2026. The plan still has seven tasks.
 
-The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has finished Tasks 1 and 2.
+The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has finished Tasks 1, 2, and 3.
 
-The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested Tasks 1 and 2. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
+The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested Tasks 1, 2, and 3. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
 
 ## Tries used
 
-0 out of 3 (Task 3)
+0 out of 3 (Task 4)
 
 ## Waiting for my approval
 
