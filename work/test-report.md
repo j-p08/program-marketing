@@ -1,75 +1,90 @@
 # Test report
 
-- **Task:** 7, Write the video script
-- **Try:** 1 out of 3
-- **Date:** December 27, 2026
+- **Task:** 1, Check every fact on the page (new round)
+- **Try:** 1 out of 3, tested again after the user's decisions
+- **Date:** December 28, 2026
 
-**In short:** I found nothing to fix. One thing needs a person: read the script aloud once with a timer.
+**In short:** The missing fact is now in the build notes, and I found nothing wrong on the page. This pass depends on two decisions you made today: your own check of the pay figures counts, and the 5 test failures caused by the offline page are accepted.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| It takes 25 to 30 seconds to read aloud, about 65 to 80 words | Fail: Could not check fully | The word count passes: 70 words. The time is not settled, because computer voices gave 24.4 to 31.3 seconds. See "Timing" below. |
-| It shows what is said and what is on screen for each part | Pass | All four parts have both. The part times (4, 14, 3 and 9 seconds) follow on with no gaps and add up to 30. The copy for reading aloud has the same words as the table. |
-| It ends with the first step and the web address | Pass | In the last part, the voice says "Your first step: Apply to PCC" and points to the address on the screen. Both are shown for all 9 seconds. The task does not say the address must be spoken. Typed as shown, it opens the live page. |
-| Every fact matches the web page | Pass | I compared each fact with `index.html`. "You may qualify" is kept for the fee waiver, and no prices are given. PCC's GED page today also supports the class subjects, in person or online, the fee waiver, and applying first. |
-| It is only a script. Nothing was filmed or edited. | Pass | The project has no video or sound files. The script is not on the live site. The Builder reports filming and uploading nothing. I can't see outside this project. |
+| Every PCC fact matches PCC's website | Pass | I opened PCC's pages again today and compared them with the whole page. Everything matches. See "PCC facts" below. |
+| Every other fact matches a trusted source | Pass, based partly on your check | **Pay figures:** no agent has seen the BLS page. It refused my request again today (error 403). This part rests only on your December 26 check, which you decided counts. **Test price:** I checked this myself. GED.com and PCC both say $44 per test, there are four tests, and 4 x $44 = $176. |
+| `work/build-notes.md` lists each fact with its source link and the date it was checked | Pass | The missing row is there, and its sources support it. Every fact now has a source and a date. |
+| Any fact without a source is removed from the page | Pass | I found a source for every fact except the BLS pay figures, which rest on your check. Nothing needs to be removed. |
 
-### Timing
+### What the Builder changed
 
-I had the Mac read the words into a temporary file, without playing it aloud.
+- **New row, "The CASAS reading and math tests show which classes fit you":** correct. PCC's page for ABE 0787 recommends a CASAS reading score of 221 or higher and a math score of 217 or higher. Its page for ABE 0792 requires a CASAS reading score of 235 or higher.
+- **New sentence under "Pay figures":** correct. It matches your decision in `work/status.md`.
+- **`index.html`:** not changed. It is the same as the version saved when Task 2 was finished.
 
-| Voice | Seconds | In 25 to 30? |
-|---|---|---|
-| Samantha (the default), normal speed | 24.4 | No, 0.6 short |
-| Samantha, slower (150 setting) | 26.9 | Yes |
-| Reed, normal speed | 28.2 | Yes |
-| Shelley, normal speed | 28.2 | Yes |
-| Fred, normal speed | 30.0 | Yes, just |
-| Kathy, normal speed | 31.3 | No, 1.3 over |
+### PCC facts
 
-The Builder's two times are correct. A calm reader will probably fit, but these voices disagree, so they can't prove it.
+| Fact on the page | Where PCC says it |
+|---|---|
+| $37 to $158, and $60 to $190 per term | GED page |
+| Some classes need a textbook; the schedule lists class costs | GED page. The two class pages I opened show fees of $90.80 and $62.20 |
+| Fee waiver: may qualify, ask at intake, apply each term | GED page |
+| Free practice and official tests may be available; ask your instructor | Online classes page |
+| Scholarship of up to $1,500 for credit classes, limited number, rules apply | Scholarship page: up to $1,500 over two terms, up to 16 a year |
+| Apply online; spring applications in by March 17 | GED page |
+| CASAS reading and math tests, on campus or remote; remote needs Windows | GED page and CASAS page |
+| Intake session, navigator, class options, pay when you register | GED page |
+| 971-722-6255 and ged-group@pcc.edu | GED page. The links use the same number and address |
+| Subjects, in person or online, who accepts a GED, trademark | GED page |
 
 ### "Never" rules
 
-- The student project note is on screen the whole time.
-- The script tells the video maker not to use PCC's logo or student stories, and it contains neither.
-- I found no personal information, passwords, or keys in the script.
+I found none broken: no made-up facts, PCC logo, private personal information, passwords, or API keys.
 
 ## Tests I ran
 
-All 52 tests passed.
+I ran all 65 tests: **60 passed and 5 failed.** No test was changed, skipped, or removed.
 
 | Test | New or old | Result |
 |---|---|---|
-| `tests/test_task7_script.py`: words, times, ending, address, facts, note, privacy (15 tests) | New | Pass |
-| `tests/test_task3_online.py`: the page is online and unchanged (4 tests) | Old | Pass |
-| `tests/test_task4_readers.py`: the reader message and results (7 tests) | Old | Pass |
-| `tests/test_task5_flyer.py`: the flyer (13 tests) | Old | Pass |
-| `tests/test_task6_posts.py`: the posts (13 tests) | Old | Pass |
+| `tests/test_task1_facts.py` (13 tests) | New this round | All passed, including the one that failed last time |
+| `tests/test_task3_online.py` (4 tests) | Old | 1 passed, 3 failed |
+| `tests/test_task4_readers.py` (7 tests) | Old | All passed |
+| `tests/test_task5_flyer.py` (13 tests) | Old | 12 passed, 1 failed |
+| `tests/test_task6_posts.py` (13 tests) | Old | All passed |
+| `tests/test_task7_script.py` (15 tests) | Old | 14 passed, 1 failed |
 
-- The new timing test uses the slower voice, so its pass does not settle the timing point.
-- I made 10 mistakes on purpose in a temporary copy, such as a wrong address. The new tests caught all 10.
+### The 5 failures you accepted
+
+These are still failures. They are the same 5 named in `work/status.md`, and there are no others.
+
+| Test | What it got |
+|---|---|
+| Task 3: `test_opens_without_signing_in` | 404 instead of 200 |
+| Task 3: `test_opens_in_private_chrome_window` | GitHub's "Site not found, 404" page |
+| Task 3: `test_same_words_as_approved_version` | The words of that 404 page instead of ours |
+| Task 5: `test_web_address_opens_this_page` | Error 404 |
+| Task 7: `test_shown_address_opens_the_page` | 404 instead of 200 |
+
+**Is the 404 the only cause?** Yes, as far as I can tell. I ran the same 5 tests against a temporary copy of `index.html` served only on this computer, and all 5 passed. The test files were not changed. Another GitHub Pages address opened normally, so the internet connection was not the problem.
 
 ## What to fix
 
-Nothing
+Nothing.
 
 ## Needs a person
 
-Read "Just the words" in `video-script.md` aloud once, at a calm pace, with a phone timer.
-
-- **If it takes 25 to 30 seconds:** tell the team lead the time. That settles the only open point.
-- **If it is shorter or longer:** tell the team lead the time, so the Builder can add or cut a few words.
+Nothing to fix or decide for the test. As always, the task still needs your yes before it is marked done or committed.
 
 ## Other notes
 
-- **Listening without looking:** someone who only hears the video won't get the address. Put the full link in the video's description, as the script's notes suggest.
-- **Typing the address:** it only works with a small "p" and "m" in `program-marketing`. With capitals there, the page is not found.
-- **Not drawn yet:** nobody can check how the screens look on a phone until someone makes them.
-- **GED® name:** open question 5 in `work/status.md` also applies to a video.
+These did not affect the verdict.
+
+- **The offline page affects later tasks.** You accepted the 5 failures for Task 1 only. The same 5 will fail in every later task while the page is offline. Task 3 can't pass offline, because its Done means says the page opens. Open question 6 in `work/status.md` covers this.
+- **Application page.** The Panther Portal tells people in "Community Education/non-credit" courses not to apply there, and PCC calls Adult Education a non-credit program. PCC's GED page still sends students to it, so our link is right. PCC can confirm at 971-722-6255.
+- **Two price ranges.** The large text shows only the lower one, $37 to $158. Whether to keep both is still an open question in `work/status.md`.
+- **Scholarship.** It is only for people who finished their GED within the last year. The page links to the rules but does not say this.
+- **Dates.** The last intake session PCC lists was December 9. PCC is closed through January 3, and applications sent before then are processed starting January 4. The March 17 date will go out of date after spring sign-ups.
 
 ## Verdict
 
-Escalate. Every other point passes, but only a person can confirm that reading it aloud takes 25 to 30 seconds. The computer voices gave times both inside and outside that range.
+Pass. Every Done means point is met, with the pay figures resting on your own check. My rules normally need every test to pass, so this pass depends on you accepting the 5 offline failures for Task 1. I found no other failures.

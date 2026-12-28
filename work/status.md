@@ -1,9 +1,12 @@
 # Status
 
-- **Current task:** None. All seven tasks are done.
-- **Tries used:** 0 out of 3 (no task is in progress)
-- **Last verdict:** Escalate (Task 7, try 1, December 27, 2026). Settled the same day, when the user timed the script at 25 to 30 seconds.
-- **Next owner:** The user, to choose what happens next
+- **Current task:** Task 2, Check the page's links, look, and phone layout (not started)
+- **Tries used:** 0 out of 3
+- **Last verdict:** Pass (Task 1, December 28, 2026). The user approved it the same day.
+- **Next owner:** The user, to say when to start Task 2
+- **User's decisions for Task 1 (December 28, 2026):**
+  1. The user's own December 26 check of the BLS pay figures counts for this round.
+  2. The user accepts the 5 test failures caused by the offline page, for Task 1. These are `test_opens_without_signing_in`, `test_opens_in_private_chrome_window`, `test_same_words_as_approved_version`, `test_web_address_opens_this_page`, and `test_shown_address_opens_the_page`. Any other failure still counts.
 
 ## History
 
@@ -11,7 +14,18 @@ After every step of the loop, add one short line at the bottom of this list. Say
 
 Format: `- Date, Task number, try number, agent: what happened`
 
-No loop steps yet. Replace this sentence with the first line.
+- December 28, 2026, Task 7, try 1, team lead: started a practice run at the user's request and sent the task to the Builder
+- December 28, 2026, Task 7, try 1, Builder: found the script already meets its Done means, left it unchanged, and marked the task ready for testing
+- December 28, 2026, Task 7, try 1, Tester: escalated. The script meets every Done means point, but 5 of 52 tests fail because the web page is offline
+- December 28, 2026, Task 7, try 1, team lead: the user accepted the script with the page offline, so the task is marked done again. The 5 tests that open the live page will keep failing
+- December 28, 2026, all tasks, team lead: at the user's request, set all seven tasks back to todo and unchecked their boxes. The finished files did not change
+- December 28, 2026, Task 1, try 1, team lead: started a new round of the loop with the first todo task and sent it to the Builder
+- December 28, 2026, Task 1, try 1, Builder: checked the facts again and left the page unchanged. The BLS website blocked the pay figures check, so those rest on the user's check from December 26. Marked the task ready for testing
+- December 28, 2026, Task 1, try 1, Tester: escalated. No wrong facts found. BLS blocked the pay figures check, 6 of 65 tests fail (5 because the page is offline, 1 because a fact is missing from the build notes)
+- December 28, 2026, Task 1, team lead: the user counted their December 26 pay check, accepted the 5 offline test failures for this task, and chose to retry. Tries stay at 0. Sent the task to the Builder to fix the notes
+- December 28, 2026, Task 1, try 1 (after the user's decisions), Builder: added the missing fact and its PCC sources to the build notes. The page did not change
+- December 28, 2026, Task 1, try 1 (after the user's decisions), Tester: passed. 60 of 65 tests passed, and the 5 failures are the ones the user accepted. Waiting for the user's approval
+- December 28, 2026, Task 1, team lead: the user approved the task, so it is marked done and committed. Task 2 is next and has not started
 
 ## Notes
 
@@ -43,7 +57,7 @@ The Builder is now set up as a subagent in .claude/agents/builder.md (December 2
 
 The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested all seven tasks. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
 
-TEAM.md now has a section called "The loop" (December 28, 2026). It says how the Builder and Tester take turns on a task. The loop has not been run.
+TEAM.md now has a section called "The loop" (December 28, 2026). It says how the Builder and Tester take turns on a task. The loop was first run on December 28, 2026, as a practice run on Task 7.
 
 ## Waiting for my approval
 
@@ -56,3 +70,4 @@ TEAM.md now has a section called "The loop" (December 28, 2026). It says how the
 3. PCC lists two class price ranges: $37 to $158, and $60 to $190 per term. Is it okay to show both? (Both are on the page now. If the wording changes, that part needs a new check.)
 4. Answered December 27, 2026: this did not come up. All three readers were counted as correct on the first step.
 5. Is it okay to use the name GED® on the flyer and web page? PCC's website says it may not be used without permission. The Tester suggests asking the teacher before handing out many copies.
+6. While the web page is offline, 5 tests that open it fail, so the Tester can't pass any new task. How should the team treat those tests? (Decide before starting a new task.)

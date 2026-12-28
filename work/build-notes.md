@@ -2,13 +2,15 @@
 
 _The Builder writes here after each task._
 
-## Task 1: Check every fact on the page (try 2)
+## Task 1: Check every fact on the page (new round, try 1)
 
-**Files changed:** `index.html`, `work/build-notes.md`
+**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `index.html` did not change.
 
-**Pay figures:** checked by the user, not by the Builder. See "Pay figures" below.
+**Result:** on December 28, 2026, I opened every source again except BLS. Every PCC and GED test fact on the page still matches, so no wording changed.
 
-### What changed in try 2
+**Not checked today:** the pay figures. BLS refused the automated request again (error 403). They rest on the user's own check on December 26, 2026. See "Pay figures" below.
+
+### Earlier round (December 26, 2026): what changed in try 2
 
 The Tester sent try 1 back with two fixes. Both are done, and nothing else on the page changed.
 
@@ -18,7 +20,7 @@ The Tester sent try 1 back with two fixes. Both are done, and nothing else on th
    - Why: PCC says this about its Spanish GED program. I looked again on December 26, 2026 and did not find it on PCC's main GED page, online classes page, testing page, or scholarship page. I also removed its source row and its "Unsure about" note below.
 2. **"Fact sources" table below:** added the missing row for "You pay for the tests separately from your classes".
 
-### What changed in try 1, and why
+### Earlier round (December 26, 2026): what changed in try 1, and why
 
 | Old wording | New wording | Why |
 |---|---|---|
@@ -31,37 +33,39 @@ No fact was removed.
 
 ### How to try it
 
-Open `index.html` in a web browser. The try 2 change is in the second common question, "Can I get a fee waiver?". The try 1 changes are in "Why earn a GED?", "What PCC offers", step 1, and the first common question.
+Open `index.html` in a web browser and compare it with the sources below. Nothing changed in this round. From the earlier round, the try 2 change is in the second common question, "Can I get a fee waiver?". The try 1 changes are in "Why earn a GED?", "What PCC offers", step 1, and the first common question.
 
 ### Fact sources
 
-The Builder opened and read all of these on December 26, 2026.
+The Builder opened and read all of these on December 28, 2026. The last row is the exception.
 
-| Fact on the page | Source |
-|---|---|
-| Classes are in person or online | https://www.pcc.edu/ged/ |
-| Many employers, community colleges and universities accept a GED | https://www.pcc.edu/ged/ |
-| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ |
-| Class fee waiver: may qualify, covered at intake, submit again each term | https://www.pcc.edu/ged/ |
-| Free practice tests and free official GED tests; ask your instructor about eligibility when you start class | https://www.pcc.edu/ged/online/ (see "Unsure about") |
-| Scholarship: up to $1,500, for credit classes, after finishing the GED through PCC, limited number (up to 16 a year), rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ |
-| Step 1: apply online; spring applications in by March 17 | https://www.pcc.edu/ged/ (its "Apply now" link goes to https://connect.pcc.edu/portal/app_login) |
-| Step 2: CASAS reading and math tests, on campus or remote; remote needs a Windows computer | https://www.pcc.edu/ged/ and https://www.pcc.edu/testing/casas-placement-testing/ |
-| Step 3: intake session, Adult Ed Navigator, class options, fee waiver | https://www.pcc.edu/ged/ |
-| Step 4: navigator helps you register; pay when you register | https://www.pcc.edu/ged/ |
-| Phone 971-722-6255 and email ged-group@pcc.edu | https://www.pcc.edu/ged/ |
-| Classes range from $37 to $158 | https://www.pcc.edu/ged/ and https://www.pcc.edu/ged/online/ |
-| Fees range from $60 to $190 per term | https://www.pcc.edu/ged/ |
-| Some classes need a textbook | https://www.pcc.edu/ged/ |
-| The class schedule lists the cost of each class | https://www.pcc.edu/schedule/winter/abe/ (I read the listings for ABE 0782, 0787, 0790, 0791, 0792 and 0793. Winter 2027 fees are $62.20 or $90.80 per class.) |
-| GED tests cost $44 each in Oregon | https://www.ged.com/policies/oregon.html and https://www.pcc.edu/testing/high-school-equivalency/ |
-| You pay for the tests separately from your classes | https://www.ged.com/policies/oregon.html (says you pay for the test online with a debit or credit card when you schedule it) and https://www.pcc.edu/ged/ (says you pay for classes when you register) |
-| $176 for all four tests | Math: 4 subjects x $44. PCC's testing page says there are four subjects. |
-| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ |
+| Fact on the page | Source | Date checked |
+|---|---|---|
+| Classes are in person or online | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Many employers, community colleges and universities accept a GED in place of a diploma | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Class fee waiver: may qualify, covered at intake, submit again each term | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Free practice tests and free official GED tests; ask your instructor about eligibility when you start class | https://www.pcc.edu/ged/online/ (see "Unsure about") | December 28, 2026 |
+| Scholarship: up to $1,500, for credit classes, after finishing the GED through PCC, limited number (up to 16 a year), rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | December 28, 2026 |
+| Step 1: apply online; spring applications in by March 17 | https://www.pcc.edu/ged/ (its "Apply now" link goes to https://connect.pcc.edu/portal/app_login) | December 28, 2026 |
+| Step 2: CASAS reading and math tests, on campus or remote; remote needs a Windows computer | https://www.pcc.edu/ged/ and https://www.pcc.edu/testing/casas-placement-testing/ | December 28, 2026 |
+| Step 2: The CASAS reading and math tests show which classes fit you | https://www.pcc.edu/schedule/winter/abe/abe0787/ (recommends CASAS reading and math scores) and https://www.pcc.edu/schedule/winter/abe/abe0792/ (requires a CASAS reading score) | December 28, 2026 |
+| Step 3: intake session, Adult Ed Navigator, class options, fee waiver | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Step 4: navigator helps you register; pay when you register | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Phone 971-722-6255 and email ged-group@pcc.edu | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Classes range from $37 to $158 | https://www.pcc.edu/ged/ and https://www.pcc.edu/ged/online/ | December 28, 2026 |
+| Fees range from $60 to $190 per term, depending on class schedule | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Some classes need a textbook, which you buy | https://www.pcc.edu/ged/ | December 28, 2026 |
+| The class schedule lists the cost of each class | https://www.pcc.edu/schedule/winter/abe/ (I read the listings for ABE 0782, 0787, 0790, 0791, 0792 and 0793. Winter 2027 fees are $62.20 or $90.80 per class.) | December 28, 2026 |
+| GED tests cost $44 each in Oregon | https://www.ged.com/policies/oregon.html and https://www.pcc.edu/testing/high-school-equivalency/ | December 28, 2026 |
+| You pay for the tests separately from your classes | https://www.ged.com/policies/oregon.html (pay online with a debit or credit card when you schedule the test) and https://www.pcc.edu/ged/ (pay for classes when you register) | December 28, 2026 |
+| $176 for all four tests | Math: 4 subjects x $44. https://www.pcc.edu/testing/high-school-equivalency/ says there are four subjects. | December 28, 2026 |
+| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ | December 28, 2026 |
+| Pay figures: $966, $770, and who they cover | https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm | December 26, 2026, by the user |
 
 ### Pay figures (checked by the user)
 
-The Bureau of Labor Statistics (BLS) website refused the Builder's automated request (error 403). The user was asked to compare the page with BLS in their own browser, and answered "Numbers match" on December 26, 2026. No agent has seen the BLS page.
+The Bureau of Labor Statistics (BLS) website refused the Builder's automated request (error 403). The user was asked to compare the page with BLS in their own browser, and answered "Numbers match" on December 26, 2026. No agent has seen the BLS page. On December 28, 2026 BLS refused the Builder again (error 403), so this was not checked again. The user decided on December 28, 2026 that their December 26 check counts for this round.
 
 Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.htm
 
@@ -77,6 +81,8 @@ Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.ht
 - **Intake dates.** Every session listed on PCC's GED page has passed (the last was December 9). Our page sends people there for the next dates, which PCC has not posted yet.
 - **Winter break.** PCC's application page says PCC is closed December 19, 2026 through January 3, 2027. Applications sent then are processed from January 4. Our page does not mention this.
 - **March 17.** PCC does not give the year. This date will go out of date after spring sign-ups.
+- **Which application.** PCC's GED page links "Apply now" to the Panther Portal, and so do we. But the portal page tells people in "Community Education/non-credit" courses not to apply there, and PCC's GED page calls Adult Education "a non-credit program". I followed the GED page. PCC can confirm at 971-722-6255.
+- **In person or online.** PCC's Winter 2027 schedule lists social studies (ABE 0792) and science (ABE 0793) online only. Math, reading and writing are listed both ways. The page is still correct, because PCC says classes are held in person and online, but not every subject is offered both ways each term.
 
 ## Task 2: Check the page's links, look, and phone layout (new try 1, after the user's decisions)
 
@@ -460,3 +466,14 @@ Open `video-script.md`. Read "Just the words" aloud at a calm pace with a timer.
 
 - **A real person's pace.** No person has timed it yet.
 - **How it looks.** The screen ideas have not been drawn, so nobody has checked that the address is easy to read on a phone.
+
+### Practice run of the loop (December 28, 2026, try 1)
+
+The user asked to send this finished task through the loop again.
+
+- **Files changed:** `work/build-notes.md` (this note) and Task 7's status in `work/tasks.md`. `video-script.md` did not change, because it already meets the Done means.
+- **Timing:** the script still has 70 spoken words. The user reported on December 27, 2026 that it takes 25 to 30 seconds to read aloud. This settles "A real person's pace" above.
+- **Facts:** each one still matches `index.html`. I also opened [PCC's GED page](https://www.pcc.edu/ged/) on December 28, 2026. It supports the class subjects, in person or online, the possible fee waiver, and applying first.
+- **Tests:** 14 of the 15 tests in `tests/test_task7_script.py` passed. `test_shown_address_opens_the_page` failed with a 404. This is expected, because the user made the project private on December 27, 2026.
+- **App check:** `index.html` can be read and has its headline and text. I did not open it in a browser. It did not change.
+- **How to try it:** same as above. The web address will not open while the page is offline.
