@@ -1,35 +1,44 @@
 # Test report
 
-- **Task:** 6, Write three social media posts
+- **Task:** 4, Ask three people to read the page
 - **Try:** 1 out of 3
 - **Date:** December 27, 2026
 
-**In short:** the three posts are ready to use as drafts. Nothing needs fixing.
+**In short:** the message is good and nothing needs fixing. One point needs a short answer from the user: did you contact the readers yourself?
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| Exactly three posts, each with its own main point | Pass | Facebook: a GED can help, and PCC can help you get ready. Instagram: ways to lower the cost. LinkedIn: the first step, Apply to PCC. |
-| Each has a platform, a date, and the web address | Pass | Facebook is Tuesday, January 5, 2027. Instagram is Thursday, January 7. LinkedIn is Tuesday, January 12. These match the user's choices, and the weekdays are right. Each post has the full address once. The address opens the live page, which is identical to `index.html`. |
-| Each fits its platform's length limit | Pass | My own count, with spaces, line breaks, and the link: Facebook 457, Instagram 534, LinkedIn 480. LinkedIn's help page says 3,000, and Meta's developer page says 2,200 for Instagram. For Facebook's 63,206, I found only news and marketing sites, not a page from Meta. |
-| Every fact matches the web page | Pass | I compared every fact with `index.html`. The limiting words are all kept: "may qualify", "may also be available", "up to $1,500", "a limited number", and "eligibility rules apply". The four steps are in the right order. I also opened PCC's GED, online classes, and scholarship pages today, and they agree. |
-| No student stories, real or made up | Pass | I read all three posts. None describes a person or has a quote. |
-| Human gate: nothing was posted without a yes | Pass | The user said "Only write them, post nothing". The team lead says no agent was given access to a social media account, and the Builder reports posting nothing. The Builder's setup file gives it no browser tool. I did not open any social media account to look. |
+| `reader-questions.md` has a short message with the web address and the two questions | Pass | The message has the right address once, and both questions word for word. The address opens the live page. The message does not mention the GED, classes, or applying, so it does not give the answers away. The answer guide comes after it, marked "DO NOT SEND". |
+| Human gate: the user contacted the readers. No agent contacted anyone. | Fail: Could not check | The user reported readers' answers, which suggests they contacted them. But the team lead says the user did not say so outright, and no file records it. The team lead says no agent was asked to contact anyone, and the agents report contacting no one. I can't check either part myself. |
+| The user reports that three people read the page and answered both questions correctly | Pass, on the user's word and decision | See "The readers' answers" below. By the written guide alone, Reader 1's first answer would not count. |
+| No reader's name or personal details are saved | Pass | I read the results and looked through the project's text files. Readers appear only as Reader 1, 2, and 3. The only phone number and email that belong to anyone are PCC's public ones. |
+| If a reader was confused, the page got one round of wording fixes, with a yes before upload | Pass, not needed | No reader was reported as confused. `index.html` has not changed since Task 2, and the live page has the same words. |
 
-I also checked that each post says "Student class project, not an official PCC post" as its second paragraph, and that no post says "we" or "our" as if PCC wrote it. There are no passwords, API keys, or personal information in `posts.md`.
+### The readers' answers
+
+No agent saw the readers' replies. This is all the user's word, passed to me by the team lead.
+
+| Reader | Question 1 | Question 2 |
+|---|---|---|
+| Reader 1 | The user gave the answer: PCC lets you complete a GED, as an equal to a diploma. **This does not meet the written guide**, which says "No" if they don't mention getting ready for the GED. The user was told this and chose to count it as correct. | Meets the guide: apply to PCC, then take the placement tests. |
+| Readers 2 and 3 | The user reported only "Yes", not the readers' words, so I can't compare them with the guide. | Same: only "Yes". |
+
+I passed this point because the Done means asks for the user's report. It does not say who decides what is correct, and the user made the choice knowing about the gap. The results table records that decision openly.
 
 ## Tests I ran
 
-All 30 tests passed.
+All 37 tests passed.
 
 | Test | New or old | Result |
 |---|---|---|
-| `tests/test_task6_posts.py`: number of posts, dates, link, length, facts, limiting words, step order, student note, wording, personal information (13 tests) | New | Pass |
-| `tests/test_task5_flyer.py`: the flyer (13 tests) | Old | Pass |
+| `tests/test_task4_readers.py`: message, address, questions, no answers given away, results table, emails and phone numbers (7 tests) | New | Pass |
 | `tests/test_task3_online.py`: the page is online and unchanged (4 tests) | Old | Pass |
+| `tests/test_task5_flyer.py`: the flyer (13 tests) | Old | Pass |
+| `tests/test_task6_posts.py`: the posts (13 tests) | Old | Pass |
 
-To check the new tests, I made 11 mistakes on purpose in a temporary copy of the posts, such as removing "up to". The tests caught all 11.
+To check the new tests, I made 9 mistakes on purpose in a temporary copy, such as a wrong address. The tests caught all 9. The tests can't prove who sent the message or what the readers said.
 
 ## What to fix
 
@@ -37,18 +46,17 @@ Nothing
 
 ## Needs a person
 
-Nothing for this task. Posting still needs the user's yes.
+The user needs to answer one question: **Did you contact all three readers yourself?**
+
+- **If yes:** the team lead can write that in `work/status.md`. It settles the only open point, and nothing needs to be rebuilt.
+- **If no:** tell the team lead who contacted them, without names.
 
 ## Other notes
 
-- **Intake sessions:** two posts mention the intake session. Today PCC's GED page lists no session after December 9, 2026. Before posting in January, check that PCC has added new dates.
-- **Fact check before posting:** the posts go out after the December 2026 check, so look at PCC's page again on the day.
-- **Instagram:** it needs an image, and none has been made. Links in captions can't be tapped, so the web address may need to go in the profile. `posts.md` says both.
-- **Not previewed:** I did not see how the posts look inside any app.
-- **Project finish date:** the posting dates are after the January 3, 2027 finish date. The task only asks for posts that are ready to use.
-- **Prices:** class prices are left off on purpose, because that question is still open.
-- **GED name:** whether it is okay to use GED® is still an open question in `work/status.md`. It applies to the posts too.
+- **What Reader 1's answer may show:** one reader of three did not say that PCC has classes to get ready for the test. They may have just given a short answer, or the page may not make it clear enough. No change is needed for this task.
+- **Readers 2 and 3:** the results table does not say that only "Yes" was reported. A short note would make the record clearer.
+- **Out of date:** in `work/status.md`, open question 2 (finding three readers) looks answered. Question 4 (visiting PCC's GED page first) did not come up in Reader 1's answer.
 
 ## Verdict
 
-Pass. Every Done means point is met, all 30 tests pass, and I found no broken "Never" rule.
+Escalate. The human gate needs the user to confirm that they contacted the readers, because no agent can check that. Every other point passes, with Reader 1's first answer counted by the user's decision, not by the written guide.

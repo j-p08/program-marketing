@@ -239,7 +239,7 @@ The project at https://github.com/j-p08/program-marketing and all its uploaded c
 
 ## Task 4: Ask three people to read the page (try 1, first part only)
 
-**Not ready for testing.** The task stays `todo` until the user reports the three readers' answers.
+**Update from the team lead, December 27, 2026:** the user reported all three readers' answers, so the task is ready for testing. The results are in `reader-questions.md`. The rest of this section was written before the answers came in.
 
 **Files changed:** `reader-questions.md` (new) and `work/build-notes.md`. `index.html` did not change.
 

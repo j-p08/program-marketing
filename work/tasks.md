@@ -58,13 +58,13 @@ A first version of the web page, `index.html`, already has all five parts from t
 4. **Ask three people to read the page**
    - **Goal:** Find out if readers can say what PCC offers and what to do first.
    - **Done means:**
-     - [ ] `reader-questions.md` has a short message the user can send, with the web address and two questions: "What does PCC offer?" and "What would you do first?"
-     - [ ] Human gate: the user contacted the readers. No agent contacted anyone.
-     - [ ] The user reports that three people read the page and answered both questions correctly.
-     - [ ] No reader's name or personal details are saved in the project.
-     - [ ] If a reader was confused, the page got one round of wording fixes, and the user said yes before the new version was uploaded. If it was still unclear after that, the user was asked what to do.
+     - [x] `reader-questions.md` has a short message the user can send, with the web address and two questions: "What does PCC offer?" and "What would you do first?"
+     - [x] Human gate: the user contacted the readers. No agent contacted anyone.
+     - [x] The user reports that three people read the page and answered both questions correctly.
+     - [x] No reader's name or personal details are saved in the project.
+     - [x] If a reader was confused, the page got one round of wording fixes, and the user said yes before the new version was uploaded. If it was still unclear after that, the user was asked what to do.
    - **Depends on:** 3
-   - **Status:** todo
+   - **Status:** done
 
 5. **Make the flyer**
    - **Goal:** Make a one-page flyer, `flyer.pdf`, with a QR code that opens the web page.
