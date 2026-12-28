@@ -2,7 +2,7 @@
 
 ## Current task
 
-All seven tasks are done. The project is not finished until the user says yes.
+**The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md is met.
 
 Task 7 (Write the video script) is done, on try 1, December 27, 2026. The Tester passed everything except the time a person takes to read it. The user then reported that it takes 25 to 30 seconds to read aloud. It is only a script. Nothing was filmed.
 
@@ -34,8 +34,7 @@ No task is in progress.
 
 ## Waiting for my approval
 
-1. Upload the newer commits to the public GitHub project.
-2. Call the project finished.
+1. Upload the newer commits to the public GitHub project. The user said not yet.
 
 ## Open questions
 
