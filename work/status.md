@@ -30,6 +30,8 @@ The Builder is now set up as a subagent in .claude/agents/builder.md (December 2
 
 The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested all seven tasks. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
 
+TEAM.md now has a section called "The loop" (December 28, 2026). It says how the Builder and Tester take turns on a task. The loop has not been run.
+
 ## Tries used
 
 No task is in progress.
