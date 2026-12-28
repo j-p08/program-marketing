@@ -1,9 +1,9 @@
 # Status
 
-- **Current task:** Task 3, Put the page online
+- **Current task:** Task 4, Ask three people to read the page
 - **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 2, December 28, 2026). The user approved it the same day. None yet for Task 3
-- **Next owner:** Builder
+- **Last verdict:** Pass (Task 3, December 28, 2026). The user approved it the same day. None yet for Task 4
+- **Next owner:** The user, to say whether the three readers' answers from December 27 still count. Then the Builder
 - **Plan for this run:** the user asked for the next 3 tasks (2, 3 and 4), one at a time, with a stop at every human gate
 
 ## History
@@ -34,6 +34,10 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 28, 2026, Task 2, try 1 (after the user's decision), Tester: passed. All 84 tests passed. Waiting for the user's approval
 - December 28, 2026, Task 2, team lead: the user approved the task, so it is marked done and committed
 - December 28, 2026, Task 3, try 1, team lead: sent the task to the Builder. The user already said yes to going online, and the page is live
+- December 28, 2026, Task 3, try 1, Builder: checked the live page and what is public, and updated the build notes. Found nothing private in the public files. Marked the task ready for testing
+- December 28, 2026, Task 3, try 1, Tester: passed. All 84 tests passed, and the live page matches the approved version. Waiting for the user's approval
+- December 28, 2026, Task 3, team lead: the user approved the task, so it is marked done and committed
+- December 28, 2026, Task 4, team lead: made it the current task and asked the user whether the December 27 reader answers still count
 
 ## Notes
 

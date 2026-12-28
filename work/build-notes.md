@@ -174,43 +174,48 @@ Open `index.html` in Chrome. To see the phone size, right-click the page, choose
 - I tested in Chrome on a computer, not on a real phone or in Safari. The font may look a little different on other devices.
 - PCC's application page says the process is different for non-credit students. The Tester noted this in Task 1. Our link is the same one PCC's GED page uses.
 
-## Task 3: Put the page online (try 1)
+## Task 3: Put the page online (new round, try 1)
 
 **The page is online.** Final web address, for Tasks 4 to 7:
 
 **https://j-p08.github.io/program-marketing/**
 
-**Files changed:** `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `index.html` did not change.
 
-**Date published and checked:** December 27, 2026
+**Date published again and checked:** December 28, 2026
 
 ### The user's yes
 
-On December 27, 2026, after being told what people would be able to see, the user said: "yes, make it public and turn on GitHub Pages". This came before either step was done.
+- **December 28, 2026 (this round):** the team lead told the user what would become public: the web page, the 12 files already on GitHub, and the history of the 21 commits already there. The user answered: "Yes, go online". This came before anything was made public again.
+- **December 27, 2026 (first time):** after being told what people would be able to see, the user said: "yes, make it public and turn on GitHub Pages". This came before either step was done.
 
-Google Sites was not needed, because GitHub Pages worked.
+Google Sites was not needed either time, because GitHub Pages worked.
 
 ### What was done
 
-1. Checked that the GitHub project was still private, Pages was off, and GitHub's `index.html` matched the version that passed Task 2 (`aa27c1d`).
+**December 27, 2026:** the project was made public and Pages was turned on. Later that day, after the project was finished, the user asked to make it private again. That took the page offline (error 404).
+
+**December 28, 2026:** after the user's yes, the team lead did these steps. The Builder did not repeat them.
+
+1. Checked that GitHub's `main` branch was the reviewed version.
 2. Made the project public:
    `gh repo edit j-p08/program-marketing --visibility public --accept-visibility-change-consequences`
 3. Turned on GitHub Pages from the top of `main`:
    `gh api --method POST repos/j-p08/program-marketing/pages -f 'source[branch]=main' -f 'source[path]=/'`
 
-Nothing was pushed, committed, installed, or deleted.
+Nothing was uploaded (pushed). The team lead saw the status say `errored` at first, and the address gave a 404 for about a minute. Then the page opened and the status said `built`. GitHub's list shows two builds started one second apart: one was cancelled and the other succeeded. The same thing happened on December 27.
 
-GitHub started two builds at the same moment. It cancelled one, so the status said `errored` for a short time. The other build finished, and the status is now `built`.
-
-### Results
+### Results (checked by the Builder, December 28, 2026)
 
 | Done means point | What I saw |
 |---|---|
-| The user said yes first | Yes. See "The user's yes" above. |
+| The user said yes first | Yes, as reported by the team lead and recorded in `work/status.md`. See "The user's yes" above. |
 | Asked before switching to Google Sites | Not needed. |
-| Opens in a private window without signing in | It opened with no sign-in using `curl` (code 200, no redirects) and in a private (incognito) Chrome session run by a command. I looked at the top part of the page there. No person has tried it by hand yet. |
-| Same words as the version that passed Task 2 | The online page is identical to `aa27c1d:index.html`, character for character. |
+| Opens in a private window without signing in | It opened with no sign-in using `curl` (code 200, no redirects) and in a private (incognito) Chrome session with a new, empty profile, run by a command. I looked at a picture of the top part of the page. I have no record of a person trying a private window by hand. |
+| Same words as the version that passed Task 2 | The online page is identical to `index.html`, byte for byte. That file has not changed since `aa27c1d`, and it is the version that passed Task 2 again today. |
 | Final web address is written here | Yes, above. |
+
+The 4 tests in `tests/test_task3_online.py` passed.
 
 ### How to test it
 
@@ -224,21 +229,28 @@ To compare the words again, run this in the project folder. No output means they
 
 ### What people can see now
 
-The project at https://github.com/j-p08/program-marketing and all its uploaded commits are public, including old versions, `work/`, `.claude/agents/`, and `CLAUDE.md`. The `.md` files I tried (`CLAUDE.md` and `work/build-notes.md`) also open at the web address.
+The project at https://github.com/j-p08/program-marketing is public. GitHub's newest commit is `0510e24` (December 26, 2026). People can see:
 
-- **Secrets:** none found in any version of any file. The search looks for common patterns, so it can't prove there are none.
+- **12 files:** `index.html`, `CLAUDE.md`, `SPEC.md`, `TEAM.md`, `.gitignore`, the three files in `.claude/agents/`, and the four files in `work/`. These are the December 26 versions. The `.md` files I tried (`SPEC.md` and `work/status.md`) also open at the web address.
+- **21 commits:** all their messages and older versions of those files.
+
+**Not on GitHub:** the 14 newer commits on this computer, from `713223a` to `a3218ca`. They include the flyer, posts, video script, reader questions, and tests. GitHub gave a 404 for `a3218ca`, and `flyer.pdf` and `posts.md` give a 404 at the web address.
+
+What I found when I searched every public file and commit:
+
+- **Secrets:** none found. The search looks for common patterns, so it can't prove there are none.
 - **Personal information:** the GitHub username `j-p08` and a GitHub "noreply" address are on every commit, with dates, times, and a US Pacific time zone. No personal email address was found.
 - **Contacts in the files:** only PCC's public GED phone number and email.
 
 ### For later tasks
 
-- Every `git push` now goes public, and a changed `index.html` updates the live page. Ask the user first.
-- Commit `713223a` and the current changes in `work/` are not uploaded. The page does not need them.
+- Every `git push` now goes public, and a changed `index.html` updates the live page. Ask the user first. On December 28, 2026 the user said not yet to uploading the newer commits. The page does not need them.
+- If the project is made private again, the page, the flyer's QR code, and the links in the posts and script stop working.
 - **To undo:** turn Pages off with `gh api --method DELETE repos/j-p08/program-marketing/pages`, then make the project private with the command in step 2, using `private`. Ask the user first. This does not remove copies other people already made.
 
 ### Unsure about
 
-- I did not test the live page on a real phone or in Safari.
+- I did not test the live page on a real phone or in Safari. The user's phone scan of the flyer on December 27, 2026 did open it, before it went offline.
 
 ## Task 4: Ask three people to read the page (try 1, first part only)
 

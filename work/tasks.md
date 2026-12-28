@@ -47,13 +47,13 @@ A first version of the web page, `index.html`, already has all five parts from t
 3. **Put the page online**
    - **Goal:** Publish the page on GitHub Pages so anyone can open it.
    - **Done means:**
-     - [ ] Human gate: the user said yes before anything was uploaded to GitHub, the project was made public, or GitHub Pages was turned on.
-     - [ ] If GitHub Pages was too hard, the user was asked before switching to Google Sites.
-     - [ ] The page opens in a private browser window without signing in.
-     - [ ] The online page shows the same words as the version that passed Task 2.
-     - [ ] The final web address is written in `work/build-notes.md`.
+     - [x] Human gate: the user said yes before anything was uploaded to GitHub, the project was made public, or GitHub Pages was turned on.
+     - [x] If GitHub Pages was too hard, the user was asked before switching to Google Sites.
+     - [x] The page opens in a private browser window without signing in.
+     - [x] The online page shows the same words as the version that passed Task 2.
+     - [x] The final web address is written in `work/build-notes.md`.
    - **Depends on:** 1, 2
-   - **Status:** todo
+   - **Status:** done
 
 4. **Ask three people to read the page**
    - **Goal:** Find out if readers can say what PCC offers and what to do first.
