@@ -3,7 +3,8 @@
 - **Current task:** Task 4, Ask three people to read the page
 - **Tries used:** 0 out of 3
 - **Last verdict:** Pass (Task 3, December 28, 2026). The user approved it the same day. None yet for Task 4
-- **Next owner:** The user, to say whether the three readers' answers from December 27 still count. Then the Builder
+- **Next owner:** The user, to restart Task 4 or leave it paused. The loop is stopped
+- **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
 - **Plan for this run:** the user asked for the next 3 tasks (2, 3 and 4), one at a time, with a stop at every human gate
 
 ## History
@@ -38,12 +39,15 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 28, 2026, Task 3, try 1, Tester: passed. All 84 tests passed, and the live page matches the approved version. Waiting for the user's approval
 - December 28, 2026, Task 3, team lead: the user approved the task, so it is marked done and committed
 - December 28, 2026, Task 4, team lead: made it the current task and asked the user whether the December 27 reader answers still count
+- December 28, 2026, Task 4, try 1, team lead: the user said the December 27 reader answers count. Sent the task to the Builder
+- December 28, 2026, Task 4, try 1, team lead: the user stopped the loop before the Builder changed any files. The Tester had not started
+- December 28, 2026, team lead: the user asked to upload the progress to GitHub, so the newer commits were uploaded to the public project
 
 ## Notes
 
 **The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md was met at that time.
 
-**The web page is online again.** On December 28, 2026, after being told what people could see, the user said "Yes, go online". The team lead then made the GitHub project public and turned on GitHub Pages. The page opens at https://j-p08.github.io/program-marketing/ and is identical to index.html. Nothing new was uploaded. Every later upload to GitHub will be public, so ask the user first.
+**The web page is online again.** On December 28, 2026, after being told what people could see, the user said "Yes, go online". The team lead then made the GitHub project public and turned on GitHub Pages. The page opens at https://j-p08.github.io/program-marketing/ and is identical to index.html. Every later upload to GitHub will be public, so ask the user first.
 
 Earlier note, no longer true: The web page is offline. On December 27, 2026, after the project was finished, the user asked to make the GitHub project private and accepted that the page and QR code might stop working. The project is now private, and the page address gives a 404 "not found". The flyer's QR code and the links in the posts and video script do not work while the page is offline. Tests that open the live page are expected to fail.
 
@@ -75,7 +79,7 @@ TEAM.md now has a section called "The loop" (December 28, 2026). It says how the
 
 ## Waiting for my approval
 
-1. Upload the newer commits to the GitHub project. It is public again, so an upload would make them public. The user said not yet.
+Nothing right now. On December 28, 2026, the user asked to upload the newer commits to GitHub.
 
 ## Open questions
 
