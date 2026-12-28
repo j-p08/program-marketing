@@ -2,7 +2,9 @@
 
 ## Current task
 
-**The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md is met.
+**The project is finished.** The user said yes on December 27, 2026. All seven tasks are done, and the "Done means" list in SPEC.md was met at that time.
+
+**The web page is offline.** On December 27, 2026, after the project was finished, the user asked to make the GitHub project private and accepted that the page and QR code might stop working. The project is now private, and the page address gives a 404 "not found". The flyer's QR code and the links in the posts and video script do not work while the page is offline. Tests that open the live page are expected to fail.
 
 Task 7 (Write the video script) is done, on try 1, December 27, 2026. The Tester passed everything except the time a person takes to read it. The user then reported that it takes 25 to 30 seconds to read aloud. It is only a script. Nothing was filmed.
 
@@ -12,7 +14,7 @@ Task 6 (Write three social media posts) passed on try 1 on December 27, 2026. Th
 
 Task 5 (Make the flyer) is done, on try 1, December 27, 2026. The Tester passed everything except the phone scan, which only a person can do. The user then scanned the QR code with a phone and said it opened the page. The user then checked a printed copy and said it looks great and everything works.
 
-Task 3 (Put the page online) passed on try 1 on December 27, 2026. The user said yes before the GitHub project was made public and GitHub Pages was turned on. The page is live at https://j-p08.github.io/program-marketing/
+Task 3 (Put the page online) passed on try 1 on December 27, 2026. The user said yes before the GitHub project was made public and GitHub Pages was turned on. The page was live at https://j-p08.github.io/program-marketing/ until the project was made private.
 
 Task 2 (Check the page's links, look, and phone layout) passed on December 26, 2026. The user also checked it by hand and agreed it meets its Done means. The user confirmed that the BLS link opens the right page, and decided to remove the Google font.
 
@@ -34,7 +36,7 @@ No task is in progress.
 
 ## Waiting for my approval
 
-1. Upload the newer commits to the public GitHub project. The user said not yet.
+1. Upload the newer commits to the GitHub project, which is now private. The user said not yet.
 
 ## Open questions
 
