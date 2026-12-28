@@ -1,44 +1,56 @@
 # Test report
 
-- **Task:** 4, Ask three people to read the page
+- **Task:** 7, Write the video script
 - **Try:** 1 out of 3
 - **Date:** December 27, 2026
 
-**In short:** the message is good and nothing needs fixing. One point needs a short answer from the user: did you contact the readers yourself?
+**In short:** I found nothing to fix. One thing needs a person: read the script aloud once with a timer.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| `reader-questions.md` has a short message with the web address and the two questions | Pass | The message has the right address once, and both questions word for word. The address opens the live page. The message does not mention the GED, classes, or applying, so it does not give the answers away. The answer guide comes after it, marked "DO NOT SEND". |
-| Human gate: the user contacted the readers. No agent contacted anyone. | Fail: Could not check | The user reported readers' answers, which suggests they contacted them. But the team lead says the user did not say so outright, and no file records it. The team lead says no agent was asked to contact anyone, and the agents report contacting no one. I can't check either part myself. |
-| The user reports that three people read the page and answered both questions correctly | Pass, on the user's word and decision | See "The readers' answers" below. By the written guide alone, Reader 1's first answer would not count. |
-| No reader's name or personal details are saved | Pass | I read the results and looked through the project's text files. Readers appear only as Reader 1, 2, and 3. The only phone number and email that belong to anyone are PCC's public ones. |
-| If a reader was confused, the page got one round of wording fixes, with a yes before upload | Pass, not needed | No reader was reported as confused. `index.html` has not changed since Task 2, and the live page has the same words. |
+| It takes 25 to 30 seconds to read aloud, about 65 to 80 words | Fail: Could not check fully | The word count passes: 70 words. The time is not settled, because computer voices gave 24.4 to 31.3 seconds. See "Timing" below. |
+| It shows what is said and what is on screen for each part | Pass | All four parts have both. The part times (4, 14, 3 and 9 seconds) follow on with no gaps and add up to 30. The copy for reading aloud has the same words as the table. |
+| It ends with the first step and the web address | Pass | In the last part, the voice says "Your first step: Apply to PCC" and points to the address on the screen. Both are shown for all 9 seconds. The task does not say the address must be spoken. Typed as shown, it opens the live page. |
+| Every fact matches the web page | Pass | I compared each fact with `index.html`. "You may qualify" is kept for the fee waiver, and no prices are given. PCC's GED page today also supports the class subjects, in person or online, the fee waiver, and applying first. |
+| It is only a script. Nothing was filmed or edited. | Pass | The project has no video or sound files. The script is not on the live site. The Builder reports filming and uploading nothing. I can't see outside this project. |
 
-### The readers' answers
+### Timing
 
-No agent saw the readers' replies. This is all the user's word, passed to me by the team lead.
+I had the Mac read the words into a temporary file, without playing it aloud.
 
-| Reader | Question 1 | Question 2 |
+| Voice | Seconds | In 25 to 30? |
 |---|---|---|
-| Reader 1 | The user gave the answer: PCC lets you complete a GED, as an equal to a diploma. **This does not meet the written guide**, which says "No" if they don't mention getting ready for the GED. The user was told this and chose to count it as correct. | Meets the guide: apply to PCC, then take the placement tests. |
-| Readers 2 and 3 | The user reported only "Yes", not the readers' words, so I can't compare them with the guide. | Same: only "Yes". |
+| Samantha (the default), normal speed | 24.4 | No, 0.6 short |
+| Samantha, slower (150 setting) | 26.9 | Yes |
+| Reed, normal speed | 28.2 | Yes |
+| Shelley, normal speed | 28.2 | Yes |
+| Fred, normal speed | 30.0 | Yes, just |
+| Kathy, normal speed | 31.3 | No, 1.3 over |
 
-I passed this point because the Done means asks for the user's report. It does not say who decides what is correct, and the user made the choice knowing about the gap. The results table records that decision openly.
+The Builder's two times are correct. A calm reader will probably fit, but these voices disagree, so they can't prove it.
+
+### "Never" rules
+
+- The student project note is on screen the whole time.
+- The script tells the video maker not to use PCC's logo or student stories, and it contains neither.
+- I found no personal information, passwords, or keys in the script.
 
 ## Tests I ran
 
-All 37 tests passed.
+All 52 tests passed.
 
 | Test | New or old | Result |
 |---|---|---|
-| `tests/test_task4_readers.py`: message, address, questions, no answers given away, results table, emails and phone numbers (7 tests) | New | Pass |
+| `tests/test_task7_script.py`: words, times, ending, address, facts, note, privacy (15 tests) | New | Pass |
 | `tests/test_task3_online.py`: the page is online and unchanged (4 tests) | Old | Pass |
+| `tests/test_task4_readers.py`: the reader message and results (7 tests) | Old | Pass |
 | `tests/test_task5_flyer.py`: the flyer (13 tests) | Old | Pass |
 | `tests/test_task6_posts.py`: the posts (13 tests) | Old | Pass |
 
-To check the new tests, I made 9 mistakes on purpose in a temporary copy, such as a wrong address. The tests caught all 9. The tests can't prove who sent the message or what the readers said.
+- The new timing test uses the slower voice, so its pass does not settle the timing point.
+- I made 10 mistakes on purpose in a temporary copy, such as a wrong address. The new tests caught all 10.
 
 ## What to fix
 
@@ -46,17 +58,18 @@ Nothing
 
 ## Needs a person
 
-The user needs to answer one question: **Did you contact all three readers yourself?**
+Read "Just the words" in `video-script.md` aloud once, at a calm pace, with a phone timer.
 
-- **If yes:** the team lead can write that in `work/status.md`. It settles the only open point, and nothing needs to be rebuilt.
-- **If no:** tell the team lead who contacted them, without names.
+- **If it takes 25 to 30 seconds:** tell the team lead the time. That settles the only open point.
+- **If it is shorter or longer:** tell the team lead the time, so the Builder can add or cut a few words.
 
 ## Other notes
 
-- **What Reader 1's answer may show:** one reader of three did not say that PCC has classes to get ready for the test. They may have just given a short answer, or the page may not make it clear enough. No change is needed for this task.
-- **Readers 2 and 3:** the results table does not say that only "Yes" was reported. A short note would make the record clearer.
-- **Out of date:** in `work/status.md`, open question 2 (finding three readers) looks answered. Question 4 (visiting PCC's GED page first) did not come up in Reader 1's answer.
+- **Listening without looking:** someone who only hears the video won't get the address. Put the full link in the video's description, as the script's notes suggest.
+- **Typing the address:** it only works with a small "p" and "m" in `program-marketing`. With capitals there, the page is not found.
+- **Not drawn yet:** nobody can check how the screens look on a phone until someone makes them.
+- **GED® name:** open question 5 in `work/status.md` also applies to a video.
 
 ## Verdict
 
-Escalate. The human gate needs the user to confirm that they contacted the readers, because no agent can check that. Every other point passes, with Reader 1's first answer counted by the user's decision, not by the written guide.
+Escalate. Every other point passes, but only a person can confirm that reading it aloud takes 25 to 30 seconds. The computer voices gave times both inside and outside that range.

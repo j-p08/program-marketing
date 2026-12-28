@@ -2,7 +2,9 @@
 
 ## Current task
 
-Task 7: Write the video script. Not started yet.
+All seven tasks are done. The project is not finished until the user says yes.
+
+Task 7 (Write the video script) is done, on try 1, December 27, 2026. The Tester passed everything except the time a person takes to read it. The user then reported that it takes 25 to 30 seconds to read aloud. It is only a script. Nothing was filmed.
 
 Task 4 (Ask three people to read the page) is done, on try 1, December 27, 2026. The user confirmed that they contacted all three readers themselves, which was the only point the Tester could not check. The user reported that all three answered both questions correctly. Reader 1's first answer did not mention classes or getting ready for the test, and the user decided to count it as correct. Results are in reader-questions.md, without names.
 
@@ -22,17 +24,18 @@ The Planner wrote seven tasks in work/tasks.md. The team lead checked them again
 
 The Planner is now set up as a subagent in .claude/agents/planner.md. It rewrote work/tasks.md in the new format on December 25, 2026. The plan still has seven tasks.
 
-The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has finished Tasks 1 to 6.
+The Builder is now set up as a subagent in .claude/agents/builder.md (December 26, 2026). It has finished all seven tasks.
 
-The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested Tasks 1 to 6. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
+The Tester is now set up as a subagent in .claude/agents/tester.md (December 26, 2026). It has tested all seven tasks. Its instructions were updated on December 27, 2026: it now writes automated tests in tests/ and runs all of them each time.
 
 ## Tries used
 
-0 out of 3 (Task 7)
+No task is in progress.
 
 ## Waiting for my approval
 
-Nothing right now.
+1. Upload the newer commits to the public GitHub project.
+2. Call the project finished.
 
 ## Open questions
 

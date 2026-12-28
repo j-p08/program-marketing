@@ -93,10 +93,10 @@ A first version of the web page, `index.html`, already has all five parts from t
 7. **Write the video script**
    - **Goal:** Write a script for a 30-second video in `video-script.md`.
    - **Done means:**
-     - [ ] It takes 25 to 30 seconds to read aloud, about 65 to 80 words.
-     - [ ] It shows what is said and what is on screen for each part.
-     - [ ] It ends with the first step and the web address.
-     - [ ] Every fact matches the web page.
-     - [ ] It is only a script. Nothing was filmed or edited.
+     - [x] It takes 25 to 30 seconds to read aloud, about 65 to 80 words.
+     - [x] It shows what is said and what is on screen for each part.
+     - [x] It ends with the first step and the web address.
+     - [x] Every fact matches the web page.
+     - [x] It is only a script. Nothing was filmed or edited.
    - **Depends on:** 3
-   - **Status:** todo
+   - **Status:** done

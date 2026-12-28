@@ -404,3 +404,59 @@ No new facts were added. PCC's website was not opened again for this task. The o
 - **How the posts look.** I did not preview them in any app.
 - **Instagram image.** Instagram needs one. Making it is not part of this task.
 - **Before posting.** Check that the facts on the page are still right, because the posts go out after the December 2026 fact check.
+
+## Task 7: Write the video script (try 1)
+
+**Files changed:** `video-script.md` (new), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+
+**Date:** December 27, 2026
+
+### What was made, and why
+
+A script only. Nothing was filmed, recorded for use, edited, or uploaded.
+
+- **Classes come early and get the most time.** One of the three readers did not mention them after reading the page. The script both says and shows that PCC classes help people get ready for the GED test.
+- **The web address is shown, not read aloud.** It is long and hard to follow by ear. The voice says "visit the web page on your screen", and the address stays up for all 9 seconds of the last part. It is shown without `https://` and the last `/` so it is shorter to read and type. That short version opens the live page.
+- **Left out:** class prices (the two ranges are still an open question), the March 17 date, and intake session dates.
+- **Left out to keep it short:** the free tests and the scholarship.
+
+### Word count and timing
+
+A script counted the words between spaces in the "What is said" column. The plain-text version has exactly the same words.
+
+| Part | Words | Time in the script | Mac voice, default speed | Mac voice, slower |
+|---|---|---|---|---|
+| 1 | 12 | 4 seconds | 3.1 | 3.5 |
+| 2 | 31 | 14 seconds | 12.6 | 13.9 |
+| 3 | 8 | 3 seconds | 2.4 | 2.6 |
+| 4 | 19 | 9 seconds | 6.2 | 6.8 |
+| **Total** | **70** | **30 seconds** | **24.4** | **26.9** |
+
+- "GED" and "PCC" count as one word each. Counting every letter as a word gives 78, still inside 65 to 80.
+- The totals come from reading the whole script in one go, so they differ a little from the parts added up.
+- **Method:** `say -o` wrote the speech to a temporary file outside the project, and `afinfo` gave its length. "Slower" is `say -r 150`. The temporary file was removed.
+- This is an estimate, not proof. At its default speed, the Mac voice finishes just under 25 seconds. A calm pace fits 25 to 30.
+
+### Fact sources
+
+No new facts were added. PCC's website was not opened again for this task. The original sources are in the Task 1 table.
+
+| In the script | Part | Where it is in `index.html` |
+|---|---|---|
+| A GED can open the door to a better job or college | 1 | Headline |
+| PCC has classes to help you get ready for the GED test | 2 | Pitch under the headline, and "What PCC offers", first item |
+| Reading, writing, math, social studies and science | 2 | "What PCC offers", first item |
+| In person or online | 2 | Pitch, and "What PCC offers", second item |
+| You may qualify for a class fee waiver | 3 | "What PCC offers", third item, and "Can I get a fee waiver?" |
+| First step: Apply to PCC | 4 | "How to get started", step 1 |
+| The web page shows how to get started | 4 | "How to get started" |
+| Student class project, not official | All | Top note and footer |
+
+### How to try it
+
+Open `video-script.md`. Read "Just the words" aloud at a calm pace with a timer. It should take 25 to 30 seconds.
+
+### Unsure about
+
+- **A real person's pace.** No person has timed it yet.
+- **How it looks.** The screen ideas have not been drawn, so nobody has checked that the address is easy to read on a phone.
