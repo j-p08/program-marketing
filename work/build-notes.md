@@ -252,46 +252,53 @@ What I found when I searched every public file and commit:
 
 - I did not test the live page on a real phone or in Safari. The user's phone scan of the flyer on December 27, 2026 did open it, before it went offline.
 
-## Task 4: Ask three people to read the page (try 1, first part only)
+## Task 4: Ask three people to read the page (new round, try 1)
 
-**Update from the team lead, December 27, 2026:** the user reported all three readers' answers, so the task is ready for testing. The results are in `reader-questions.md`. The rest of this section was written before the answers came in.
+**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `reader-questions.md` and `index.html` did not change.
 
-**Files changed:** `reader-questions.md` (new) and `work/build-notes.md`. `index.html` did not change.
+**Date:** December 29, 2026
 
-**Date:** December 27, 2026
+**Result:** `reader-questions.md` already meets the Done means, so I left it alone. No agent contacted anyone.
 
-### What was made, and why
+### The user's decisions
 
-`reader-questions.md` has two parts:
+- **December 27, 2026:** the user confirmed that they contacted all three readers themselves, and reported that all three answered both questions correctly. They chose to count Reader 1's first answer as correct, even though it did not mention classes or test prep.
+- **December 28, 2026:** the user said those answers count for this round.
 
-1. A message the user can copy and send, with the web address, the two questions, and a reply date of January 1.
-2. A part marked "DO NOT SEND", with a guide to correct answers and an empty results table.
+### Results
 
-The message does not mention the GED or applying, so it does not give away the answers. No agent contacted anyone.
+| Done means point | What I saw |
+|---|---|
+| Message with the web address and two questions | Yes. The message has the right address and exactly the two questions. The address opens (code 200). |
+| The user contacted the readers | Yes, on the user's word. I can't check this. |
+| Three people answered both questions correctly | Yes, on the user's word and their decision about Reader 1. By the written guide alone, Reader 1's first answer would be a "No". |
+| No names or personal details saved | None found. I read `reader-questions.md`, and searched the project's text files for emails and phone numbers. Only PCC's public ones came up. I also searched the project's history for lines about Reader 1, 2, or 3, and found no names. |
+| If a reader was confused, one round of wording fixes | Not needed. No confusion was reported. |
+
+**The page is the same one the readers read.** `index.html` is identical in the approved version (`aa27c1d`, December 26), the version saved when the answers were recorded (`ab38e49`, December 27), GitHub's `main`, and today's file. The live page matches it too.
 
 ### How to try it
 
-Open `reader-questions.md`. Copy the message from the box in Part 1 and send it to three people. Record results in Part 2 without names or personal details.
+1. Open `reader-questions.md` and read the message and the results table.
+2. In the project folder, run `python3 -B -m unittest tests/test_task4_readers.py`.
+3. To see that the page has not changed, run `git diff aa27c1d -- index.html`. No output means no changes.
 
 ### Fact sources
 
-No new facts were added. The web address is https://j-p08.github.io/program-marketing/ (from Task 3). The answer guide comes only from `index.html`, whose sources are in the Task 1 table.
+No new facts were added. The message has no PCC facts to check except PCC's full name. The answer guide's facts match `index.html`, and I opened PCC's pages again today.
 
-| In the answer guide | Where it is in `index.html` |
-|---|---|
-| Classes that help you get ready for the GED test, in person or online | Pitch at the top, and "What PCC offers" |
-| Possible help with costs, and the scholarship | "What PCC offers" |
-| Apply to PCC first, with the online application | "How to get started", step 1 |
-| Later steps: placement tests, intake session, register and pay | "How to get started", steps 2 to 4 |
-
-### Waiting on the user
-
-- Send the message to three people.
-- Report whether each reader got both questions right, and what was confusing.
+| Fact in the answer guide | Source | Date checked |
+|---|---|---|
+| Classes help you get ready for the GED test, in person or online | https://www.pcc.edu/ged/ | December 29, 2026 |
+| There may be help with costs (a class fee waiver) | https://www.pcc.edu/ged/ | December 29, 2026 |
+| Scholarship to apply for after finishing a GED through PCC | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ | December 29, 2026 |
+| Applying to PCC is step 1. Placement tests, the intake session, and paying come later | https://www.pcc.edu/ged/ | December 29, 2026 |
 
 ### Unsure about
 
-- **"Visit PCC's GED page" as the first step.** The last part of the page says "Ready to take the first step?" above a button to PCC's GED page, but step 1 in the list is "Apply to PCC". Readers may give either answer. The guide says to ask one follow-up question. The user can change that rule.
+- **Reader answers are public now.** The December 28 upload put `reader-questions.md` on GitHub, and it opens at the web address. It has no names, but it does describe Reader 1's answer. The Task 3 list of what is public was written before that upload.
+- **The answer guide is public too.** Use a new check if you ever ask more readers, because they could find the answers.
+- **Two "first steps" on the page.** The last part says "Ready to take the first step?" above a button to PCC's GED page, but step 1 is "Apply to PCC". No reader was reported as confused by this, so nothing was changed.
 
 ## Task 5: Make the flyer (try 1)
 

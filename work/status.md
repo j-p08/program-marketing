@@ -2,8 +2,8 @@
 
 - **Current task:** Task 4, Ask three people to read the page
 - **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 3, December 28, 2026). The user approved it the same day. None yet for Task 4
-- **Next owner:** The user, to restart Task 4 or leave it paused. The loop is stopped
+- **Last verdict:** Pass (Task 4, December 29, 2026). The user approved it the same day
+- **Next owner:** The user, to say when to start Task 5 (Make the flyer). The loop is stopped
 - **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
 - **Plan for this run:** the user asked for the next 3 tasks (2, 3 and 4), one at a time, with a stop at every human gate
 
@@ -42,6 +42,10 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 28, 2026, Task 4, try 1, team lead: the user said the December 27 reader answers count. Sent the task to the Builder
 - December 28, 2026, Task 4, try 1, team lead: the user stopped the loop before the Builder changed any files. The Tester had not started
 - December 28, 2026, team lead: the user asked to upload the progress to GitHub, so the newer commits were uploaded to the public project
+- December 29, 2026, Task 4, try 1, team lead: the user asked to run the loop again, so Task 4 restarted. Sent the task to the Builder
+- December 29, 2026, Task 4, try 1, Builder: found the reader message and results already meet the Done means, and left them and the page unchanged. Updated the build notes and marked the task ready for testing
+- December 29, 2026, Task 4, try 1, Tester: passed. All 84 tests passed. Two points rest on the user's word: who contacted the readers, and what they answered. Waiting for the user's approval
+- December 29, 2026, Task 4, team lead: the user approved the task, so it is marked done and committed. Task 5 is next and has not started
 
 ## Notes
 
@@ -81,7 +85,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On December 28, 2026, the user asked to upload the newer commits to GitHub.
+Nothing right now. The user approved Task 4 on December 29, 2026. The commit has not been uploaded to GitHub.
 
 ## Open questions
 
