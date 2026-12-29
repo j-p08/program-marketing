@@ -46,6 +46,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 29, 2026, Task 4, try 1, Builder: found the reader message and results already meet the Done means, and left them and the page unchanged. Updated the build notes and marked the task ready for testing
 - December 29, 2026, Task 4, try 1, Tester: passed. All 84 tests passed. Two points rest on the user's word: who contacted the readers, and what they answered. Waiting for the user's approval
 - December 29, 2026, Task 4, team lead: the user approved the task, so it is marked done and committed. Task 5 is next and has not started
+- December 29, 2026, team lead: the user asked to commit the fact-check skill and upload the newer commits to the public GitHub project
 
 ## Notes
 
@@ -85,7 +86,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. The user approved Task 4 on December 29, 2026. The commit has not been uploaded to GitHub.
+Nothing right now. On December 29, 2026, the user approved Task 4 and asked to upload the newer commits to GitHub.
 
 ## Open questions
 
