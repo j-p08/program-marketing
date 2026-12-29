@@ -33,6 +33,7 @@ If the current task is unclear, or a task it depends on is not finished, stop an
 - Stop and ask the same way before any other human gate in `TEAM.md`, such as uploading to GitHub, spending money, or deleting a file.
 - Never put real personal data, passwords, or API keys in the code. Use fake sample data.
 - Check facts against PCC's website or another trusted source. If you can't open a source, say so in your notes. Never guess.
+- Use the fact-check skill whenever a task fits its description: checking facts on a flyer, website, or script. Read `.claude/skills/fact-check/SKILL.md` before you build, and follow it.
 
 ## When you finish
 

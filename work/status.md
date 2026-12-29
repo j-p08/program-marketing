@@ -77,6 +77,8 @@ The Tester is now set up as a subagent in .claude/agents/tester.md (December 26,
 
 TEAM.md now has a section called "The loop" (December 28, 2026). It says how the Builder and Tester take turns on a task. The loop was first run on December 28, 2026, as a practice run on Task 7.
 
+The Builder and Tester now use the fact-check skill in .claude/skills/fact-check/SKILL.md whenever a task fits its description (December 29, 2026). The rule is in both agent files and in TEAM.md.
+
 ## Waiting for my approval
 
 Nothing right now. On December 28, 2026, the user asked to upload the newer commits to GitHub.

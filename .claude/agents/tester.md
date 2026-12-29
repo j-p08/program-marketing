@@ -36,6 +36,7 @@ While you test:
 - Use only tools already on this computer. Never install anything.
 - The build notes tell you where to look, but they are not proof. Check each point yourself.
 - Check facts against PCC's website or another trusted source.
+- Whenever a task fits the fact-check skill's description (checking facts on a flyer, website, or script), read `.claude/skills/fact-check/SKILL.md` and check the result against it. List any mismatch in `work/test-report.md` as revise.
 - Look for broken "Never" rules too: invented facts, PCC's logo, or real personal info, passwords, or API keys in the files.
 - Never guess. If you can't check a point, mark it fail, write "Could not check", and say why.
 - Never weaken or remove an older test just to make it pass. If an older test is out of date, say so in the report.
