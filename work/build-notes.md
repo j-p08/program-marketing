@@ -300,11 +300,23 @@ No new facts were added. The message has no PCC facts to check except PCC's full
 - **The answer guide is public too.** Use a new check if you ever ask more readers, because they could find the answers.
 - **Two "first steps" on the page.** The last part says "Ready to take the first step?" above a button to PCC's GED page, but step 1 is "Apply to PCC". No reader was reported as confused by this, so nothing was changed.
 
-## Task 5: Make the flyer (try 1)
+## Task 5: Make the flyer (new round, try 1)
 
-**Files changed:** `flyer.pdf` (new, the one to print), `flyer.html` (new, the editable source), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `flyer.pdf`, `flyer.html` and `index.html` did not change.
 
-**Date:** December 27, 2026
+**Date:** December 30, 2026
+
+**Result:** the flyer from December 27, 2026 already meets the Done means, so I left it unchanged. I opened a source for every PCC fact on it today, and they all still match.
+
+**The user's checks:** on December 27, 2026 the user scanned the QR code with a phone, checked a printed copy, and approved the flyer (see `work/status.md`). The flyer and the web page have not changed since. Nobody has scanned or printed it again in this round.
+
+**Canvas-design skill:** I read it but did not use it. It is for creating a new design, and this flyer needed no design work. A redesign would also mean new phone and print checks.
+
+**Checked on December 30, 2026:** all 84 tests passed. They include one letter-size page, the smallest text at 12pt, the `SPEC.md` colors, and a computer reading the QR code. The live page opens and is identical to `index.html`. `index.html` also opens in Chrome from this folder. Nothing was installed.
+
+### Earlier round (December 27, 2026): files made
+
+`flyer.pdf` (the one to print) and `flyer.html` (the editable source).
 
 ### What was made, and why
 
@@ -326,14 +338,14 @@ After editing `flyer.html`, run this in the project folder:
 
 The QR code is a drawing inside `flyer.html`. It only needs to change if the web address changes.
 
-### Results
+### Results (December 27, 2026)
 
 | Done means point | What I saw |
 |---|---|
 | User said yes before any install | Not needed. Nothing was installed. |
 | One letter-size page, readable when printed | 1 page, 8.5 x 11 inches, with 0.5 inch margins. The smallest text is 12pt (the bottom note), and body text is 13pt. I looked at pictures of the PDF in color and in black and white. |
 | Headline, offer, first step, web address | All there. |
-| QR code opens the page | A QR reader on this computer read the code from pictures of the finished PDF, in color and in black and white. It gave exactly https://j-p08.github.io/program-marketing/. The live page matches `index.html`. **Not scanned with a real phone yet.** |
+| QR code opens the page | A QR reader on this computer read the code from pictures of the finished PDF, in color and in black and white. It gave exactly https://j-p08.github.io/program-marketing/. The live page matches `index.html`. The user then scanned it with a phone on December 27, 2026, and it opened the page. |
 | Facts and colors match | See the table below. |
 | Student project, no PCC logo | The note is at the bottom. The only pictures are the door drawing and the QR code. |
 
@@ -345,19 +357,20 @@ The PDF's hidden details hold a title, the date and time, and the Chrome version
 
 ### Fact sources
 
-No new facts were added. PCC's website was not opened again for this task. The sources for these facts are in the Task 1 table.
+I opened and read all of these on December 30, 2026. Every fact also matches `index.html`. The scholarship wording is slightly shorter on the flyer, with the same meaning.
 
-| On the flyer | Where it is in `index.html` |
-|---|---|
-| Headline, and help getting ready for the test in person or online | Top of the page |
-| Reading, writing, math, social studies and science | "What PCC offers", first item |
-| Classes in person or online | "What PCC offers", second item |
-| May qualify for a class fee waiver; free practice tests and official tests may be available | "What PCC offers", third item |
-| Scholarship of up to $1,500 toward PCC credit classes after finishing the GED through PCC; limited number each year; eligibility rules apply | "What PCC offers", fourth item (slightly shorter wording) |
-| First step: Apply to PCC, with an online application | "How to get started", step 1 |
-| All four steps are on the web page | "How to get started" |
-| 971-722-6255 | "Questions?" line under the steps |
-| Details checked in December 2026; GED trademark | Footer |
+| Fact on the flyer | Source | Date checked |
+|---|---|---|
+| Headline: a GED can open the door to a better job or college | https://www.pcc.edu/ged/ (accepted in place of a diploma by many employers, community colleges and universities) | December 30, 2026 |
+| PCC helps you get ready for the test; classes in person or online | https://www.pcc.edu/ged/ | December 30, 2026 |
+| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ | December 30, 2026 |
+| You may qualify for a class fee waiver | https://www.pcc.edu/ged/ | December 30, 2026 |
+| Free practice tests and free official GED tests may be available | https://www.pcc.edu/ged/online/ (listed for online classes; ask the instructor about eligibility) | December 30, 2026 |
+| Scholarship of up to $1,500 toward PCC credit classes after finishing the GED through PCC; limited number each year; eligibility rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ (up to 16 each academic year) | December 30, 2026 |
+| First step: Apply to PCC, with an online application | https://www.pcc.edu/ged/ and https://connect.pcc.edu/portal/app_login | December 30, 2026 |
+| The web page links to the application and shows four steps | https://j-p08.github.io/program-marketing/ | December 30, 2026 |
+| Phone 971-722-6255 | https://www.pcc.edu/ged/ | December 30, 2026 |
+| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ | December 30, 2026 |
 
 ### How to try it
 
@@ -367,7 +380,10 @@ No new facts were added. PCC's website was not opened again for this task. The s
 
 ### Unsure about
 
-- **Phone and paper.** No agent can scan with a real phone or print on paper. The user needs to do both.
+- **Phone and paper.** No agent can scan with a real phone or print on paper. Those points rest on the user's checks from December 27, 2026.
+- **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`. Ask the teacher before handing out many copies.
+- **Winter break.** PCC's application page says PCC is closed through January 3, 2027, and applications sent before then are processed starting January 4. The flyer does not mention this.
+- **Which application.** The portal page still tells people in non-credit courses not to apply there, but PCC's GED page links to it. See "Unsure about" in Task 1.
 - **After printing.** Paper cannot be updated. If the web address stops working or a fact changes, old copies will be wrong.
 
 ## Task 6: Write three social media posts (try 1)

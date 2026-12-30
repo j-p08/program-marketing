@@ -1,11 +1,12 @@
 # Status
 
-- **Current task:** Task 4, Ask three people to read the page
+- **Current task:** Task 5, Make the flyer
 - **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 4, December 29, 2026). The user approved it the same day
-- **Next owner:** The user, to say when to start Task 5 (Make the flyer). The loop is stopped
+- **Last verdict:** Pass (Task 5, December 30, 2026). The user approved it the same day
+- **Next owner:** The user, to say when to start Task 6 (Write three social media posts). The loop is stopped
+- **User's decision for Task 5 (December 30, 2026):** their December 27, 2026 phone scan and print check count for this round. The flyer and the web page have not changed since
 - **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
-- **Plan for this run:** the user asked for the next 3 tasks (2, 3 and 4), one at a time, with a stop at every human gate
+- **Plan for this run:** the user asked to run the loop on the current task with the Builder and Tester, and stop at the first human gate
 
 ## History
 
@@ -48,6 +49,16 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 29, 2026, Task 4, team lead: the user approved the task, so it is marked done and committed. Task 5 is next and has not started
 - December 29, 2026, team lead: the user asked to commit the fact-check skill and upload the newer commits to the public GitHub project
 - December 30, 2026, team lead: reviewed Anthropic's canvas-design skill and, at the user's request, added it to .claude/skills/canvas-design. No software was installed. The agent files and TEAM.md do not mention it yet
+- December 30, 2026, team lead: at the user's request, tried the canvas-design skill and made a draft image for the Instagram post, design/instagram-post-2.png. posts.md was not changed, the Tester has not checked the image, and nothing was committed or posted. One of 84 tests now fails because a font license file that came with the skill contains its designer's email address
+- December 30, 2026, team lead: at the user's request, the privacy test in tests/test_task4_readers.py now skips the canvas-design fonts folder, and only that folder. All 84 tests pass. Not committed
+- December 30, 2026, Task 5, try 1, team lead: the user asked to run the loop again. Task 4 was already approved, so made Task 5 the current task and sent it to the Builder
+- December 30, 2026, Task 5, try 1, Builder: found the flyer already meets its Done means and left it unchanged. Checked the PCC facts again, updated the build notes, and marked the task ready for testing. Did not use the canvas-design skill, because no new design was needed
+- December 30, 2026, Task 5, try 1, Tester: escalated. Nothing wrong was found on the flyer and all 84 tests passed. The phone scan and the printed copy need a person
+- December 30, 2026, Task 5, try 1, team lead: stopped the loop and asked the user if their December 27 checks count. Nothing was committed
+- December 30, 2026, team lead: at the user's request, told the Builder to use the canvas-design skill (builder.md and TEAM.md), committed that as "Day 10: external skill", and uploaded it and the skill to the public GitHub project
+- December 30, 2026, Task 5, team lead: the user said their December 27 phone scan and print check count. Tries stay at 0. Sent the task to the Tester
+- December 30, 2026, Task 5, try 1 (after the user's decision), Tester: passed. All 84 tests passed. The phone scan and printed copy rest on the user's checks from December 27. Waiting for the user's approval
+- December 30, 2026, Task 5, team lead: the user approved the task, so it is marked done and committed, along with the privacy test fix. Not uploaded. Task 6 is next and has not started
 
 ## Notes
 
@@ -87,7 +98,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On December 29, 2026, the user approved Task 4 and asked to upload the newer commits to GitHub.
+Nothing right now. On December 30, 2026, the user approved Task 5.
 
 ## Open questions
 

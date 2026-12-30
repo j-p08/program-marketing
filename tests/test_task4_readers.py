@@ -16,6 +16,10 @@ URL = "https://j-p08.github.io/program-marketing/"
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(PROJECT, "reader-questions.md")
 
+# Fonts that came with the canvas-design skill. Their license files name the
+# font designers, so the privacy check skips this one folder.
+FONTS = os.path.join(PROJECT, ".claude", "skills", "canvas-design", "canvas-fonts")
+
 # PCC's public contact details, which are allowed in the project.
 PCC_EMAIL = "ged-group@pcc.edu"
 PCC_PHONE = "9717226255"
@@ -31,7 +35,8 @@ def read(path):
 
 def project_text_files():
     for folder, subfolders, names in os.walk(PROJECT):
-        subfolders[:] = [s for s in subfolders if s not in (".git", "__pycache__")]
+        subfolders[:] = [s for s in subfolders if s not in (".git", "__pycache__")
+                         and os.path.join(folder, s) != FONTS]
         for name in names:
             if name.endswith((".md", ".html", ".py", ".txt")):
                 yield os.path.join(folder, name)
