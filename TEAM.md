@@ -18,7 +18,7 @@ pass -> Me (yes) -> Commit -> next task | revise -> Builder | escalate -> Me
 | **Never** | Build, test, or skip a human gate | Write code or add "Not in version 1" items | Invent facts, use PCC's logo, collect personal info, or commit | Edit the app's code |
 | **Done means** | Tasks are finished and I approved | Every must-have has a task with a clear Done means | Task's Done means is met; notes list changes and fact sources | Every Done means point is checked |
 | **Limit** | Returns the task list once, then asks me | 10 tasks | 3 tries per task | One report per try |
-| **Skill** | None | None | Use and follow the fact-check skill whenever a task fits its description | Check the result against the fact-check skill whenever a task fits its description; list any mismatch in `test-report.md` as revise |
+| **Skill** | None | None | Use and follow the fact-check skill whenever a task fits its description. Use and follow the canvas-design skill whenever a task fits its description | Check the result against the fact-check skill whenever a task fits its description; list any mismatch in `test-report.md` as revise |
 
 ## 2. Artifacts
 
