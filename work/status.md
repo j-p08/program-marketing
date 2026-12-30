@@ -47,6 +47,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 29, 2026, Task 4, try 1, Tester: passed. All 84 tests passed. Two points rest on the user's word: who contacted the readers, and what they answered. Waiting for the user's approval
 - December 29, 2026, Task 4, team lead: the user approved the task, so it is marked done and committed. Task 5 is next and has not started
 - December 29, 2026, team lead: the user asked to commit the fact-check skill and upload the newer commits to the public GitHub project
+- December 30, 2026, team lead: reviewed Anthropic's canvas-design skill and, at the user's request, added it to .claude/skills/canvas-design. No software was installed. The agent files and TEAM.md do not mention it yet
 
 ## Notes
 
