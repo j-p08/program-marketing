@@ -38,6 +38,38 @@ RULES = [
     ),
 ]
 
+PROTECTED = (
+    r"(?:(?<!process)\.env(?![\w-])"  # .env files
+    r"|settings\.json"  # the Claude Code settings file
+    r"|\.claude/hooks"  # the hooks folder
+    r"|\.claude/?(?=[\"'\s;&|)]|$)"  # the whole .claude folder
+    r"|(?:secret|password|key)[^\s/;&|\"']*(?=[\"'\s;&|)]|$))"  # secret names
+)
+
+# The place where a command name can start.
+START = r"(?:^|[;&|\n(]|\bxargs\s|-exec\s)\s*"
+
+PROTECTED_MESSAGE = "this command could change a protected file. Ask the human to change it"
+
+# (?i) means capital and small letters count the same.
+RULES += [
+    # Writing into a protected file with > or >>
+    (PROTECTED_MESSAGE, r"(?i)>\|?[ \t]*[^\s;&|<>]*" + PROTECTED),
+    # Commands that change, move, or delete files
+    (
+        PROTECTED_MESSAGE,
+        r"(?i)" + START + r"(?:\S*/)?"
+        r"(?:(?:rm|mv|cp|tee|touch|truncate|ln|dd|chmod|rsync|install|unlink)\s"
+        r"|(?:sed|perl)\b" + SAME + r"\s-[a-z]*i"
+        r"|git\b" + SAME + r"\s(?:checkout|restore|rm|mv)\s)" + SAME + PROTECTED,
+    ),
+    # Small programs typed straight into the terminal
+    (
+        PROTECTED_MESSAGE,
+        r"(?i)" + START + r"(?:\S*/)?(?:python[\d.]*|node|ruby|perl)\b"
+        + SAME + r"(?:\s-[a-z]*[ce]\b|<<)[\s\S]*" + PROTECTED,
+    ),
+]
 
 def main():
     try:
