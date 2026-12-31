@@ -20,6 +20,10 @@ FILE = os.path.join(PROJECT, "reader-questions.md")
 # font designers, so the privacy check skips this one folder.
 FONTS = os.path.join(PROJECT, ".claude", "skills", "canvas-design", "canvas-fonts")
 
+# The log of terminal commands. It stays on this computer because .gitignore
+# lists it, so the privacy check skips this one file.
+COMMAND_LOG = os.path.join(PROJECT, "work", "command-log.md")
+
 # PCC's public contact details, which are allowed in the project.
 PCC_EMAIL = "ged-group@pcc.edu"
 PCC_PHONE = "9717226255"
@@ -38,8 +42,9 @@ def project_text_files():
         subfolders[:] = [s for s in subfolders if s not in (".git", "__pycache__")
                          and os.path.join(folder, s) != FONTS]
         for name in names:
-            if name.endswith((".md", ".html", ".py", ".txt")):
-                yield os.path.join(folder, name)
+            path = os.path.join(folder, name)
+            if name.endswith((".md", ".html", ".py", ".txt")) and path != COMMAND_LOG:
+                yield path
 
 
 class Message(unittest.TestCase):

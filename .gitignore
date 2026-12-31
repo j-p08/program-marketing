@@ -19,6 +19,9 @@ id_ed25519*
 # Personal Claude Code settings
 .claude/settings.local.json
 
+# Log of the terminal commands Claude runs
+work/command-log.md
+
 # Temporary files made by the computer or apps
 .DS_Store
 Thumbs.db
