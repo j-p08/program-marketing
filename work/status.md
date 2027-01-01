@@ -106,6 +106,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, version 1.0, team lead: the user approved version 1.0 and asked to commit, tag and upload it. Marked Task 2 done and set the approved version in tests/test_task3_online.py to the tag v1.0. Nothing was posted on social media
 - January 1, 2027, team lead: version 1.0 was uploaded and the live page matches it. All 96 tests pass. At the user's request, rewrote README.md to cover the product and how the agent team built it, and added two screenshots in design/screenshots/. The README is not uploaded yet
 - January 1, 2027, team lead: at the user's request, moved the two screenshots to docs/images/ and updated the README links. Not uploaded yet
+- January 1, 2027, team lead: the user said yes to uploading the README and screenshots. They are on GitHub, and the pictures and the diagram show correctly there
 
 ## Notes
 
