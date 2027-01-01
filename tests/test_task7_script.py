@@ -7,6 +7,11 @@
 #
 # They cannot prove how long a real person takes, or that nothing was filmed
 # somewhere else. The Mac voice is only an estimate. A person has to time it.
+#
+# Updated January 1, 2027: the user decided the video should tell people to call
+# PCC instead of applying. PCC's own step 1 is still "Apply to PCC", so the script
+# must not label calling as a step. The voice says the phone number. The Mac voice
+# reads it one digit at a time, so the timing test counts all ten digits.
 
 import getpass
 import os
@@ -18,6 +23,7 @@ from html.parser import HTMLParser
 
 URL = "https://j-p08.github.io/program-marketing/"
 SHOWN = "j-p08.github.io/program-marketing"
+PHONE = "971-722-6255"  # PCC's public GED number, on https://www.pcc.edu/ged/
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(PROJECT, "video-script.md")
 PAGE = os.path.join(PROJECT, "index.html")
@@ -45,6 +51,11 @@ def tidy(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def spoken_words(text):
+    """Count the words, with each digit of the phone number as its own word."""
+    return len(text.replace(PHONE, " ".join(PHONE.replace("-", ""))).split())
+
+
 def seconds(clock):
     minutes, secs = clock.split(":")
     return int(minutes) * 60 + int(secs)
@@ -68,6 +79,7 @@ class VideoScript(unittest.TestCase):
     def test_word_count(self):
         count = len(self.said.split())
         self.assertTrue(65 <= count <= 80, count)
+        self.assertTrue(65 <= spoken_words(self.said) <= 80, spoken_words(self.said))
         self.assertIn("{} spoken words".format(count), self.file)
 
     def test_read_aloud_copy_is_the_same_as_the_table(self):
@@ -106,14 +118,21 @@ class VideoScript(unittest.TestCase):
         for row in self.rows:
             with self.subTest(part=row[0]):
                 length = int(re.search(r"\((\d+) seconds\)", row[1]).group(1))
-                self.assertLessEqual(len(row[2].split()) / length, 3)
+                self.assertLessEqual(spoken_words(row[2]) / length, 3)
 
     def test_ends_with_first_step_and_web_address(self):
         last = self.rows[-1]
-        self.assertIn("Your first step: Apply to PCC.", last[2])
-        self.assertIn("web page on your screen", last[2])
-        self.assertIn("**First step: Apply to PCC**", last[3])
+        self.assertEqual(last[2], "Ready to start? Call PCC at " + PHONE + ". Or visit the web page on your screen.")
+        self.assertIn("**Ready to start? Call PCC**", last[3])
+        self.assertIn("**" + PHONE + "**", last[3])
         self.assertIn("**" + SHOWN + "**", last[3])
+
+    def test_does_not_say_to_apply_or_call_it_a_step(self):
+        main_point = re.search(r"\*\*Main point:\*\* (.+)", self.file).group(1)
+        for text in [main_point, self.said] + [" ".join(row) for row in self.rows]:
+            with self.subTest(text=text):
+                self.assertIsNone(re.search(r"\bappl(y|ying|ied|ies|ication)|\badmissions?\b", text, re.I))
+                self.assertIsNone(re.search(r"\bfirst step\b|\bstep (1|one)\b", text, re.I))
 
     def test_shown_address_opens_the_page(self):
         result = subprocess.run(["curl", "-q", "-sS", "-L", "--max-time", "30", "-o", os.devnull,
@@ -131,10 +150,12 @@ class VideoScript(unittest.TestCase):
                  "reading, writing, math, social studies and science"),
                 ("in person or online", "Take classes in person or online"),
                 ("You may qualify for a class fee waiver.", "You may qualify for a class fee waiver."),
-                ("Your first step: Apply to PCC", "How to get started Apply to PCC")):
+                ("Call PCC at " + PHONE, "Call PCC at " + PHONE)):
             with self.subTest(fact=said):
                 self.assertIn(said, self.said)
                 self.assertIn(source, self.page)
+        # The page must still show how to get started, for people who visit it.
+        self.assertIn("How to get started Apply to PCC", self.page)
 
     def test_no_prices_or_promises(self):
         shown = self.said + " ".join(row[3] for row in self.rows)
@@ -158,7 +179,10 @@ class VideoScript(unittest.TestCase):
         text = self.file.replace(URL, "").replace(SHOWN, "")
         self.assertNotIn(getpass.getuser(), text)
         self.assertNotIn("/Users/", text)
-        self.assertIsNone(re.search(r"\S+@\S+|\d{3}[-. ]\d{3}[-. ]\d{4}", text))
+        self.assertIsNone(re.search(r"\S+@\S+", text))
+        # PCC's public number, written exactly this way, is the only one allowed.
+        numbers = re.findall(r"(?:\+?1[-. ]*)?\(?\d{3}\)?[-. ]*\d{3}[-. ]*\d{4}", text)
+        self.assertEqual(set(numbers), {PHONE})
 
     def test_only_a_script(self):
         self.assertIn("Nothing has been filmed, recorded, edited, or uploaded.", self.file)

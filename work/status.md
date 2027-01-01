@@ -1,9 +1,10 @@
 # Status
 
-- **Current task:** Task 5, Make the flyer (reopened to say "call PCC" and to change the headline)
+- **Current task:** Task 7, Write the video script
 - **Tries used:** 0 out of 3
-- **Last verdict:** Escalate (Task 5, January 1, 2027), only for the print check and phone scan. The user did both, said they work, and approved the flyer the same day
-- **Next owner:** The user, to say when to start Task 7 (Write the video script). The loop is stopped
+- **Last verdict:** Escalate (Task 7, January 1, 2027), only for the timing. The user timed it at 25 to 30 seconds and approved the script the same day
+- **Next owner:** The user, to decide what comes next. All seven tasks are done and the loop is stopped
+- **User's decision for the video script (January 1, 2027):** it should tell people to call PCC instead of applying, like the flyer and posts, and the voice should say 971-722-6255
 - **User's decision for the Instagram image (January 1, 2027):** use the flyer's graphic, the open door with the mountain and sun, in place of the rows of doors
 - **User's decision for the flyer (January 1, 2027):** change the big headline at the top to match the new Instagram message: "No high school diploma? A GED® can open doors." This starts after Task 6 is checked
 - **User's decision for the Instagram post (January 1, 2027):** the new opening is "No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you." The draft image should get a matching headline
@@ -87,6 +88,13 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 5, try 1, Builder: changed the flyer headline to "No high school diploma? A GED® can open doors." and rebuilt flyer.pdf. Two older tests fail because they expect the old headline. Marked the task ready for testing
 - January 1, 2027, Task 5, try 1, Tester: escalated. Nothing wrong was found on the flyer, and all 91 tests pass after the flyer tests were updated for the new headline. The phone scan and the printed copy need a person
 - January 1, 2027, Task 5, team lead: the user said the printed copy and the phone scan both work, and approved the flyer, so the task is marked done and committed. Not uploaded. Task 7 is next and has not started
+- January 1, 2027, Task 7, try 1, team lead: the user asked to update the video script to say "call PCC". Made it the current task and sent it to the Builder
+- January 1, 2027, Task 7, try 1, Builder: changed the last part of the script to "Ready to start? Call PCC", with the phone number shown on screen but not spoken, to fit the time. Three older tests fail because they expect the old words or no phone number. Marked the task ready for testing
+- January 1, 2027, Task 7, try 1, Tester: escalated. Nothing wrong was found in the script, and all 92 tests pass after the script tests were updated for the user's decision. A person must time it aloud, and the user must choose if the voice says the phone number
+- January 1, 2027, Task 7, try 1, team lead: the user chose to have the voice say the number. Sent it to the Builder. Tries stay at 0, because the Tester found nothing to fix
+- January 1, 2027, Task 7, try 1, Builder: put in the ending the user chose, with the number spoken. The Mac voice takes 26.4 to 29.0 seconds. Two tests fail because they expect the earlier ending. Marked the task ready for testing
+- January 1, 2027, Task 7, try 1, Tester: escalated. Nothing wrong was found, and all 92 tests pass after the script tests were updated for the new ending. The user needs to time the new words aloud
+- January 1, 2027, Task 7, team lead: the user timed the script at 25 to 30 seconds and approved it, so the task is marked done and committed. Nothing was filmed or uploaded. All seven tasks are done. The web page still says to apply first
 
 ## Notes
 
@@ -126,7 +134,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved Task 5 and Task 6.
+Nothing right now. On January 1, 2027, the user approved Tasks 5, 6 and 7. The user has not yet said yes to uploading the new work or to calling this round finished.
 
 ## Open questions
 

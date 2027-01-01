@@ -2,7 +2,7 @@
 
 _The Builder writes here after each task._
 
-**Current task: Task 5, the flyer (January 1, 2027).** Go to the "Task 5" section below. The user approved Task 6. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
+**Current task: Task 7, the video script (January 1, 2027).** Go to the "Task 7" section below. The user approved Tasks 5 and 6. The other sections are kept because they may be needed again: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
 
 ## Task 1: Check every fact on the page (new round, try 1)
 
@@ -573,12 +573,93 @@ One fact was added in the earlier tries: PCC's phone number. The claims in the n
 - **The old image is public.** It is in the GitHub project and opens at the web address. The new one is only on this computer until the next upload. The Tester has not checked the new one.
 - **"Higher paying jobs."** This is stronger than the web page's "a better job". See the claims table above.
 - **How the posts look.** I did not preview them in any app.
-- **Mixed messages.** The posts say to call, but the web page they link to says to apply first. The video script also still says to apply first. The flyer was changed to calling later on January 1, 2027 (see Task 5).
+- **Mixed messages.** The posts say to call, but the web page they link to says to apply first. The flyer and the video script were changed to calling later on January 1, 2027 (see Tasks 5 and 7).
 - **Phone hours.** I did not look up when PCC answers this number, and I did not call it. PCC is closed through January 3, 2027, before the first post's date.
 - **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`.
 - **Before posting.** Get the user's yes, and check PCC's GED page again that day.
 
-## Task 7: Write the video script (try 1)
+## Task 7: Write the video script (new round, try 1)
+
+**Files changed:** `video-script.md`, `work/build-notes.md`, and this task's status in `work/tasks.md`.
+
+**Date:** January 1, 2027
+
+**Result:** the script now tells people to call PCC instead of applying, and the voice says the phone number. It is still only a script. Nothing was filmed, recorded for use, or uploaded.
+
+### The user's decisions (January 1, 2027, passed on by the team lead)
+
+1. The video should say to call PCC, like the flyer and posts.
+2. The voice should say the phone number. The user saw the exact ending and chose it.
+
+The Done means asks for "the first step". Here that is the user's chosen action, calling PCC. The script does not label calling as the first step, because PCC's GED page and `index.html` list applying as step 1.
+
+### What changed in `video-script.md`
+
+| Place | Old | New |
+|---|---|---|
+| Main point | "The first step is to apply." | "To get started, call PCC." |
+| Part 4, name | "The first step" | "Call PCC" |
+| Part 4, said (and the read-aloud copy) | "Your first step: Apply to PCC. To see how to get started, visit the web page on your screen." | "Ready to start? Call PCC at 971-722-6255. Or visit the web page on your screen." |
+| Part 4, on screen | "First step: Apply to PCC" and the web address | "Ready to start? Call PCC", then 971-722-6255 as the largest words, then the web address. All stay up for all 9 seconds. |
+| Notes for making the video | | Two new notes: "Phone number" and "Calling PCC" |
+
+The word count went from 70 to 66, and the instructions for reading aloud now cover the phone number. Parts 1 to 3 and all the part times did not change.
+
+### Is the number spoken or shown? Both
+
+**Why the choice changed:** I first had the number on screen only, because saying it made the script too long with the ending I had then. The Tester found nothing to fix, but pointed out that people who only listen would never hear the number, and suggested a shorter ending that leaves room for it. The user chose that ending.
+
+### Timing (Mac voice, each digit spoken)
+
+| Part | Time in the script | Default speed | Calm pace |
+|---|---|---|---|
+| 1 | 4 seconds | 3.1 | 3.5 |
+| 2 | 14 seconds | 12.6 | 13.9 |
+| 3 | 3 seconds | 2.4 | 2.6 |
+| 4 | 9 seconds | 8.2 | 9.0 |
+| **Whole script** | **30 seconds** | **26.4** | **29.0** |
+
+- The whole script stays under 30 seconds at both speeds. "Calm pace" is `say -r 150`, the same as the test.
+- **Part times:** I left them alone. Part 4 uses all 9 of its seconds at a calm pace, but no other part has a full second to give it. Part 1 has about 0.5 to spare, Part 2 about 0.1, and Part 3 about 0.4.
+- **Word count:** 66, with the phone number as one word. Counting each digit as a word gives 75. Both are inside 65 to 80.
+- The sound files are in a temporary folder outside the project.
+- **A person must still time it.** The Mac voice is only an estimate, and the user's December 27, 2026 timing was for the old words.
+
+### Fact sources (January 1, 2027)
+
+One fact was added: the phone number. I opened PCC's GED page today. Every fact also matches `index.html`.
+
+| Fact in the script | Part | Source | Date checked |
+|---|---|---|---|
+| A GED can open the door to a better job or college | 1 | https://www.pcc.edu/ged/ (accepted by many employers, community colleges and universities) | January 1, 2027 |
+| PCC has classes to help you get ready for the GED test, in the five subjects, in person or online | 2 | https://www.pcc.edu/ged/ | January 1, 2027 |
+| You may qualify for a class fee waiver | 3 | https://www.pcc.edu/ged/ | January 1, 2027 |
+| PCC's GED phone number is 971-722-6255 | 4 | https://www.pcc.edu/ged/ ("Get help") | January 1, 2027 |
+
+### Tests that now fail (for the Tester)
+
+90 of 92 tests passed. These 2, both in `tests/test_task7_script.py`, fail because the voice now says the number. I did not edit any tests. The Tester had already updated this file for the change to calling.
+
+| Test | Why it fails |
+|---|---|
+| `test_ends_with_first_step_and_web_address` | It expects the last part to start with "Ready to start? Call PCC at the number shown." |
+| `test_facts_are_on_the_web_page` | One part only: it expects "Call PCC at the number shown" in the script. |
+
+### How to try it (January 1, 2027)
+
+Open `video-script.md`. Read "Just the words" aloud at a calm pace with a timer. Say the phone number one digit at a time. It should take 25 to 30 seconds.
+
+### Unsure about (January 1, 2027)
+
+- **A real person's pace.** Nobody has timed the new words yet.
+- **A tight ending.** Someone who reads slower than the Mac voice's calm pace could go past 30 seconds.
+- **How it looks.** The screen ideas have not been drawn. Part 4 now has three things to read, plus captions and the student note, so check it on a phone if the video is ever made.
+- **Mixed messages.** The video says to call, but the web page it shows says step 1 is to apply.
+- **Callers in January.** PCC is closed through January 3, 2027, and lists no new intake sessions (see Task 6).
+
+## Task 7, earlier round (December 27, 2026)
+
+The notes below are about the old words, which said "Your first step: Apply to PCC".
 
 **Files changed:** `video-script.md` (new), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
 

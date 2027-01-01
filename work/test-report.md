@@ -1,53 +1,63 @@
 # Test report
 
-- **Task:** 5, Make the flyer (reopened for "call PCC" and the new headline)
+- **Task:** 7, Write the video script (the voice now says the phone number)
 - **Try:** 1 out of 3
 - **Date:** January 1, 2027
 
-**In short:** Escalate. I found nothing to fix on the new flyer, and all 91 tests pass. But a person needs to check a printed copy and scan the QR code with a phone. Nobody has done either for this version.
+**In short:** Escalate. I found nothing for the Builder to fix, and all 92 tests pass. The only thing left is for you to time the new words.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| Human gate: the user said yes before any tool was installed | Pass, not needed | The build notes say nothing was installed. I saw no sign of an install, but I can't see everything that was done on this computer. |
-| `flyer.pdf` is one letter-size page, and all text is readable when printed | **Could not check** the printed copy | The PDF is 1 page, 8.5 x 11 inches. I looked at a picture of the whole page: nothing is cut off or overlapping, and all the text is easy to read. The smallest text is 12pt, and all text is at least 0.45 inch from the edges. I can't print on paper. |
-| Headline, what PCC offers, the first step, and the web address | Pass | All are there. The headline is exactly "No high school diploma? A GED® can open doors." The first step is the action you chose: "Ready to start? Call PCC", with 971-722-6255 in large type. |
-| Scanning the QR code with a phone opens the page | **Could not check** with a phone | Two QR readers on this Mac both read exactly https://j-p08.github.io/program-marketing/. That page opens and is identical to `index.html`. I can't use a real phone. |
-| Every fact matches the web page, and the colors match `SPEC.md` | Pass | See "Fact check" below. All four `SPEC.md` colors are in the PDF. The door drawing also uses a few extra shades, and the paper is plain white. |
-| Says it is a student project and has no PCC logo | Pass | The bottom note says "Student class project. Not an official Portland Community College flyer." The only pictures are the door drawing and the QR code. |
+| It takes 25 to 30 seconds to read aloud, about 65 to 80 words | **Could not check** a real person's pace. The word count passes | It has 66 words, or 75 if each digit of the phone number counts as a word. The Mac voice takes 26.4 seconds at its default speed and 29.0 at a calm pace. That is only an estimate. Your December 27 timing was for the old words. |
+| It shows what is said and what is on screen for each part | Pass | All four parts have both. The read-aloud copy matches the table word for word. The part times add up to 30 seconds. |
+| It ends with the first step and the web address | Pass | Both copies end with exactly the words you chose: "Ready to start? Call PCC at 971-722-6255. Or visit the web page on your screen." The number and the web address are both on screen, and the short address opens the page. |
+| Every fact matches the web page | Pass | See "Fact check" below. |
+| It is only a script. Nothing was filmed or edited | Pass | The file says so, and there are no video or sound files in the project. I can't see outside the project. |
 
-**Is the PDF built from the current `flyer.html`?** Yes. I made a fresh PDF from `flyer.html` outside the project, and pictures of the two were identical.
+### What changed since my last check
 
-**Do the headline's line breaks read well?** Yes. It breaks as "No high school / diploma? A GED® can / open doors." The question runs onto the second line, but it is easy to follow.
+Only what your choice needed: the ending, the word count note, the reading instructions, and the "Phone number" note. The on-screen words, Parts 1 to 3, and the part times are the same.
+
+- The reading instructions now say to read the number one digit at a time: 9-7-1, 7-2-2, 6-2-5-5.
+- The notes now say the voice reads the number. Nothing still says the voice skips it.
+- People who only listen now hear the number, which fixes the gap I raised last time.
+
+### Is the timing acceptable?
+
+Yes, for a script. I measured the Mac voice myself, with each digit spoken one at a time, and got the Builder's numbers.
+
+| | Time in the script | Default speed | Calm pace |
+|---|---|---|---|
+| Part 4 | 9 seconds | 8.2 | 9.0 |
+| Whole script | 30 seconds | 26.4 | 29.0 |
+
+It is tight. At a calm pace, Part 4 uses all of its time, and the whole script has only about 1 second to spare. The other parts have no full second to give, so changing the part times would not help. Your own timing decides this.
 
 ### Fact check
 
-I opened PCC's pages earlier today. Only the headline has changed since then, so I did not open them again.
+I opened PCC's GED page earlier today. No facts were added since then, so I did not open it again.
 
-| Fact on the flyer | Result | Source |
+| Fact in the script | Result | Source |
 |---|---|---|
-| A GED can open doors for people without a high school diploma | Matches in meaning. The web page says a GED "can open the door to a better job or college" and that many employers, community colleges and universities accept it in place of a diploma | `index.html` and https://www.pcc.edu/ged/ |
-| PCC helps you get ready for the test, in person or online | Matches | https://www.pcc.edu/ged/ |
-| Reading, writing, math, social studies and science | Matches | https://www.pcc.edu/ged/ |
-| You may qualify for a class fee waiver | Matches | https://www.pcc.edu/ged/ |
-| Free practice tests and free official GED tests may also be available | Matches. PCC lists these for online classes and says to ask about eligibility | https://www.pcc.edu/ged/online/ |
-| Scholarship of up to $1,500 toward PCC credit classes, limited number, eligibility rules apply | Matches: "up to $1,500 over two terms", up to 16 each academic year | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ |
-| Phone 971-722-6255, shown twice, and the link that starts a call | Matches | https://www.pcc.edu/ged/ |
-| The code opens a student-made web page | Matches | https://j-p08.github.io/program-marketing/ |
-| GED® is a registered trademark of the American Council on Education | Matches | https://www.pcc.edu/ged/ |
+| A GED can open the door to a better job or college | Matches | https://www.pcc.edu/ged/ and `index.html` |
+| PCC has classes to help you get ready for the GED test | Matches | https://www.pcc.edu/ged/ and `index.html` |
+| Reading, writing, math, social studies and science, in person or online | Matches | https://www.pcc.edu/ged/ and `index.html` |
+| You may qualify for a class fee waiver | Matches | https://www.pcc.edu/ged/ and `index.html` |
+| Phone 971-722-6255, said and shown | Matches | https://www.pcc.edu/ged/ and `index.html` |
 
-The flyer says to call PCC, while step 1 on the web page is "Apply to PCC". That is your decision, so I did not count it as a mismatch. The flyer never calls phoning a "first step".
+The script says to call PCC, while step 1 on the web page is "Apply to PCC". That is your decision, so I did not count it as a mismatch. The script never calls phoning a "first step", and never tells people to apply.
 
 ### "Never" rules
 
-I found no invented facts, PCC logo, personal details, passwords, or API keys in `flyer.html` or `flyer.pdf`.
+I found no invented facts, PCC logo, student stories, personal details, passwords, or API keys in `video-script.md`. The only phone number is PCC's public one. The student project note is on screen the whole time.
 
 ## Tests I ran
 
-Before I changed any tests, 89 of 91 passed. The two failures were the ones the Builder reported. Both happened only because they expected the old headline.
+Before I changed any tests, 90 of 92 passed. The two failures were the ones the Builder reported. Both happened only because they expected "Call PCC at the number shown".
 
-After my changes, **all 91 tests passed.**
+After my changes, **all 92 tests passed.**
 
 | Test | New or old | Result |
 |---|---|---|
@@ -55,22 +65,26 @@ After my changes, **all 91 tests passed.**
 | `tests/test_task2_page.py` (19 tests) | Old | All passed |
 | `tests/test_task3_online.py` (4 tests) | Old | All passed |
 | `tests/test_task4_readers.py` (7 tests) | Old | All passed |
-| `tests/test_task5_flyer.py` (15 tests, for this task) | 11 old, 2 updated, 2 added earlier today | All passed |
+| `tests/test_task5_flyer.py` (15 tests) | Old | All passed |
 | `tests/test_task6_posts.py` (18 tests) | Old | All passed |
-| `tests/test_task7_script.py` (15 tests) | Old | All passed |
+| `tests/test_task7_script.py` (16 tests, for this task) | 10 old, 5 updated today, 1 added today | All passed |
 
-### Test changes, all in `tests/test_task5_flyer.py`
+**Is the timing test fair?** Yes. The Mac voice reads "971-722-6255" one digit at a time. It took exactly as long as when I spelled out the digits, so I did not change that test.
 
-None of these are committed yet, so today's earlier changes are listed too. Nothing else was loosened.
+### Test changes, all in `tests/test_task7_script.py`
+
+None of these are committed yet, so today's earlier changes are listed too. Nothing was loosened.
 
 | Test | Change | Reason |
 |---|---|---|
-| `test_headline_offer_first_step_and_address` | **Now:** the main headline must be exactly the new one, and it must come first on the page. **Earlier today:** expects "Ready to start? Call PCC" and the number instead of "First step: Apply to PCC" | The user's new headline, and the choice to call |
-| `test_facts_are_on_both_flyer_and_web_page` | **Now:** the new headline is not on the web page word for word, so the test checks that three sentences backing it up are on the page. One is the old headline. **Earlier today:** expects "Call PCC" instead of "Apply to PCC" | Same decisions |
-| `test_box_says_to_call_pcc` | Added earlier today. Checks the box's heading, the exact number and its call link, and allows no other phone number | The choice to call |
-| `test_does_not_say_to_apply_to_pcc_or_call_it_a_step` | Added earlier today. "Apply" is allowed only in the scholarship sentences, and "first step" and "step 1" are not allowed | The choice to call |
+| `test_ends_with_first_step_and_web_address` | **Now:** the last part must be exactly the ending you chose. **Earlier today:** the screen must show "Ready to start? Call PCC", the exact number, and the web address | The user chose calling, then chose to say the number |
+| `test_facts_are_on_the_web_page` | **Now:** expects "Call PCC at 971-722-6255" in the script and on the web page. **Earlier today:** it stopped expecting "Apply to PCC" in the script, but still checks that it is the page's first step | Same decisions |
+| `test_word_count` | **Now:** also checks the count with each digit as a word (75). The old count (66) is still checked | The phone number is one word on paper but ten when spoken |
+| `test_each_part_fits_its_time` | **Now:** counts each digit as a word | Counting the number as one word would make this check too easy |
+| `test_no_personal_information` | Earlier today: PCC's exact number is the only phone number allowed. Emails are still not allowed | The script needs PCC's public number |
+| `test_does_not_say_to_apply_or_call_it_a_step` | Added earlier today. The main point and the script may not say "apply", "first step", or "step 1" | Step 1 is "Apply to PCC" on PCC's page and ours |
 
-I also updated the notes at the top of the file. I tried the headline test on a copy that said "will open doors" instead of "can open doors", and it caught the change.
+I also updated the notes at the top of the file. I tried the tests on altered copies outside the project. They caught a wrong number in the voice part, and the old "number shown" ending.
 
 ## What to fix
 
@@ -78,22 +92,27 @@ Nothing.
 
 ## Needs a person
 
-Please use the new `flyer.pdf`, with the headline "No high school diploma? A GED® can open doors."
+**Please time the new words:**
 
-1. **Print it.** Print one copy at 100% ("Actual size"). Check that nothing is cut off and that you can read all the text, including the small note at the bottom.
-2. **Scan it.** Point your phone camera at the QR code on the printed copy. It should open https://j-p08.github.io/program-marketing/.
+1. Open `video-script.md` and find "Just the words, for reading aloud".
+2. Start a timer and read it aloud at a calm, clear pace. Say "GED" and "PCC" one letter at a time, and the phone number one digit at a time.
+3. Do it twice, and tell the team lead both times.
 
-Then tell the team lead what you saw for each one.
+**What your time means:**
+
+- **25 to 30 seconds:** it meets the Done means.
+- **Over 30 seconds:** don't rush, because people need to catch the number. Tell the team lead, and the Builder can shorten it. One easy cut is to stop saying "Ready to start?" and only show it on screen. That saves the Mac voice a little over 1 second. I would need to check the change.
+- **Under 25 seconds:** try again more slowly, mostly on the phone number.
 
 ## Other notes
 
 These did not affect the verdict.
 
-- **"Details were checked in December 2026."** This is still true, and the details still match today. Changing the date is optional, but decide before you print.
-- **Mixed messages.** The flyer says to call, but the web page it opens says step 1 is to apply. The video script also still says to apply.
-- **Callers in January.** PCC is closed through January 3, 2027, and the last intake session it lists was December 9, 2026. I did not call the number or find its hours.
-- **The name GED®.** PCC's website says it "may not be used without permission". This is still open question 5 in `work/status.md`. Ask your teacher before handing out many copies.
+- **A busy last screen.** Part 4 has three things to read, plus captions and the student note. If the video is ever made, check it on a phone.
+- **Mixed messages.** The video says to call, but the web page it shows says step 1 is to apply.
+- **Callers in January.** PCC is closed through January 3, 2027, and the last intake session it lists was December 9, 2026.
+- **The name GED®.** PCC's website says it "may not be used without permission". This is still open question 5 in `work/status.md`.
 
 ## Verdict
 
-Escalate. Everything I could check is right, and all 91 tests pass. The printed copy and the phone scan of this version need a person.
+Escalate. Everything I could check is right, and all 92 tests pass. A person needs to time the new words, because the Mac voice is only an estimate and the ending is tight.
