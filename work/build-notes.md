@@ -86,7 +86,56 @@ Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.ht
 - **Which application.** PCC's GED page links "Apply now" to the Panther Portal, and so do we. But the portal page tells people in "Community Education/non-credit" courses not to apply there, and PCC's GED page calls Adult Education "a non-credit program". I followed the GED page. PCC can confirm at 971-722-6255.
 - **In person or online.** PCC's Winter 2027 schedule lists social studies (ABE 0792) and science (ABE 0793) online only. Math, reading and writing are listed both ways. The page is still correct, because PCC says classes are held in person and online, but not every subject is offered both ways each term.
 
-## Task 2: Check the page's links, look, and phone layout (reopened January 1, 2027, try 1)
+## Task 2: Three design changes (reopened a second time, January 1, 2027, try 1)
+
+**Files changed:** `index.html`, `work/build-notes.md`, and this task's status in `work/tasks.md`.
+
+**Result:** the three changes the user chose are on the page on this computer. The live page is still the approved version, and stays that way until the user says yes to an upload.
+
+### What changed in `index.html`, and why
+
+1. **The path.** An 8-pixel turquoise line now links the step circles, like the path in the drawing. It stops at step 4. It runs sideways on wide screens and down the left side at 900 pixels or less. The two-column layout for tablets is gone, because the path would have had to jump between rows.
+2. **Finding the first step.** A "See the four steps" link sits under the top button and jumps to the steps. It is 20px bold, underlined, white, and 47 pixels tall. The March 17 sentence now has its own line in bold navy. Its words did not change.
+3. **Contact details.** The "Questions?" line is now 24px (it was 17px). The last section has a new sentence: "Want to talk to someone first? Call PCC at 971-722-6255 or email ged-group@pcc.edu." Each phone and email link in these two sentences is 48 pixels tall.
+
+Not changed: all other words, the "Call PCC" box, fonts, "What PCC offers", the drawing, and the four colors.
+
+### Results
+
+- I measured 320, 375, 521, 768, 900, 901, and 1280 pixels wide. There is no sideways scrolling, each line starts and ends at a circle, no line touches text, and no phone number or email is split across lines.
+- I looked at pictures of the whole page at 320, 375, 768, 901, and 1280.
+- The new link jumps to the steps heading and leaves 40 pixels of space above it. The new links show a focus outline.
+- White on turquoise is about 3.7 to 1, which is enough only for large text. All the new white text is large: 20px bold or 24px.
+
+### Tests that now fail (for the Tester)
+
+93 of 96 tests passed. I did not edit any tests.
+
+| Test | Why it fails | Kind |
+|---|---|---|
+| `test_every_web_link_is_one_we_check` in `tests/test_task2_page.py` | It counts `#steps`, the new link inside the page, as an unknown web link. | The test needs updating |
+| `test_phone_and_email_links_match_pcc` in `tests/test_task2_page.py` | It expects 3 phone and email links. There are now 5. It stops before it checks PCC's website, so I checked that myself (below). | The test needs updating |
+| `test_web_address_opens_this_page` in `tests/test_task5_flyer.py` | The live page is not the new version yet. | Expected until an upload |
+
+### Fact sources
+
+No facts changed. I opened PCC's page again to confirm the three that were moved or repeated.
+
+| Fact | Source | Date checked |
+|---|---|---|
+| Phone 971-722-6255 and email ged-group@pcc.edu | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Spring term applications must be in by March 17 | https://www.pcc.edu/ged/ ("must be submitted by March 17") | January 1, 2027 |
+
+### How to try it
+
+Open `index.html` in Chrome. Click "See the four steps", then make the window narrower to see the path turn from sideways to downward.
+
+### Unsure about
+
+- I did not try it on a real phone, and did not call or email anyone.
+- The three readers saw the page before these changes.
+
+## Task 2, earlier round: the "Call PCC" box (January 1, 2027, approved by the user)
 
 **Files changed:** `index.html`, `work/build-notes.md`, and this task's status in `work/tasks.md`.
 

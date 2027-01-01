@@ -4,8 +4,9 @@
 
 - **Current task:** None. All seven tasks are done
 - **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 2, January 1, 2027). The user approved it the same day as part of version 1.0
-- **Next owner:** The user, to decide what comes next. The loop is stopped
+- **Last verdict:** Pass (Task 2, try 1, January 1, 2027, three design changes). The user approved it the same day
+- **Next owner:** The user, to decide if the new page should be uploaded. The loop is stopped
+- **User's decision for the web page design (January 1, 2027):** make three changes: carry the drawing's path down into the four steps as a turquoise line, add a "See the four steps" link and make the March 17 deadline stand out, and make the phone and email bigger and repeat them near the last button. Leave the font and "What PCC offers" alone. Keep the four PCC colors and the "Call PCC" box
 - **User's decision for the web page (January 1, 2027):** add a "Call PCC" message and keep PCC's four steps. Ask the user again before it goes live
 - **User's decision for the video script (January 1, 2027):** it should tell people to call PCC instead of applying, like the flyer and posts, and the voice should say 971-722-6255
 - **User's decision for the Instagram image (January 1, 2027):** use the flyer's graphic, the open door with the mountain and sun, in place of the rows of doors
@@ -112,6 +113,10 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, team lead: the user allowed this one video in .gitignore and in test_only_a_script (tests/test_task7_script.py). It is a tour of the project, not the campaign video, which has not been filmed. All other video files are still blocked
 - January 1, 2027, team lead: the user said yes to uploading the video and the README to GitHub, with the message "Day 12 done."
 - January 1, 2027, team lead: the upload worked, but GitHub's own page would not play the video, because it says the file is too big to show. Changed the README link to the copy on the live website. This fix is not uploaded yet
+- January 1, 2027, Task 2, try 1, team lead: the user chose three design changes for the web page, so the task is reopened. Sent it to the Builder. The live page does not change until the user says yes to an upload
+- January 1, 2027, Task 2, try 1, Builder: made the three design changes in index.html and updated the build notes. 93 of 96 tests pass. Two tests expect the old list of links, and one compares the page with the live version. Marked the task ready for testing
+- January 1, 2027, Task 2, try 1, Tester: passed. 103 of 104 tests pass after the page tests were updated for the user's decision. The one failure compares the page with the live version, which has not changed. Waiting for the user's approval
+- January 1, 2027, Task 2, team lead: the user approved the three design changes, so the task is marked done and committed. Not uploaded. The live page is still version 1.0
 
 ## Notes
 
@@ -151,7 +156,9 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. The user also decided that the three readers' answers still count for the page with the "Call PCC" box.
+Uploading the web page with the three design changes. The user approved the changes on January 1, 2027, but has not been asked for a yes to upload them. The live page is still version 1.0.
+
+Earlier: on January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. The user also decided that the three readers' answers still count for the page with the "Call PCC" box.
 
 ## Open questions
 

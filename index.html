@@ -70,6 +70,13 @@ main .button { color: var(--white); }
 .call:hover { background: var(--navy); color: var(--white); }
 .call:focus-visible { outline-color: var(--navy); }
 
+/* Link under the button that jumps down to the steps */
+.jump { display: block; width: fit-content; margin-top: 10px; padding: 8px 0; font-size: 20px; font-weight: 700; }
+
+/* Phone and email sentence: large, with room around each link for a finger */
+.contact { max-width: none; font-size: 24px; line-height: 2; }
+.contact a { padding: 10px 0; white-space: nowrap; }
+
 /* Top of the page */
 .note { background: var(--navy); color: var(--white); text-align: center; font-size: 15px; padding: 8px 18px; }
 .note p { max-width: none; }
@@ -99,7 +106,8 @@ header svg { display: block; width: 100%; max-height: 560px; }
 
 /* Steps */
 .steps ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 36px 0; counter-reset: step; }
-.steps li { counter-increment: step; }
+.steps h2 { scroll-margin-top: 40px; } /* space above the heading after a jump */
+.steps li { counter-increment: step; position: relative; }
 .steps li::before {
   content: counter(step);
   display: grid; place-items: center;
@@ -108,7 +116,16 @@ header svg { display: block; width: 100%; max-height: 560px; }
   background: var(--turquoise); color: var(--white);
   font-size: 26px; font-weight: 700;
 }
+/* The path: a line from each circle to the next one. Step 4 has none. */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 24px; left: 56px; right: -32px; /* -32px crosses the gap between steps */
+  height: 8px;
+  background: var(--turquoise);
+}
 .steps li p { margin-top: 6px; }
+.steps li strong { display: block; margin-top: 8px; } /* the deadline, on its own line */
 
 /* Common questions */
 .questions { padding-top: 0; }
@@ -121,22 +138,25 @@ header svg { display: block; width: 100%; max-height: 560px; }
 .last { background: var(--turquoise); text-align: center; }
 .last h2 { color: var(--white); }
 .last .button { margin-top: 26px; }
+.last .contact { margin-top: 20px; }
+.last .contact, .last .contact a { color: var(--white); }
 .last a:focus-visible { outline-color: var(--white); }
 footer { background: var(--navy); color: var(--white); padding-block: 32px; font-size: 15px; }
 footer p { max-width: 80ch; }
 
 /* Phones and small screens */
-@media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  /* Steps go in one column, and the path runs down from circle to circle. */
+  .steps ol { grid-template-columns: 1fr; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
+  .steps li::before { grid-row: span 2; margin: 0; }
+  .steps li:not(:last-child)::after { top: 56px; bottom: -32px; left: 24px; right: auto; width: 8px; height: auto; }
+}
 @media (max-width: 680px) {
   header .wrap, .why .wrap, .offer ul, .questions div.q { grid-template-columns: 1fr; }
   .intro { padding-bottom: 0; }
   .call b { font-size: clamp(32px, 10vw, 48px); }
   header svg { max-height: 380px; }
-}
-@media (max-width: 520px) {
-  .steps ol { grid-template-columns: 1fr; }
-  .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
-  .steps li::before { grid-row: span 2; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -152,6 +172,7 @@ footer p { max-width: 80ch; }
       <p>Portland Community College can help you get ready for the test, in person or online.</p>
       <a class="call" href="tel:+19717226255">Ready to start? Call PCC <b>971-722-6255</b></a>
       <a class="button" href="https://www.pcc.edu/ged/">Visit PCC's GED page</a>
+      <a class="jump" href="#steps">See the four steps</a>
     </div>
 
     <!-- Drawing: an open door with a mountain view behind it -->
@@ -219,14 +240,14 @@ footer p { max-width: 80ch; }
 
 <section class="steps">
   <div class="wrap">
-    <h2>How to get started</h2>
+    <h2 id="steps">How to get started</h2>
     <ol>
-      <li><h3>Apply to PCC</h3><p>Fill out the <a href="https://connect.pcc.edu/portal/app_login">online application</a>. Spring term applications must be in by March 17.</p></li>
+      <li><h3>Apply to PCC</h3><p>Fill out the <a href="https://connect.pcc.edu/portal/app_login">online application</a>. <strong>Spring term applications must be in by March 17.</strong></p></li>
       <li><h3>Take the placement tests</h3><p>The CASAS reading and math tests show which classes fit you. Take them <a href="https://www.pcc.edu/testing/casas-placement-testing/">on campus</a> or remotely. The remote tests need a Windows computer.</p></li>
       <li><h3>Go to an intake session</h3><p>You'll meet your Adult Ed Navigator, learn about your class options and ask about a fee waiver. Check <a href="https://www.pcc.edu/ged/">PCC's GED page</a> for the next dates.</p></li>
       <li><h3>Register and pay</h3><p>Your navigator helps you sign up. Payment is due when you register.</p></li>
     </ol>
-    <p><strong>Questions?</strong> Call PCC at <a href="tel:+19717226255">971-722-6255</a> or email <a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>.</p>
+    <p class="contact"><strong>Questions?</strong> Call PCC at <a href="tel:+19717226255">971-722-6255</a> or email <a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>.</p>
   </div>
 </section>
 
@@ -245,6 +266,7 @@ footer p { max-width: 80ch; }
   <div class="wrap">
     <h2>Ready to take the first step?</h2>
     <a class="button" href="https://www.pcc.edu/ged/">Visit PCC's GED page</a>
+    <p class="contact">Want to talk to someone first? Call PCC at <a href="tel:+19717226255">971-722-6255</a> or email <a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>.</p>
   </div>
 </section>
 </main>

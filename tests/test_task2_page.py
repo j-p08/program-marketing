@@ -14,6 +14,11 @@
 # Updated January 1, 2027: the user decided to add a "Call PCC" box near the top
 # and keep PCC's four steps. Step 1 is still "Apply to PCC", so the box must not
 # call itself a step.
+#
+# Updated again January 1, 2027: the user chose three design changes. A turquoise
+# path joins step circles 1 to 4, a "See the four steps" link sits under the top
+# button and the March 17 deadline stands out, and the phone and email are larger
+# and repeated near the last button.
 
 import html
 import json
@@ -22,6 +27,7 @@ import pathlib
 import re
 import subprocess
 import tempfile
+import time
 import unittest
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -239,8 +245,26 @@ class Code(unittest.TestCase):
 
     # Links
     def test_every_web_link_is_one_we_check(self):
-        web = {a for a in self.links if not a.startswith(("tel:", "mailto:"))}
+        web = {a for a in self.links if not a.startswith(("tel:", "mailto:", "#"))}
         self.assertEqual(web, set(LINKS) | {BLS})
+
+    def test_links_inside_the_page_point_to_a_real_place(self):
+        inside = [a for a in self.links if a.startswith("#")]
+        self.assertEqual(inside, ["#steps"])
+        ids = re.findall(r'\bid="([^"]+)"', self.body)
+        for address in inside:
+            self.assertEqual(ids.count(address[1:]), 1, address)
+        self.assertIn('<h2 id="steps">How to get started</h2>', self.section("steps"))
+
+    def test_jump_link_is_under_the_top_button(self):
+        header = re.search(r"(?s)<header>.*?</header>", self.body).group()
+        self.assertRegex(header, r'<a class="button"[^>]*>[^<]+</a>\s*'
+                                 r'<a class="jump" href="#steps">See the four steps</a>')
+
+    def test_contact_details_follow_the_last_button(self):
+        self.assertRegex(self.section("last"), r'(?s)<a class="button".*?</a>\s*<p class="contact">[^<]*'
+                         r'<a href="tel:\+19717226255">971-722-6255</a> or email '
+                         r'<a href="mailto:ged-group@pcc\.edu">ged-group@pcc\.edu</a>\.</p>')
 
     def test_web_links_open_the_right_page(self):
         for address, title in LINKS.items():
@@ -257,9 +281,10 @@ class Code(unittest.TestCase):
     def test_phone_and_email_links_match_pcc(self):
         self.assertIn('<a href="tel:+19717226255">971-722-6255</a>', self.body)
         self.assertIn('<a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>', self.body)
-        # The box near the top, then the "Questions?" line. No others.
+        # The box near the top, the "Questions?" line, then the last section. No others.
         self.assertEqual([a for a in self.links if a.startswith(("tel:", "mailto:"))],
-                         ["tel:+19717226255", "tel:+19717226255", "mailto:ged-group@pcc.edu"])
+                         ["tel:+19717226255", "tel:+19717226255", "mailto:ged-group@pcc.edu",
+                          "tel:+19717226255", "mailto:ged-group@pcc.edu"])
         page = subprocess.run(["curl", "-q", "-sS", "-L", "--max-time", "40", GED],
                               stdout=subprocess.PIPE, timeout=60).stdout.decode("utf-8", "replace")
         self.assertIn("971-722-6255", page)
@@ -324,7 +349,7 @@ class Layout(unittest.TestCase):
         self.check(375, "* { font-family: Arial, sans-serif !important }")
 
     def test_other_widths(self):
-        for width in (320, 414, 768, 1280):
+        for width in (320, 414, 521, 680, 681, 768, 900, 901, 1280):
             with self.subTest(width):
                 self.check(width)
 
@@ -386,6 +411,117 @@ class Layout(unittest.TestCase):
         self.assertEqual(focus[4], "solid")
         self.assertGreaterEqual(focus[5], 2)
         self.assertGreaterEqual(contrast(focus[2], focus[3]), 3)  # an outline needs 3 to 1
+
+    # The three design changes
+    def each_layout(self):
+        for width in (320, 375, 768, 900, 901, 1280):
+            for font in ("", "* { font-family: Arial, sans-serif !important }"):
+                self.browser.open(width)
+                if font:
+                    self.browser.run("document.head.insertAdjacentHTML('beforeend', '<style>%s</style>')" % font)
+                yield width, font
+
+    def test_path_joins_the_step_circles_and_stops_at_step_4(self):
+        for width, font in self.each_layout():
+            with self.subTest(width=width, font=font):
+                steps = self.browser.run("""[...document.querySelectorAll('.steps li')].map(li => {
+                    const r = li.getBoundingClientRect(), c = getComputedStyle(li, '::before'),
+                      a = getComputedStyle(li, '::after'), n = parseFloat;
+                    return {content: a.content, color: a.backgroundColor, circleColor: c.backgroundColor,
+                      shown: a.display !== 'none' && a.visibility === 'visible' && a.opacity === '1',
+                      circle: [r.left, r.top, r.left + n(c.width), r.top + n(c.height)],
+                      path: [r.left + n(a.left), r.top + n(a.top), r.left + n(a.left) + n(a.width),
+                             r.top + n(a.top) + n(a.height)]}; })""")
+                text = self.browser.run("""(() => { const all = [],
+                    walk = document.createTreeWalker(document.querySelector('.steps'), NodeFilter.SHOW_TEXT);
+                    while (walk.nextNode()) { if (!walk.currentNode.data.trim()) continue;
+                      const g = document.createRange(); g.selectNodeContents(walk.currentNode);
+                      for (const r of g.getClientRects()) all.push([r.left, r.top, r.right, r.bottom]); }
+                    return all; })()""")
+                self.assertEqual(len(steps), 4)
+                self.assertGreater(len(text), 10)
+                self.assertEqual(steps[3]["content"], "none")
+                along, across = (1, 0) if width <= 900 else (0, 1)  # down, or sideways
+                for one, two in zip(steps, steps[1:]):
+                    path = one["path"]
+                    self.assertTrue(one["shown"] and one["content"] != "none")
+                    self.assertEqual(one["color"], one["circleColor"])
+                    self.assertAlmostEqual(path[along], one["circle"][along + 2], delta=1)
+                    self.assertAlmostEqual(path[along + 2], two["circle"][along], delta=1)
+                    self.assertGreater(path[along + 2] - path[along], 10)
+                    self.assertGreaterEqual(path[across + 2] - path[across], 4)
+                    for circle in (one["circle"], two["circle"]):
+                        self.assertAlmostEqual((path[across] + path[across + 2]) / 2,
+                                               (circle[across] + circle[across + 2]) / 2, delta=1)
+                    for r in text:
+                        self.assertFalse(min(r[2], path[2]) > max(r[0], path[0])
+                                         and min(r[3], path[3]) > max(r[1], path[1]), (r, path))
+
+    def test_jump_and_contact_links_are_large_and_easy_to_tap(self):
+        for width, font in self.each_layout():
+            with self.subTest(width=width, font=font):
+                links = self.browser.run("""[...document.querySelectorAll('.jump, .contact a')].map(a => {
+                    const r = a.getBoundingClientRect();
+                    return {words: a.textContent, lines: a.getClientRects().length, size: parseFloat(getComputedStyle(a).fontSize),
+                      box: [r.left, r.top, r.right, r.bottom], jump: a.className === 'jump'}; })""")
+                self.assertEqual(len(links), 5)
+                for i, link in enumerate(links):
+                    left, top, right, bottom = link["box"]
+                    self.assertEqual(link["lines"], 1, link["words"])
+                    self.assertGreaterEqual(bottom - top, 44, link["words"])
+                    self.assertGreaterEqual(right - left, 44, link["words"])
+                    self.assertGreaterEqual(link["size"], 20 if link["jump"] else 24)
+                    for other in links[i + 1:]:  # a finger must not hit two links at once
+                        o = other["box"]
+                        self.assertFalse(min(right, o[2]) - max(left, o[0]) > 1
+                                         and min(bottom, o[3]) - max(top, o[1]) > 1, (link, other))
+
+    def test_jump_link_shows_the_steps_heading(self):
+        self.browser.send("Emulation.setEmulatedMedia",
+                          features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
+        try:
+            for width in (375, 768, 1280):
+                with self.subTest(width):
+                    self.browser.open(width)
+                    self.browser.run("document.querySelector('.jump').click()")
+                    for _ in range(50):
+                        if self.browser.run("scrollY") > 0:
+                            break
+                        time.sleep(0.05)
+                    top = self.browser.run("document.getElementById('steps').getBoundingClientRect().top")
+                    self.assertGreaterEqual(top, 0)
+                    self.assertLessEqual(top, 100)
+        finally:
+            self.browser.send("Emulation.setEmulatedMedia", features=[])
+
+    def test_deadline_stands_out(self):
+        for width, font in self.each_layout():
+            with self.subTest(width=width, font=font):
+                words, weight, color, around, top, before = self.browser.run("""(() => {
+                    const d = document.querySelector('.steps li strong'), s = getComputedStyle(d);
+                    return [d.textContent, parseInt(s.fontWeight), s.color, getComputedStyle(d.parentElement).color,
+                      d.getBoundingClientRect().top, d.parentElement.querySelector('a').getBoundingClientRect().bottom];
+                    })()""")
+                self.assertEqual(words, "Spring term applications must be in by March 17.")
+                self.assertGreaterEqual(weight, 700)
+                self.assertNotEqual(color, around)
+                self.assertGreaterEqual(top, before)  # on its own line
+
+    def test_new_links_show_a_clear_focus_outline(self):
+        self.browser.open(1280)
+        root = self.browser.send("DOM.getDocument")["root"]["nodeId"]
+        nodes = self.browser.send("DOM.querySelectorAll", nodeId=root, selector=".jump, .contact a")["nodeIds"]
+        self.assertEqual(len(nodes), 5)
+        for node in nodes:
+            self.browser.send("CSS.forcePseudoState", nodeId=node, forcedPseudoClasses=["focus", "focus-visible"])
+        for style, size, line, back in self.browser.run("""[...document.querySelectorAll('.jump, .contact a')].map(a => {
+                const s = getComputedStyle(a), list = c => c.match(/[\\d.]+/g).map(Number);
+                let e = a; while (/, 0\\)$/.test(getComputedStyle(e).backgroundColor)) e = e.parentElement;
+                return [s.outlineStyle, parseFloat(s.outlineWidth), list(s.outlineColor),
+                        list(getComputedStyle(e).backgroundColor)]; })"""):
+            self.assertEqual(style, "solid")
+            self.assertGreaterEqual(size, 2)
+            self.assertGreaterEqual(contrast(line, back), 3)
 
     def test_page_loads_only_itself(self):
         self.browser.open(375)
