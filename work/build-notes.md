@@ -2,7 +2,7 @@
 
 _The Builder writes here after each task._
 
-**Current task: Task 7, the video script (January 1, 2027).** Go to the "Task 7" section below. The user approved Tasks 5 and 6. The other sections are kept because they may be needed again: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
+**Current task: Task 2, reopened (January 1, 2027).** Go to the "Task 2" section below. The user approved Tasks 5, 6, and 7. The other sections are kept because they may be needed again: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
 
 ## Task 1: Check every fact on the page (new round, try 1)
 
@@ -86,7 +86,71 @@ Source: https://www.bls.gov/careeroutlook/2026/data-on-display/education-pays.ht
 - **Which application.** PCC's GED page links "Apply now" to the Panther Portal, and so do we. But the portal page tells people in "Community Education/non-credit" courses not to apply there, and PCC's GED page calls Adult Education "a non-credit program". I followed the GED page. PCC can confirm at 971-722-6255.
 - **In person or online.** PCC's Winter 2027 schedule lists social studies (ABE 0792) and science (ABE 0793) online only. Math, reading and writing are listed both ways. The page is still correct, because PCC says classes are held in person and online, but not every subject is offered both ways each term.
 
-## Task 2: Check the page's links, look, and phone layout (new round, try 1)
+## Task 2: Check the page's links, look, and phone layout (reopened January 1, 2027, try 1)
+
+**Files changed:** `index.html`, `work/build-notes.md`, and this task's status in `work/tasks.md`.
+
+**Date:** January 1, 2027
+
+**Result:** the top of the page now has a "Call PCC" box. This is only on this computer. **The live page is still the old version until the user says yes to an upload.**
+
+### The user's decision (January 1, 2027, passed on by the team lead)
+
+The flyer, posts, and video script now say to call PCC. The user agreed to add a clear "Call PCC" message near the top of the page, and to keep PCC's four steps exactly as they are, because they match PCC's website.
+
+### What changed in `index.html`
+
+- **New words:** "Ready to start? Call PCC" and "971-722-6255". They are in the top turquoise section, after the intro sentence and above the "Visit PCC's GED page" button.
+- **How it works:** the whole box is one link, `tel:+19717226255`, so it is easy to tap. On a 375-pixel phone it is 299 pixels wide and 103 tall.
+- **Look:** a Glacier White box with Panther Navy words. The number is much larger than the button's words, so calling stands out. The button did not change.
+- **CSS:** one new group of rules, `.call`, and one line in the phone section for the number's size.
+- **Not changed:** the headline, intro sentence, four steps, "Questions?" line, cost questions, last section, and footer. The box does not say "first step".
+
+### Results (January 1, 2027)
+
+| Width | Number | What I saw |
+|---|---|---|
+| 375 (phone) | 37.5px, one line | The box and button are stacked under the intro, and the drawing is below them. |
+| 768 (tablet) | 40px, one line | The words are on the left and the drawing is on the right, sitting on the bottom edge. |
+| 1280 (desktop) | 48px, one line | Same as the tablet, with more space. |
+
+- I looked at pictures of the whole page at these three widths. Nothing is cut off or overlapping.
+- I also measured 13 widths from 320 to 1280. There is no sideways scrolling, and the number stays on one line inside its box, in Trebuchet MS and in Arial.
+- I fixed one problem along the way: my first version of the number was wider than its box on tablets.
+- **Contrast:** navy on white is 11.47, and it swaps to white on navy under the mouse. The keyboard focus outline is navy on turquoise, 3.11 (it needs at least 3). No white words were added on turquoise.
+- It is still one HTML file with its CSS inside, and has no script, form, or PCC logo.
+- **Links:** the tests opened every web link except BLS, which refused my request again today (error 403). That link rests on the user's check on December 26, 2026.
+
+### Tests that now fail (for the Tester)
+
+90 of 92 tests passed. I did not edit any tests.
+
+| Test | Why it fails | Kind |
+|---|---|---|
+| `test_phone_and_email_links_match_pcc` in `tests/test_task2_page.py` | It expects 2 phone and email links. The page now has 3, because of the new box. | The test needs updating for the user's decision |
+| `test_web_address_opens_this_page` in `tests/test_task5_flyer.py` | It compares the live page with `index.html`. The new version is not online yet. | Expected until the user says yes to an upload |
+
+I found no real problem with the page behind either one.
+
+### Fact source (January 1, 2027)
+
+| Fact added to the page | Source | Date checked |
+|---|---|---|
+| PCC's GED phone number is 971-722-6255 | https://www.pcc.edu/ged/ ("Get help") | January 1, 2027 |
+
+### How to try it (January 1, 2027)
+
+Open `index.html` in Chrome. To see the phone size, right-click the page, choose Inspect, click the phone and tablet icon, and set the width to 375. Clicking the box on a computer may offer to start a call. You can cancel it.
+
+### Unsure about (January 1, 2027)
+
+- **Not tried on a real phone.** I did not tap the link or call the number.
+- **The three readers.** They read the page on December 27, 2026, before this box was added. I know of no one outside the team who has read the new version.
+- **Notes in Tasks 5, 6, and 7** say the web page tells people to apply first. With this change, the page says both: call at the top, and apply as step 1.
+- **Callers in January.** PCC is closed through January 3, 2027, and lists no new intake sessions (see Task 6).
+- **Safety hook.** It blocked my first try at saving these notes, most likely because of the word "keyboard". The user then said yes to saving them with the Edit tool.
+
+## Task 2, earlier round (December 28, 2026)
 
 **Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `index.html` did not change.
 

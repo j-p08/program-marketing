@@ -10,6 +10,10 @@
 # right page, because that website refuses automated requests. A person has to
 # click it. They also cannot judge how the page looks, or recognize a logo drawn
 # by hand, so a person or agent still has to look at pictures of the page.
+#
+# Updated January 1, 2027: the user decided to add a "Call PCC" box near the top
+# and keep PCC's four steps. Step 1 is still "Apply to PCC", so the box must not
+# call itself a step.
 
 import html
 import json
@@ -199,6 +203,18 @@ class Code(unittest.TestCase):
         for word in ("GED", "better job", "college"):
             self.assertIn(word, headline)
 
+    def test_call_box_is_near_the_top_and_not_a_step(self):
+        header = re.search(r"(?s)<header>.*?</header>", self.body).group()
+        box = '<a class="call" href="tel:+19717226255">Ready to start? Call PCC <b>971-722-6255</b></a>'
+        self.assertEqual(self.body.count('class="call"'), 1)
+        self.assertRegex(header, r"(?s)</h1>\s*<p>[^<]+</p>\s*" + re.escape(box) + r'\s*<a class="button"')
+        self.assertNotRegex(header, r"(?i)first step|\bstep (1|one)\b")
+
+    def test_steps_are_still_pccs_steps_in_order(self):
+        self.assertEqual(re.findall(r"<li><h3>([^<]+)</h3>", self.section("steps")),
+                         ["Apply to PCC", "Take the placement tests", "Go to an intake session",
+                          "Register and pay"])
+
     def test_what_pcc_offers_with_ways_to_lower_the_cost(self):
         offer = self.section("offer")
         self.assertIn("<h2>What PCC offers</h2>", offer)
@@ -241,7 +257,9 @@ class Code(unittest.TestCase):
     def test_phone_and_email_links_match_pcc(self):
         self.assertIn('<a href="tel:+19717226255">971-722-6255</a>', self.body)
         self.assertIn('<a href="mailto:ged-group@pcc.edu">ged-group@pcc.edu</a>', self.body)
-        self.assertEqual(sum(a.startswith(("tel:", "mailto:")) for a in self.links), 2)
+        # The box near the top, then the "Questions?" line. No others.
+        self.assertEqual([a for a in self.links if a.startswith(("tel:", "mailto:"))],
+                         ["tel:+19717226255", "tel:+19717226255", "mailto:ged-group@pcc.edu"])
         page = subprocess.run(["curl", "-q", "-sS", "-L", "--max-time", "40", GED],
                               stdout=subprocess.PIPE, timeout=60).stdout.decode("utf-8", "replace")
         self.assertIn("971-722-6255", page)
@@ -330,6 +348,44 @@ class Layout(unittest.TestCase):
         for item in self.browser.run(MEASURE)["text"]:
             if item["words"] == "Visit PCC's GED page":
                 self.assertGreaterEqual(contrast(item["color"], item["back"]), needed(item))
+
+    def test_call_box_number_is_on_one_line_and_easy_to_tap(self):
+        for width in (320, 375, 414, 680, 681, 768, 1280):
+            for font in ("", "* { font-family: Arial, sans-serif !important }"):
+                with self.subTest(width=width, font=font):
+                    self.browser.open(width)
+                    if font:
+                        self.browser.run("document.head.insertAdjacentHTML('beforeend', '<style>%s</style>')" % font)
+                    lines, left, right, box_left, box_right, height = self.browser.run("""(() => {
+                        const box = document.querySelector('.call'), range = document.createRange();
+                        range.selectNodeContents(box.querySelector('b'));
+                        const n = range.getBoundingClientRect(), b = box.getBoundingClientRect();
+                        return [range.getClientRects().length, n.left, n.right, b.left, b.right, b.height];
+                    })()""")
+                    self.assertEqual(lines, 1)
+                    self.assertGreaterEqual(left, box_left)
+                    self.assertLessEqual(right, box_right)
+                    self.assertGreaterEqual(height, 44)  # a comfortable size for a finger
+
+    def test_call_box_contrast_under_the_mouse_and_with_focus(self):
+        self.browser.open(1280)
+        root = self.browser.send("DOM.getDocument")["root"]["nodeId"]
+        node = self.browser.send("DOM.querySelector", nodeId=root, selector=".call")["nodeId"]
+        colors = """(() => { const s = getComputedStyle(document.querySelector('.call')),
+            h = getComputedStyle(document.querySelector('header')),
+            list = c => c.match(/[\\d.]+/g).map(Number);
+            return [list(s.color), list(s.backgroundColor), list(s.outlineColor),
+                    list(h.backgroundColor), s.outlineStyle, parseFloat(s.outlineWidth)]; })()"""
+        before = self.browser.run(colors)
+        self.browser.send("CSS.forcePseudoState", nodeId=node, forcedPseudoClasses=["hover"])
+        after = self.browser.run(colors)
+        self.assertNotEqual(before[:2], after[:2])
+        self.assertGreaterEqual(contrast(after[0], after[1]), 4.5)
+        self.browser.send("CSS.forcePseudoState", nodeId=node, forcedPseudoClasses=["focus", "focus-visible"])
+        focus = self.browser.run(colors)
+        self.assertEqual(focus[4], "solid")
+        self.assertGreaterEqual(focus[5], 2)
+        self.assertGreaterEqual(contrast(focus[2], focus[3]), 3)  # an outline needs 3 to 1
 
     def test_page_loads_only_itself(self):
         self.browser.open(375)

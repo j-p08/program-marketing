@@ -1,90 +1,87 @@
 # Test report
 
-- **Task:** 7, Write the video script (the voice now says the phone number)
+- **Task:** 2, Check the page's links, look, and phone layout (reopened to add a "Call PCC" box)
 - **Try:** 1 out of 3
 - **Date:** January 1, 2027
 
-**In short:** Escalate. I found nothing for the Builder to fix, and all 92 tests pass. The only thing left is for you to time the new words.
+**In short:** Pass for the page on this computer. The new box looks good and works at every width I tried. 95 of 96 tests pass. The 1 failure is expected: the live page is still the old version, because you have not said yes to an upload.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| It takes 25 to 30 seconds to read aloud, about 65 to 80 words | **Could not check** a real person's pace. The word count passes | It has 66 words, or 75 if each digit of the phone number counts as a word. The Mac voice takes 26.4 seconds at its default speed and 29.0 at a calm pace. That is only an estimate. Your December 27 timing was for the old words. |
-| It shows what is said and what is on screen for each part | Pass | All four parts have both. The read-aloud copy matches the table word for word. The part times add up to 30 seconds. |
-| It ends with the first step and the web address | Pass | Both copies end with exactly the words you chose: "Ready to start? Call PCC at 971-722-6255. Or visit the web page on your screen." The number and the web address are both on screen, and the short address opens the page. |
-| Every fact matches the web page | Pass | See "Fact check" below. |
-| It is only a script. Nothing was filmed or edited | Pass | The file says so, and there are no video or sound files in the project. I can't see outside the project. |
+| All five page parts are there | Pass | Headline and pitch, what PCC offers (with "Help with costs"), four steps, two buttons to PCC's GED page, and three cost questions. |
+| Every web link opens the right page, and the phone and email links are right | Pass. The BLS link rests on the user's check | PCC's four pages opened with the right titles. Both phone links go to 971-722-6255 and the email link goes to ged-group@pcc.edu. All match PCC's GED page, which I opened today. BLS refused my request again (error 403). You opened that link on December 26, 2026, and it has not changed. |
+| At 375 pixels wide, text is readable, nothing is cut off, no sideways scrolling | Pass | I looked at pictures of the whole page at 375, 768, and 1280. Nothing is cut off or overlapping. The tests also measured 320 and 414. |
+| Main colors are the four in `SPEC.md`, and text is easy to read | Pass | The box uses only Glacier White and Panther Navy. See "The new box" below. |
+| One HTML file with its CSS inside it | Pass | The page loads only itself. |
+| Student project note, no PCC logo, no form | Pass | The note is at the top and bottom. The only picture is the door drawing. |
 
-### What changed since my last check
+**What changed on the page?** `git diff` shows only the box and its CSS. The headline, four steps, and all other words are the same.
 
-Only what your choice needed: the ending, the word count note, the reading instructions, and the "Phone number" note. The on-screen words, Parts 1 to 3, and the part times are the same.
+### The new box: "Ready to start? Call PCC 971-722-6255"
 
-- The reading instructions now say to read the number one digit at a time: 9-7-1, 7-2-2, 6-2-5-5.
-- The notes now say the voice reads the number. Nothing still says the voice skips it.
-- People who only listen now hear the number, which fixes the gap I raised last time.
+**Does it make calling look like PCC's official first step?** No. It is an invitation, and it does not say "first step". "How to get started" still lists "Apply to PCC" as step 1.
 
-### Is the timing acceptable?
-
-Yes, for a script. I measured the Mac voice myself, with each digit spoken one at a time, and got the Builder's numbers.
-
-| | Time in the script | Default speed | Calm pace |
-|---|---|---|---|
-| Part 4 | 9 seconds | 8.2 | 9.0 |
-| Whole script | 30 seconds | 26.4 | 29.0 |
-
-It is tight. At a calm pace, Part 4 uses all of its time, and the whole script has only about 1 second to spare. The other parts have no full second to give, so changing the part times would not help. Your own timing decides this.
+| Check | Result |
+|---|---|
+| Phone, 375 wide | The number is 37.5px, on one line. The box is 299 x 102 pixels, which is easy to tap. |
+| Tablet, 768 wide | 40px, on one line |
+| Desktop, 1280 wide | 48px, on one line |
+| Also measured at 320, 414, 680, and 681, and in Arial | The number is always on one line, inside its box |
+| Contrast | 11.47 to 1. Normal text needs 4.5. |
+| Under the mouse | Switches to white on navy, also 11.47 |
+| Focus outline, for people who don't use a mouse | Navy on turquoise, 3.11. It needs at least 3, so it passes by a little. It is easy to see in the picture. |
 
 ### Fact check
 
-I opened PCC's GED page earlier today. No facts were added since then, so I did not open it again.
-
-| Fact in the script | Result | Source |
+| Fact | Result | Source |
 |---|---|---|
-| A GED can open the door to a better job or college | Matches | https://www.pcc.edu/ged/ and `index.html` |
-| PCC has classes to help you get ready for the GED test | Matches | https://www.pcc.edu/ged/ and `index.html` |
-| Reading, writing, math, social studies and science, in person or online | Matches | https://www.pcc.edu/ged/ and `index.html` |
-| You may qualify for a class fee waiver | Matches | https://www.pcc.edu/ged/ and `index.html` |
-| Phone 971-722-6255, said and shown | Matches | https://www.pcc.edu/ged/ and `index.html` |
+| PCC's GED phone number is 971-722-6255 | Matches | https://www.pcc.edu/ged/, opened January 1, 2027 |
 
-The script says to call PCC, while step 1 on the web page is "Apply to PCC". That is your decision, so I did not count it as a mismatch. The script never calls phoning a "first step", and never tells people to apply.
+No other facts changed.
 
 ### "Never" rules
 
-I found no invented facts, PCC logo, student stories, personal details, passwords, or API keys in `video-script.md`. The only phone number is PCC's public one. The student project note is on screen the whole time.
+I found no invented facts, PCC logo, personal details, passwords, or API keys in `index.html`.
+
+## Does the box affect finished work?
+
+- **Flyer, posts, and video script: no problem.** Every fact they use is still on the page, and their tests pass, except for the live page check explained below. The box also helps: people who come from them now see the same "Call PCC" message.
+- **The three readers' answers (Task 4): your decision.** They read the page without the box. Question 2 was "What would you do first?", and the answer guide says "apply to PCC" is correct and "contact PCC" is "Not sure yet". A new reader could now fairly answer "call PCC". See "Needs a person".
+- **The live page (Task 3): needs steps after your yes.** See "Other notes".
 
 ## Tests I ran
 
-Before I changed any tests, 90 of 92 passed. The two failures were the ones the Builder reported. Both happened only because they expected "Call PCC at the number shown".
+Before I changed any tests, 90 of 92 passed. I confirmed both causes the Builder gave.
 
-After my changes, **all 92 tests passed.**
+After my changes, **95 of 96 tests passed and 1 failed.**
 
 | Test | New or old | Result |
 |---|---|---|
 | `tests/test_task1_facts.py` (13 tests) | Old | All passed |
-| `tests/test_task2_page.py` (19 tests) | Old | All passed |
+| `tests/test_task2_page.py` (23 tests, for this task) | 18 old, 1 updated, 4 new | All passed |
 | `tests/test_task3_online.py` (4 tests) | Old | All passed |
 | `tests/test_task4_readers.py` (7 tests) | Old | All passed |
-| `tests/test_task5_flyer.py` (15 tests) | Old | All passed |
+| `tests/test_task5_flyer.py` (15 tests) | Old | 14 passed. `test_web_address_opens_this_page` failed |
 | `tests/test_task6_posts.py` (18 tests) | Old | All passed |
-| `tests/test_task7_script.py` (16 tests, for this task) | 10 old, 5 updated today, 1 added today | All passed |
+| `tests/test_task7_script.py` (16 tests) | Old | All passed |
 
-**Is the timing test fair?** Yes. The Mac voice reads "971-722-6255" one digit at a time. It took exactly as long as when I spelled out the digits, so I did not change that test.
+**Why `test_web_address_opens_this_page` fails:** it compares the live page with `index.html`. The live page is exactly the last committed version, without the box. That is the only cause, so it does not count against this task. I did not change the test. It should pass after the upload.
 
-### Test changes, all in `tests/test_task7_script.py`
+### Test changes, all in `tests/test_task2_page.py`
 
-None of these are committed yet, so today's earlier changes are listed too. Nothing was loosened.
+Nothing was loosened.
 
 | Test | Change | Reason |
 |---|---|---|
-| `test_ends_with_first_step_and_web_address` | **Now:** the last part must be exactly the ending you chose. **Earlier today:** the screen must show "Ready to start? Call PCC", the exact number, and the web address | The user chose calling, then chose to say the number |
-| `test_facts_are_on_the_web_page` | **Now:** expects "Call PCC at 971-722-6255" in the script and on the web page. **Earlier today:** it stopped expecting "Apply to PCC" in the script, but still checks that it is the page's first step | Same decisions |
-| `test_word_count` | **Now:** also checks the count with each digit as a word (75). The old count (66) is still checked | The phone number is one word on paper but ten when spoken |
-| `test_each_part_fits_its_time` | **Now:** counts each digit as a word | Counting the number as one word would make this check too easy |
-| `test_no_personal_information` | Earlier today: PCC's exact number is the only phone number allowed. Emails are still not allowed | The script needs PCC's public number |
-| `test_does_not_say_to_apply_or_call_it_a_step` | Added earlier today. The main point and the script may not say "apply", "first step", or "step 1" | Step 1 is "Apply to PCC" on PCC's page and ours |
+| `test_phone_and_email_links_match_pcc` | Expects exactly two phone links and one email link, each with the right number or address. Before, it only counted two links | The box adds a phone link |
+| `test_call_box_is_near_the_top_and_not_a_step` | New. Checks the exact words, number, link, and place, and that the top section never says "first step" or "step 1" | The user's decision |
+| `test_steps_are_still_pccs_steps_in_order` | New. Checks the names and order of the four steps | The user's decision to keep them |
+| `test_call_box_number_is_on_one_line_and_easy_to_tap` | New. Checks seven widths, in two fonts | The large number could wrap or spill out |
+| `test_call_box_contrast_under_the_mouse_and_with_focus` | New | The older color test checks only the buttons |
 
-I also updated the notes at the top of the file. I tried the tests on altered copies outside the project. They caught a wrong number in the voice part, and the old "number shown" ending.
+I also updated the notes at the top of the file. I tried the tests on altered copies outside the project. They caught a "First step" label, a wrong phone link, a number too big for its box, and a weak outline.
 
 ## What to fix
 
@@ -92,27 +89,20 @@ Nothing.
 
 ## Needs a person
 
-**Please time the new words:**
+Neither of these blocks this task.
 
-1. Open `video-script.md` and find "Just the words, for reading aloud".
-2. Start a timer and read it aloud at a calm, clear pace. Say "GED" and "PCC" one letter at a time, and the phone number one digit at a time.
-3. Do it twice, and tell the team lead both times.
-
-**What your time means:**
-
-- **25 to 30 seconds:** it meets the Done means.
-- **Over 30 seconds:** don't rush, because people need to catch the number. Tell the team lead, and the Builder can shorten it. One easy cut is to stop saying "Ready to start?" and only show it on screen. That saves the Mac voice a little over 1 second. I would need to check the change.
-- **Under 25 seconds:** try again more slowly, mostly on the phone number.
+1. **Say yes or no to putting the new page online.** Until then, people who scan the flyer see the old page without the box.
+2. **Decide if the three readers' answers still count.** The steps and what PCC offers have not changed, so their answers still fit most of the page. If you want to be sure, ask one or more new people after the upload. Either way, the answer guide in `reader-questions.md` should say whether "call PCC" counts as correct before you ask anyone else.
 
 ## Other notes
 
 These did not affect the verdict.
 
-- **A busy last screen.** Part 4 has three things to read, plus captions and the student note. If the video is ever made, check it on a phone.
-- **Mixed messages.** The video says to call, but the web page it shows says step 1 is to apply.
+- **After an upload, one more test will need an update.** `test_same_words_as_approved_version` in `tests/test_task3_online.py` compares the live page with the version approved in December. Its notes say to change `APPROVED_VERSION` to the new commit once you approve it.
+- **Two "start" messages.** The top says "Ready to start? Call PCC", and the bottom says "Ready to take the first step?" above a button to PCC's GED page. Both are fine, but you could make them match one day.
+- **Not tried on a real phone.** I checked the size and the link's number, but I did not tap it or call.
 - **Callers in January.** PCC is closed through January 3, 2027, and the last intake session it lists was December 9, 2026.
-- **The name GED®.** PCC's website says it "may not be used without permission". This is still open question 5 in `work/status.md`.
 
 ## Verdict
 
-Escalate. Everything I could check is right, and all 92 tests pass. A person needs to time the new words, because the Mac voice is only an estimate and the ending is tight.
+Pass. Every Done means point is met on the new `index.html`, and no "Never" rule is broken. 95 of 96 tests pass, and the 1 failure is only because the new page is not online yet. The BLS link rests on the user's check from December 26, 2026.

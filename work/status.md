@@ -1,9 +1,12 @@
 # Status
 
-- **Current task:** Task 7, Write the video script
+**Version 1.0 is approved.** The user approved it on January 1, 2027, and asked to upload it to GitHub with the tag `v1.0`.
+
+- **Current task:** None. All seven tasks are done
 - **Tries used:** 0 out of 3
-- **Last verdict:** Escalate (Task 7, January 1, 2027), only for the timing. The user timed it at 25 to 30 seconds and approved the script the same day
-- **Next owner:** The user, to decide what comes next. All seven tasks are done and the loop is stopped
+- **Last verdict:** Pass (Task 2, January 1, 2027). The user approved it the same day as part of version 1.0
+- **Next owner:** The user, to decide what comes next. The loop is stopped
+- **User's decision for the web page (January 1, 2027):** add a "Call PCC" message and keep PCC's four steps. Ask the user again before it goes live
 - **User's decision for the video script (January 1, 2027):** it should tell people to call PCC instead of applying, like the flyer and posts, and the voice should say 971-722-6255
 - **User's decision for the Instagram image (January 1, 2027):** use the flyer's graphic, the open door with the mountain and sun, in place of the rows of doors
 - **User's decision for the flyer (January 1, 2027):** change the big headline at the top to match the new Instagram message: "No high school diploma? A GED® can open doors." This starts after Task 6 is checked
@@ -95,6 +98,12 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 7, try 1, Builder: put in the ending the user chose, with the number spoken. The Mac voice takes 26.4 to 29.0 seconds. Two tests fail because they expect the earlier ending. Marked the task ready for testing
 - January 1, 2027, Task 7, try 1, Tester: escalated. Nothing wrong was found, and all 92 tests pass after the script tests were updated for the new ending. The user needs to time the new words aloud
 - January 1, 2027, Task 7, team lead: the user timed the script at 25 to 30 seconds and approved it, so the task is marked done and committed. Nothing was filmed or uploaded. All seven tasks are done. The web page still says to apply first
+- January 1, 2027, Task 2, try 1, team lead: the user asked for a "Call PCC" message on the web page, so the task is reopened. Sent it to the Builder. The live page does not change until the user says yes to an upload
+- January 1, 2027, Task 2, try 1, Builder: added a "Ready to start? Call PCC" box with the phone number to the top of index.html. A safety hook then blocked the command that would have saved the build notes, likely because of the word "keyboard"
+- January 1, 2027, Task 2, try 1, team lead: the user said yes to saving the build notes and task status with the Edit tool
+- January 1, 2027, Task 2, try 1, Builder: saved the notes and marked the task ready for testing. 90 of 92 tests pass. One test expects one less phone link, and one compares the page with the live version, which has not changed
+- January 1, 2027, Task 2, try 1, Tester: passed. 95 of 96 tests pass. The one failure compares the page with the live version and should pass after an upload. Waiting for the user's approval
+- January 1, 2027, version 1.0, team lead: the user approved version 1.0 and asked to commit, tag and upload it. Marked Task 2 done and set the approved version in tests/test_task3_online.py to the tag v1.0. Nothing was posted on social media
 
 ## Notes
 
@@ -134,7 +143,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved Tasks 5, 6 and 7. The user has not yet said yes to uploading the new work or to calling this round finished.
+Nothing right now. On January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. Still open: do the three readers' answers count for the page with the "Call PCC" box?
 
 ## Open questions
 

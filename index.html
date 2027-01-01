@@ -51,6 +51,25 @@ section, header, footer { padding: clamp(44px, 6vw, 84px) max(5vw, 18px); }
 main .button { color: var(--white); }
 .button:hover { background: var(--white); color: var(--navy); }
 
+/* "Call PCC" box: the whole box is the phone link, so it is easy to tap. */
+.call {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 20px;
+  padding: 16px 26px 18px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.call b { display: block; font-size: clamp(32px, 5.2vw, 48px); line-height: 1.15; white-space: nowrap; }
+.call:hover { background: var(--navy); color: var(--white); }
+.call:focus-visible { outline-color: var(--navy); }
+
 /* Top of the page */
 .note { background: var(--navy); color: var(--white); text-align: center; font-size: 15px; padding: 8px 18px; }
 .note p { max-width: none; }
@@ -111,6 +130,7 @@ footer p { max-width: 80ch; }
 @media (max-width: 680px) {
   header .wrap, .why .wrap, .offer ul, .questions div.q { grid-template-columns: 1fr; }
   .intro { padding-bottom: 0; }
+  .call b { font-size: clamp(32px, 10vw, 48px); }
   header svg { max-height: 380px; }
 }
 @media (max-width: 520px) {
@@ -130,6 +150,7 @@ footer p { max-width: 80ch; }
     <div class="intro">
       <h1>Your GED® can open the door to a better job or college.</h1>
       <p>Portland Community College can help you get ready for the test, in person or online.</p>
+      <a class="call" href="tel:+19717226255">Ready to start? Call PCC <b>971-722-6255</b></a>
       <a class="button" href="https://www.pcc.edu/ged/">Visit PCC's GED page</a>
     </div>
 

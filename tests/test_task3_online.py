@@ -15,7 +15,7 @@ import unittest
 from html.parser import HTMLParser
 
 URL = "https://j-p08.github.io/program-marketing/"
-APPROVED_VERSION = "aa27c1d"
+APPROVED_VERSION = "v1.0"
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
