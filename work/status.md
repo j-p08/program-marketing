@@ -59,6 +59,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 30, 2026, Task 5, team lead: the user said their December 27 phone scan and print check count. Tries stay at 0. Sent the task to the Tester
 - December 30, 2026, Task 5, try 1 (after the user's decision), Tester: passed. All 84 tests passed. The phone scan and printed copy rest on the user's checks from December 27. Waiting for the user's approval
 - December 30, 2026, Task 5, team lead: the user approved the task, so it is marked done and committed, along with the privacy test fix. Not uploaded. Task 6 is next and has not started
+- January 1, 2027, team lead: ran a safety check at the user's request and found nothing private on GitHub. All 84 tests passed. The user then asked for a README, so the team lead wrote README.md and tested its steps in a fresh copy. Not uploaded
 
 ## Notes
 
