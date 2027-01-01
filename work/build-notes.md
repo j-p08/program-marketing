@@ -2,6 +2,8 @@
 
 _The Builder writes here after each task._
 
+**Current task: Task 6 (January 1, 2027).** Go to the "Task 6" section below. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
+
 ## Task 1: Check every fact on the page (new round, try 1)
 
 **Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `index.html` did not change.
@@ -386,13 +388,54 @@ I opened and read all of these on December 30, 2026. Every fact also matches `in
 - **Which application.** The portal page still tells people in non-credit courses not to apply there, but PCC's GED page links to it. See "Unsure about" in Task 1.
 - **After printing.** Paper cannot be updated. If the web address stops working or a fact changes, old copies will be wrong.
 
-## Task 6: Write three social media posts (try 1)
+## Task 6: Write three social media posts (new round, try 2)
 
-**Files changed:** `posts.md` (new), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html` did not change.
+**Files changed:** `posts.md`, `work/build-notes.md` (the line at the top and this section), and this task's status in `work/tasks.md`. I did not change `index.html`, the flyer, the video script, the tests, or the image. The Tester updated `tests/test_task6_posts.py` after try 1.
 
-**Date:** December 27, 2026
+**Date:** January 1, 2027
 
-### What was made, and why
+**Result:** the posts now tell people to call PCC at 971-722-6255. I posted nothing and contacted no one. That nothing was posted earlier rests on `work/status.md`.
+
+### What changed in try 2
+
+The Tester sent try 1 back with one fix: the LinkedIn post labeled calling PCC as the "First step", but PCC's GED page and the web page say step 1 is applying. All changes are in `posts.md`.
+
+| Place | Old | New |
+|---|---|---|
+| Post 3, first line | "First step: Call PCC at 971-722-6255. Ask how to get started with GED® classes at Portland Community College (PCC)." | "Interested in GED® classes at Portland Community College (PCC)? Call PCC at 971-722-6255 and ask how to get started." |
+| Post 3, main point | "The first step is to call PCC." | "Call PCC to ask how to get started." |
+| Post 3, length | 457 characters | 458 characters |
+| Post 3, last note | "First step" | "Calling PCC". It says not to label calling as the first step. |
+| Post 2, image note | The Tester had not checked the image | The Tester checked it on January 1, 2027, and what they found. Using it is the user's decision. |
+
+The Facebook and Instagram posts did not change in try 2.
+
+### The user's decision (January 1, 2027, passed on by the team lead)
+
+The posts should tell people to call PCC instead of applying. This came during try 1, before any Tester verdict.
+
+**The posts now differ from step 1 on the web page, by the user's choice.** The web page and PCC's GED page both list "Apply to PCC" as step 1. PCC lists the phone number under "Get help", not as a step. So calling is this project's advice, not PCC's official step, and no post labels it as a step.
+
+### What changed in try 1, and why
+
+| Post | Change |
+|---|---|
+| Facebook | Added "To get started, call PCC at 971-722-6255." The link line is now "See what PCC offers:" instead of "See what PCC offers and how to get started:", so it does not compete with the call. |
+| Instagram | Added "Questions about costs or getting started? Call PCC at 971-722-6255." The scholarship line did not change. |
+| LinkedIn | Opened with (replaced in try 2) "First step: Call PCC at 971-722-6255. Ask how to get started with GED® classes at Portland Community College (PCC)." The list of steps is gone. The intake session facts stay. "See all four steps:" is now "See what PCC offers:". The main point is now calling PCC. |
+
+### Test results (try 2)
+
+All 87 tests passed on January 1, 2027, including `test_calling_is_not_labeled_as_a_step`, which failed in try 1. I did not edit any tests. The 4 failures from try 1 are also gone, because the Tester updated those tests for the user's decision.
+
+### New intake session dates: none listed
+
+- **PCC's GED page** still lists only remote sessions from November 17 to December 9, with December 9 marked "last intake session". It says "No in-person sessions available."
+- **PCC's sign-up form**, linked from that page, is titled for Winter 2027. It says: "Remote orientations for Winter term have concluded." It tells people to contact the navigator at their closest campus or email ged-group@pcc.edu. Source: https://forms.gle/Sbc4csuWH3UXEKdB6. I only opened it, and sent nothing.
+- **PCC's information sessions page**, https://www.pcc.edu/ged/info-sessions/, shows no dates in its text. I did not open its "See details and register" link.
+- **What this means:** the posts are still correct, because they give no dates. But people who call in January may have to wait for an intake session. The next application date PCC lists is March 17, for spring term.
+
+### Earlier round (December 27, 2026): what was made, and why
 
 Drafts only. Nothing was posted, and no social media account was opened. The user chose the platforms: Facebook, Instagram, and LinkedIn.
 
@@ -409,39 +452,48 @@ Drafts only. Nothing was posted, and no social media account was opened. The use
 
 ### How to try it
 
-Open `posts.md`. The text to copy is inside the three boxes.
+1. Open `posts.md`. The text to copy is inside the three boxes. The phone number is in all three.
+2. Open `design/instagram-post-2.png` to see the draft image.
+3. In the project folder, run `python3 -B -m unittest tests/test_task6_posts.py`. All 16 should pass.
 
 ### Fact sources
 
-No new facts were added. PCC's website was not opened again for this task. The original sources are in the Task 1 table.
+One fact was added: PCC's phone number. I opened every source below on January 1, 2027. Each fact matches both its source and `index.html`. The advice to call is the user's choice, as explained above. Try 2 added no facts, so I did not open the sources again for it. The Tester also opened them today.
 
-| In the posts | Post | Where it is in `index.html` |
-|---|---|---|
-| A GED can open the door to a better job or college | Facebook | Headline |
-| Many employers, community colleges and universities accept it in place of a diploma | Facebook | "Why earn a GED?", first paragraph |
-| PCC can help you get ready for the test, in person or online | Facebook | Pitch under the headline |
-| Reading, writing, math, social studies and science | Facebook | "What PCC offers", first item |
-| Classes in person or online | Facebook | "What PCC offers", second item |
-| May qualify for a class fee waiver | Instagram | "What PCC offers", third item |
-| Ask about the waiver at the intake session | Instagram, LinkedIn | "How to get started", step 3, and "Can I get a fee waiver?" |
-| Free practice tests and free official GED tests may also be available | Instagram | "What PCC offers", third item |
-| Scholarship: up to $1,500 toward PCC credit classes, after finishing the GED through PCC, limited number each year, eligibility rules apply | Instagram | "What PCC offers", fourth item |
-| First step: Apply to PCC, online | LinkedIn | "How to get started", step 1 |
-| Placement tests, intake session, then register and pay | LinkedIn | "How to get started", steps 2 to 4 |
-| At intake: meet the Adult Ed Navigator and learn about class options | LinkedIn | "How to get started", step 3 |
-| Student class project, not official | All | Top note and footer |
+| Fact in the posts | Post | Where it is in `index.html` | Source | Date checked |
+|---|---|---|---|---|
+| A GED can open the door to a better job or college | Facebook | Headline | https://www.pcc.edu/ged/ (accepted by many employers, community colleges and universities) | January 1, 2027 |
+| Many employers, community colleges and universities accept it in place of a diploma | Facebook | "Why earn a GED?", first paragraph | https://www.pcc.edu/ged/ | January 1, 2027 |
+| PCC can help you get ready for the test | Facebook | Pitch under the headline | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Reading, writing, math, social studies and science | Facebook | "What PCC offers", first item | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Classes in person or online | Facebook | "What PCC offers", second item | https://www.pcc.edu/ged/ | January 1, 2027 |
+| May qualify for a class fee waiver | Instagram | "What PCC offers", third item | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Ask about the waiver at the intake session | Instagram, LinkedIn | "How to get started", step 3, and "Can I get a fee waiver?" | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Free practice tests and free official GED tests may also be available | Instagram | "What PCC offers", third item | https://www.pcc.edu/ged/online/ (listed for online classes; the instructor explains eligibility) | January 1, 2027 |
+| Scholarship: up to $1,500 toward PCC credit classes, after finishing the GED through PCC, limited number each year, eligibility rules apply | Instagram | "What PCC offers", fourth item | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ (up to 16 each academic year) | January 1, 2027 |
+| PCC's GED phone number is 971-722-6255 | All | "How to get started", "Questions?" line | https://www.pcc.edu/ged/ ("Get help") | January 1, 2027 |
+| Getting started includes an intake session | LinkedIn | "How to get started", step 3 | https://www.pcc.edu/ged/ | January 1, 2027 |
+| At intake: meet the Adult Ed Navigator and learn about class options | LinkedIn | "How to get started", step 3 | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Student class project, not official | All | Top note and footer | Not a PCC fact. See `SPEC.md` | January 1, 2027 |
 
-### Checked
+### Checked on January 1, 2027
 
-- Each post has the full web address once. The live page matched `index.html`.
-- A script counted the characters, including spaces, line breaks, and the link. The dates fall on the weekdays listed.
+- **Tests:** all 87 passed in try 2.
+- **Posts:** there are exactly three. Each has its own main point, a platform, a date on the right weekday, and the full web address once. None has a student story.
+- **Length:** Facebook 477, Instagram 603, and LinkedIn 458 characters, counted by a script. All are under their limits.
+- **Limits:** LinkedIn's help page says 3,000 (https://www.linkedin.com/help/linkedin/answer/a528176). Meta's developer page for Instagram says 2,200 (https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media).
+- **Web page:** the live page is identical to `index.html`, and `index.html` opens in Chrome.
+- **Draft image:** it is 1080 x 1350 pixels. Its words are "There may be help with the cost of a GED®.", the web address in short form, and "Student class project. Not an official PCC post." The cost message matches the post, and the short address opens the page. I saw no PCC logo.
 
 ### Unsure about
 
-- **Platform limits.** I did not look these up on the platforms' own help pages. The posts are far below them.
+- **Facebook's limit.** I did not check 63,206 today. The Tester's notes in `tests/test_task6_posts.py` say it was not found on a page from Meta. The post is 477 characters.
+- **The image is already public.** It is in the GitHub project and opens at the web address. I have not posted it on Instagram. The Tester checked it on January 1, 2027, and found the web address and student note small for a phone. Whether to use it is the user's decision.
 - **How the posts look.** I did not preview them in any app.
-- **Instagram image.** Instagram needs one. Making it is not part of this task.
-- **Before posting.** Check that the facts on the page are still right, because the posts go out after the December 2026 fact check.
+- **Mixed messages.** The posts say to call, but the web page they link to says to apply first. The flyer and video script also still say "First step: Apply to PCC". The user plans to change the flyer as its own step.
+- **Phone hours.** I did not look up when PCC answers this number, and I did not call it. PCC is closed through January 3, 2027, before the first post's date.
+- **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`.
+- **Before posting.** Get the user's yes, and check PCC's GED page again that day.
 
 ## Task 7: Write the video script (try 1)
 

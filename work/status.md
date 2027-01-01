@@ -1,9 +1,10 @@
 # Status
 
-- **Current task:** Task 5, Make the flyer
-- **Tries used:** 0 out of 3
-- **Last verdict:** Pass (Task 5, December 30, 2026). The user approved it the same day
-- **Next owner:** The user, to say when to start Task 6 (Write three social media posts). The loop is stopped
+- **Current task:** Task 6, Write three social media posts
+- **Tries used:** 1 out of 3
+- **Last verdict:** Pass (Task 6, try 2, January 1, 2027). The user approved it the same day
+- **Next owner:** The team lead, to start the flyer change (Task 5)
+- **User's decision (January 1, 2027):** the flyer and the social media posts should tell people to call PCC at 971-722-6255 instead of applying. The posts change first (Task 6), then the flyer (Task 5)
 - **User's decision for Task 5 (December 30, 2026):** their December 27, 2026 phone scan and print check count for this round. The flyer and the web page have not changed since
 - **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
 - **Plan for this run:** the user asked to run the loop on the current task with the Builder and Tester, and stop at the first human gate
@@ -60,6 +61,16 @@ Format: `- Date, Task number, try number, agent: what happened`
 - December 30, 2026, Task 5, try 1 (after the user's decision), Tester: passed. All 84 tests passed. The phone scan and printed copy rest on the user's checks from December 27. Waiting for the user's approval
 - December 30, 2026, Task 5, team lead: the user approved the task, so it is marked done and committed, along with the privacy test fix. Not uploaded. Task 6 is next and has not started
 - January 1, 2027, team lead: ran a safety check at the user's request and found nothing private on GitHub. All 84 tests passed. The user then asked for a README, so the team lead wrote README.md and tested its steps in a fresh copy. Not uploaded
+- January 1, 2027, team lead: the user said "Upload it", so the README commit was uploaded to the public GitHub project
+- January 1, 2027, Task 6, try 1, team lead: the user asked to run Task 6. Made it the current task and sent it to the Builder
+- January 1, 2027, Task 6, try 1, Builder: found the posts already meet the Done means and left their text unchanged. Corrected the note about the Instagram image, checked the facts again, and updated the build notes. PCC lists no new intake session dates. Marked the task ready for testing
+- January 1, 2027, Task 6, try 1, team lead: the user asked for the flyer and posts to say "call PCC" instead of "apply". Stopped the Tester before it gave a verdict, because the wording is changing, and sent the task back to the Builder. Tries stay at 0. A draft of the new flyer was made outside the project, and flyer.pdf has not changed yet
+- January 1, 2027, Task 6, try 1 (after the user's decision), Builder: changed all three posts to say "call PCC" and updated the build notes. Four older tests now fail because they expect the old wording or no phone number. Marked the task ready for testing
+- January 1, 2027, Task 6, try 1, Tester: revise. The LinkedIn post says "First step: Call PCC", which sounds like PCC's official step. Everything else passes. Updated the post tests for the user's decision, and 86 of 87 tests pass
+- January 1, 2027, Task 6, try 2, team lead: tries used is now 1. Sent the one fix back to the Builder
+- January 1, 2027, Task 6, try 2, Builder: removed the "First step" label from the LinkedIn post and updated the notes. Reported that all 87 tests pass. Marked the task ready for testing
+- January 1, 2027, Task 6, try 2, Tester: passed. All 87 tests passed. That nothing was posted rests on the project's records. Waiting for the user's approval
+- January 1, 2027, Task 6, team lead: the user approved the task, so it is marked done and committed. Nothing was posted or uploaded. The flyer change (Task 5) is next
 
 ## Notes
 
@@ -99,7 +110,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On December 30, 2026, the user approved Task 5.
+Nothing right now. On January 1, 2027, the user approved Task 6. The flyer change to "call PCC" will need its own check and approval.
 
 ## Open questions
 

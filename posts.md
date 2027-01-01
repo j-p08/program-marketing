@@ -16,11 +16,13 @@ A GED® can open the door to a better job or college. Many employers, community 
 
 Portland Community College (PCC) can help you get ready for the test. Classes cover reading, writing, math, social studies and science. Take them in person or online.
 
-See what PCC offers and how to get started:
+To get started, call PCC at 971-722-6255.
+
+See what PCC offers:
 https://j-p08.github.io/program-marketing/
 ```
 
-- **Length:** 457 characters. Facebook's limit is 63,206.
+- **Length:** 477 characters. Facebook's limit is 63,206.
 
 ## Post 2: Instagram
 
@@ -38,30 +40,33 @@ At Portland Community College (PCC):
 - Free practice tests and free official GED tests may also be available.
 - Students who finish their GED through PCC can apply for a scholarship of up to $1,500 toward PCC credit classes. A limited number are available each year. Eligibility rules apply.
 
+Questions about costs or getting started? Call PCC at 971-722-6255.
+
 Learn more:
 https://j-p08.github.io/program-marketing/
 ```
 
-- **Length:** 534 characters. Instagram's limit is 2,200.
+- **Length:** 603 characters. Instagram's limit is 2,200.
 - **Link:** Links in Instagram captions can't be clicked. People can type the address, or you can also put it in the profile's website field.
-- **Image:** Instagram needs an image, and one has not been made. Do not use PCC's logo.
+- **Image:** Instagram needs an image. A draft, made December 30, 2026, is in `design/instagram-post-2.png`. The Tester checked it on January 1, 2027: the wording matches the web page and it has no PCC logo, but the web address and student note are small on a phone. Whether to use it is the user's decision.
 
 ## Post 3: LinkedIn
 
 - **Date:** Tuesday, January 12, 2027
-- **Main point:** The first step is to apply to PCC.
+- **Main point:** Call PCC to ask how to get started.
 
 ```text
-The first step toward GED® classes at Portland Community College (PCC): Apply to PCC online.
+Interested in GED® classes at Portland Community College (PCC)? Call PCC at 971-722-6255 and ask how to get started.
 
 (Student class project, not an official PCC post.)
 
-Next come placement tests, an intake session, then registering and paying. At the intake session, students meet their Adult Ed Navigator, learn about class options and can ask about a fee waiver.
+Getting started includes an intake session. There, students meet their Adult Ed Navigator, learn about class options and can ask about a fee waiver.
 
-See all four steps:
+See what PCC offers:
 https://j-p08.github.io/program-marketing/
 
 Know someone who might find this useful? Please share the page with them.
 ```
 
-- **Length:** 480 characters. LinkedIn's limit is 3,000.
+- **Length:** 458 characters. LinkedIn's limit is 3,000.
+- **Calling PCC:** On January 1, 2027, the user chose to have the posts say to call PCC instead of applying. PCC's GED page and the web page list applying as step 1, so do not label calling as the first step.

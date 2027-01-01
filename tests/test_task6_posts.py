@@ -7,7 +7,11 @@
 # They cannot prove that nothing was posted, or that a post is not a student
 # story in other words. A person has to read the posts and check those.
 #
-# Limits checked December 27, 2026:
+# Updated January 1, 2027: the user decided the posts should tell people to call
+# PCC instead of applying. PCC's own step 1 is still "Apply to PCC", so the posts
+# must not label calling as a step.
+#
+# Limits checked December 27, 2026 (LinkedIn and Instagram again January 1, 2027):
 #   LinkedIn, 3,000: https://www.linkedin.com/help/linkedin/answer/a528176
 #   Instagram, 2,200: Meta's developer page for "IG User Media" (caption)
 #   Facebook, 63,206: only found in Mashable (2011) and Hootsuite's blog, not on
@@ -21,6 +25,7 @@ import unittest
 from html.parser import HTMLParser
 
 URL = "https://j-p08.github.io/program-marketing/"
+PHONE = "971-722-6255"  # PCC's public GED number, on https://www.pcc.edu/ged/
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(PROJECT, "posts.md")
 PAGE = os.path.join(PROJECT, "index.html")
@@ -123,7 +128,10 @@ class Posts(unittest.TestCase):
                  "toward PCC credit classes. A limited number are available each year. Eligibility rules apply.",
                  "Students who finish their GED through PCC can apply for a scholarship of up to $1,500 "
                  "toward PCC credit classes. A limited number are available each year. Eligibility rules apply."),
-                ("LinkedIn", "Apply to PCC online", "Apply to PCC"),
+                ("Facebook", "call PCC at " + PHONE, "Call PCC at " + PHONE),
+                ("Instagram", "Call PCC at " + PHONE, "Call PCC at " + PHONE),
+                ("LinkedIn", "Call PCC at " + PHONE, "Call PCC at " + PHONE),
+                ("LinkedIn", "an intake session", "Go to an intake session"),
                 ("LinkedIn", "meet their Adult Ed Navigator, learn about class options and can ask about a fee waiver",
                  "meet your Adult Ed Navigator, learn about your class options and ask about a fee waiver")):
             with self.subTest(post=name, fact=said):
@@ -144,16 +152,44 @@ class Posts(unittest.TestCase):
 
     def test_every_number_is_on_the_web_page(self):
         for name, post in self.posts.items():
-            for number in re.findall(r"\$?\d[\d,.]*", post.replace(URL, "")):
+            for number in re.findall(r"\$?\d+(?:[-,.]\d+)*", post.replace(URL, "")):
                 with self.subTest(post=name, number=number):
                     self.assertIn(number, self.page)
 
     def test_steps_are_in_the_same_order_as_the_page(self):
-        post, page = tidy(self.posts["LinkedIn"]), self.page[self.page.index("How to get started"):]
-        for text, steps in ((post, ("Apply to PCC", "placement tests", "an intake session", "registering and paying")),
-                            (page, ("Apply to PCC", "Take the placement tests", "Go to an intake session", "Register and pay"))):
-            places = [text.index(step) for step in steps]
-            self.assertEqual(places, sorted(places))
+        # The posts no longer list all four steps. Any step a post does mention
+        # must still be in the page's order.
+        page = self.page[self.page.index("How to get started"):]
+        places = [page.index(step) for step in (
+            "Apply to PCC", "Take the placement tests", "Go to an intake session", "Register and pay")]
+        self.assertEqual(places, sorted(places))
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                found = [re.search(step, post, re.I) for step in (
+                    r"apply to PCC", r"placement test", r"intake session", r"regist(er|ering) and pay")]
+                places = [match.start() for match in found if match]
+                self.assertEqual(places, sorted(places))
+
+    def test_each_post_says_to_call_pcc(self):
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertEqual(len(re.findall(r"\bcall PCC at " + PHONE + r"(?![\d-])", post, re.I)), 1)
+
+    def test_no_post_says_to_apply_to_pcc(self):
+        # The only "apply" allowed is in the scholarship sentences.
+        allowed = ("can apply for a scholarship of up to $1,500", "Eligibility rules apply.")
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                post = tidy(post)
+                for words in allowed:
+                    post = post.replace(words, "")
+                self.assertIsNone(re.search(r"\bappl(y|ying|ied|ies|ication)|\badmissions?\b", post, re.I))
+
+    def test_calling_is_not_labeled_as_a_step(self):
+        # PCC's GED page and the web page both say step 1 is "Apply to PCC".
+        for name, post in self.posts.items():
+            with self.subTest(post=name):
+                self.assertIsNone(re.search(r"\bfirst step\b|\bstep (1|one)\b", post, re.I))
 
     def test_does_not_speak_as_pcc_or_tell_a_story(self):
         # "we" and "our" would sound like PCC. "I" and "my" would sound like a story.
@@ -166,7 +202,10 @@ class Posts(unittest.TestCase):
         text = self.file.replace(URL, "")
         self.assertNotIn(getpass.getuser(), text)
         self.assertNotIn("/Users/", text)
-        self.assertIsNone(re.search(r"\S+@\S+|\d{3}[-. ]\d{3}[-. ]\d{4}", text))
+        self.assertIsNone(re.search(r"\S+@\S+", text))
+        # PCC's public number, written exactly this way, is the only one allowed.
+        numbers = re.findall(r"(?:\+?1[-. ]*)?\(?\d{3}\)?[-. ]*\d{3}[-. ]*\d{4}", text)
+        self.assertEqual(set(numbers), {PHONE})
 
     def test_file_says_nothing_was_posted(self):
         self.assertIn("Nothing has been posted", self.file)
