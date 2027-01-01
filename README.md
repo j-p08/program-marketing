@@ -12,11 +12,11 @@ A small marketing campaign that helps adults 18 to 40 without a high school dipl
 
 **The web page on a computer**
 
-<img src="design/screenshots/web-page-computer.png" width="640" alt="The top of the web page, with a headline, a Call PCC box, a button to PCC's GED page, and a drawing of an open door">
+<img src="docs/images/web-page-computer.png" width="640" alt="The top of the web page, with a headline, a Call PCC box, a button to PCC's GED page, and a drawing of an open door">
 
 **The web page on a phone**
 
-<img src="design/screenshots/web-page-phone.png" width="240" alt="The same web page on a phone, with the Call PCC box under the headline">
+<img src="docs/images/web-page-phone.png" width="240" alt="The same web page on a phone, with the Call PCC box under the headline">
 
 **The image for the Instagram post**
 
