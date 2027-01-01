@@ -1,11 +1,14 @@
 # Status
 
-- **Current task:** Task 6, Write three social media posts
-- **Tries used:** 1 out of 3
-- **Last verdict:** Pass (Task 6, try 2, January 1, 2027). The user approved it the same day
-- **Next owner:** The team lead, to start the flyer change (Task 5)
+- **Current task:** Task 5, Make the flyer (reopened to say "call PCC" and to change the headline)
+- **Tries used:** 0 out of 3
+- **Last verdict:** None yet for the new flyer headline. Task 6 passed on January 1, 2027, and the user approved it the same day
+- **Next owner:** The Builder
+- **User's decision for the Instagram image (January 1, 2027):** use the flyer's graphic, the open door with the mountain and sun, in place of the rows of doors
+- **User's decision for the flyer (January 1, 2027):** change the big headline at the top to match the new Instagram message: "No high school diploma? A GED® can open doors." This starts after Task 6 is checked
+- **User's decision for the Instagram post (January 1, 2027):** the new opening is "No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you." The draft image should get a matching headline
 - **User's decision (January 1, 2027):** the flyer and the social media posts should tell people to call PCC at 971-722-6255 instead of applying. The posts change first (Task 6), then the flyer (Task 5)
-- **User's decision for Task 5 (December 30, 2026):** their December 27, 2026 phone scan and print check count for this round. The flyer and the web page have not changed since
+- **User's decision for Task 5 (December 30, 2026), now out of date:** their December 27, 2026 phone scan and print check counted for the old flyer. The new flyer needs both checks again
 - **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
 - **Plan for this run:** the user asked to run the loop on the current task with the Builder and Tester, and stop at the first human gate
 
@@ -71,6 +74,16 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 6, try 2, Builder: removed the "First step" label from the LinkedIn post and updated the notes. Reported that all 87 tests pass. Marked the task ready for testing
 - January 1, 2027, Task 6, try 2, Tester: passed. All 87 tests passed. That nothing was posted rests on the project's records. Waiting for the user's approval
 - January 1, 2027, Task 6, team lead: the user approved the task, so it is marked done and committed. Nothing was posted or uploaded. The flyer change (Task 5) is next
+- January 1, 2027, Task 5, try 1, team lead: reopened the task for the user's "call PCC" decision, unchecked the points that need a new check, and sent it to the Builder
+- January 1, 2027, Task 5, try 1, Builder: changed the bottom box of the flyer to "Ready to start? Call PCC" with the phone number, and rebuilt flyer.pdf. Two older tests fail because they expect "Apply to PCC". Marked the task ready for testing
+- January 1, 2027, Task 5, try 1, Tester: escalated. Nothing wrong was found on the new flyer, and all 89 tests pass after the flyer tests were updated for the user's decision. The phone scan and the printed copy need a person
+- January 1, 2027, Task 5, try 1, team lead: the user said the flyer has a wording problem, so the task is paused until they give the new words
+- January 1, 2027, Task 6, try 1, team lead: the user asked for a new opening for the Instagram post and a matching image, so the task is reopened. Sent it to the Builder
+- January 1, 2027, Task 6, try 1, Builder: put in the user's new Instagram opening and made a new image with a matching headline and larger small text. All 89 tests pass. Noted that "higher paying jobs" is stronger than the web page's "a better job". Marked the task ready for testing
+- January 1, 2027, Task 6, try 1, team lead: the user asked for the flyer's graphic on the Instagram image. Stopped the Tester before it gave a verdict and sent the image back to the Builder. Tries stay at 0
+- January 1, 2027, Task 6, try 1, Builder: remade the Instagram image with the flyer's open door on turquoise and the words on navy, and updated the design notes. All 89 tests pass. Ready for testing
+- January 1, 2027, Task 6, try 1, Tester: passed. The new opening is supported as long as it keeps the word "can", the image is right, and all 91 tests pass. Waiting for the user's approval
+- January 1, 2027, Task 6, team lead: the user approved the Instagram caption and image, so the task is marked done and committed. Nothing was posted or uploaded. The flyer headline (Task 5) is next
 
 ## Notes
 
@@ -110,7 +123,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved Task 6. The flyer change to "call PCC" will need its own check and approval.
+Nothing right now. On January 1, 2027, the user approved Task 6. Once the flyer (Task 5) has its new headline and is tested, the user will need to print one copy, scan its QR code, and approve it.
 
 ## Open questions
 

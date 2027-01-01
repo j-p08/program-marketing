@@ -2,7 +2,7 @@
 
 _The Builder writes here after each task._
 
-**Current task: Task 6 (January 1, 2027).** Go to the "Task 6" section below. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
+**Current task: Task 6, reopened (January 1, 2027).** Go to the "Task 6" section below. Task 5 (the flyer) is paused while the user decides on its wording. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
 
 ## Task 1: Check every fact on the page (new round, try 1)
 
@@ -302,27 +302,63 @@ No new facts were added. The message has no PCC facts to check except PCC's full
 - **The answer guide is public too.** Use a new check if you ever ask more readers, because they could find the answers.
 - **Two "first steps" on the page.** The last part says "Ready to take the first step?" above a button to PCC's GED page, but step 1 is "Apply to PCC". No reader was reported as confused by this, so nothing was changed.
 
-## Task 5: Make the flyer (new round, try 1)
+## Task 5: Make the flyer (reopened January 1, 2027, try 1)
 
-**Files changed:** `work/build-notes.md` (this section), and this task's status in `work/tasks.md`. `flyer.pdf`, `flyer.html` and `index.html` did not change.
+**Files changed:** `flyer.html`, `flyer.pdf` (rebuilt), `work/build-notes.md`, and this task's status in `work/tasks.md`. `index.html`, the posts, the video script, and the tests did not change.
 
-**Date:** December 30, 2026
+**Date:** January 1, 2027
 
-**Result:** the flyer from December 27, 2026 already meets the Done means, so I left it unchanged. I opened a source for every PCC fact on it today, and they all still match.
+**Result:** the flyer now tells people to call PCC at 971-722-6255 instead of applying.
 
-**The user's checks:** on December 27, 2026 the user scanned the QR code with a phone, checked a printed copy, and approved the flyer (see `work/status.md`). The flyer and the web page have not changed since. Nobody has scanned or printed it again in this round.
+### The user's decision (January 1, 2027, passed on by the team lead)
 
-**Canvas-design skill:** I read it but did not use it. It is for creating a new design, and this flyer needed no design work. A redesign would also mean new phone and print checks.
+The user wants the flyer to refer people to call PCC rather than apply, and has seen the draft. I applied that draft exactly.
 
-**Checked on December 30, 2026:** all 84 tests passed. They include one letter-size page, the smallest text at 12pt, the `SPEC.md` colors, and a computer reading the QR code. The live page opens and is identical to `index.html`. `index.html` also opens in Chrome from this folder. Nothing was installed.
+The Done means asks for "the first step". Here that is the user's chosen action, calling PCC. The flyer avoids the words "First step", because PCC's GED page and `index.html` list applying as step 1.
+
+### What changed
+
+Only the box at the bottom:
+
+| Part | Old | New |
+|---|---|---|
+| Heading | "First step: Apply to PCC" | "Ready to start? Call PCC" |
+| Phone number | Only in the small note at the bottom | Also in the box at 24pt, as a link that starts a call when tapped in the PDF |
+| Text | "Scan the code with your phone camera. It opens a student-made web page with the link to PCC's online application and all four steps to get started." | "Ask how to get started with GED classes." and "To learn more, scan the code with your phone camera. It opens a student-made web page." |
+
+Two small CSS changes style the phone number: its color (navy) and its size. The QR code, the door drawing, the web address, and all other words are the same. The scholarship line still says "apply", because it is about the scholarship.
+
+**Canvas-design skill:** I did not use it. This is a small text change to a finished design.
+
+### Results (January 1, 2027)
+
+| Done means point | What I saw |
+|---|---|
+| User said yes before any install | Nothing was installed. |
+| One letter-size page, readable | 1 page, 8.5 x 11 inches. I looked at a picture of the whole page: nothing is cut off or overlapping. All text is at least half an inch from every edge. The smallest text is still 12pt. |
+| Headline, offer, first step, web address | All there. The first step is calling PCC, as explained above. |
+| QR code opens the page | The QR drawing did not change. The computer's QR reader read the right address from the new PDF, in color and in black and white. The live page opens and is identical to `index.html`. **Not scanned with a phone since the rebuild.** |
+| Facts and colors match | Facts match the web page (table below). All four `SPEC.md` colors are in the PDF. |
+| Student project, no PCC logo | The note is at the bottom. The only pictures are the door drawing and the QR code. |
+
+I found no username or folder path in the PDF. `index.html` still opens in Chrome.
+
+### Tests that now fail (for the Tester)
+
+85 of 87 tests passed. These 2, both in `tests/test_task5_flyer.py`, fail because of the user's decision. I did not edit any tests.
+
+| Test | The one check that fails | Why |
+|---|---|---|
+| `test_headline_offer_first_step_and_address` | "First step: Apply to PCC" | The heading is now "Ready to start? Call PCC". |
+| `test_facts_are_on_both_flyer_and_web_page` | "Apply to PCC" | The flyer no longer says this. The web page still does. |
 
 ### Earlier round (December 27, 2026): files made
 
 `flyer.pdf` (the one to print) and `flyer.html` (the editable source).
 
-### What was made, and why
+### What was made on December 27, 2026, and why
 
-A one-page flyer with the web page's headline and door drawing, "What PCC offers", "First step: Apply to PCC", a QR code, and the web address. The student project note is at the bottom.
+A one-page flyer with the web page's headline and door drawing, "What PCC offers", "First step: Apply to PCC" (changed on January 1, 2027), a QR code, and the web address. The student project note is at the bottom.
 
 - Class prices are left off, because the two price ranges are still an open question.
 - The March 17 date is left off, because it would make a printed flyer go out of date.
@@ -359,20 +395,19 @@ The PDF's hidden details hold a title, the date and time, and the Chrome version
 
 ### Fact sources
 
-I opened and read all of these on December 30, 2026. Every fact also matches `index.html`. The scholarship wording is slightly shorter on the flyer, with the same meaning.
+I opened every source below on January 1, 2027. Every fact also matches `index.html`. The scholarship wording is slightly shorter on the flyer, with the same meaning. The advice to call is the user's choice. PCC lists the number under "Get help", not as a step.
 
 | Fact on the flyer | Source | Date checked |
 |---|---|---|
-| Headline: a GED can open the door to a better job or college | https://www.pcc.edu/ged/ (accepted in place of a diploma by many employers, community colleges and universities) | December 30, 2026 |
-| PCC helps you get ready for the test; classes in person or online | https://www.pcc.edu/ged/ | December 30, 2026 |
-| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ | December 30, 2026 |
-| You may qualify for a class fee waiver | https://www.pcc.edu/ged/ | December 30, 2026 |
-| Free practice tests and free official GED tests may be available | https://www.pcc.edu/ged/online/ (listed for online classes; ask the instructor about eligibility) | December 30, 2026 |
-| Scholarship of up to $1,500 toward PCC credit classes after finishing the GED through PCC; limited number each year; eligibility rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ (up to 16 each academic year) | December 30, 2026 |
-| First step: Apply to PCC, with an online application | https://www.pcc.edu/ged/ and https://connect.pcc.edu/portal/app_login | December 30, 2026 |
-| The web page links to the application and shows four steps | https://j-p08.github.io/program-marketing/ | December 30, 2026 |
-| Phone 971-722-6255 | https://www.pcc.edu/ged/ | December 30, 2026 |
-| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ | December 30, 2026 |
+| Headline: a GED can open the door to a better job or college | https://www.pcc.edu/ged/ (accepted in place of a diploma by many employers, community colleges and universities) | January 1, 2027 |
+| PCC helps you get ready for the test; classes in person or online | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ | January 1, 2027 |
+| You may qualify for a class fee waiver | https://www.pcc.edu/ged/ | January 1, 2027 |
+| Free practice tests and free official GED tests may be available | https://www.pcc.edu/ged/online/ (listed for online classes; ask the instructor about eligibility) | January 1, 2027 |
+| Scholarship of up to $1,500 toward PCC credit classes after finishing the GED through PCC; limited number each year; eligibility rules apply | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ (up to 16 each academic year) | January 1, 2027 |
+| The code opens a student-made web page | https://j-p08.github.io/program-marketing/ | January 1, 2027 |
+| Phone 971-722-6255 | https://www.pcc.edu/ged/ | January 1, 2027 |
+| GED is a registered trademark of the American Council on Education | https://www.pcc.edu/ged/ | January 1, 2027 |
 
 ### How to try it
 
@@ -382,21 +417,64 @@ I opened and read all of these on December 30, 2026. Every fact also matches `in
 
 ### Unsure about
 
-- **Phone and paper.** No agent can scan with a real phone or print on paper. Those points rest on the user's checks from December 27, 2026.
+- **Phone and paper.** No agent can scan with a real phone or print on paper. The user's checks on December 27, 2026 were of the old version. The user needs to scan and print the new one, or decide that the old checks still count.
+- **Mixed messages.** The flyer says to call, but the web page it opens says step 1 is to apply.
+- **"Details were checked in December 2026."** This note is still on the flyer. The facts were checked again on January 1, 2027, but I left the note alone because it was not part of the change.
 - **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`. Ask the teacher before handing out many copies.
-- **Winter break.** PCC's application page says PCC is closed through January 3, 2027, and applications sent before then are processed starting January 4. The flyer does not mention this.
-- **Which application.** The portal page still tells people in non-credit courses not to apply there, but PCC's GED page links to it. See "Unsure about" in Task 1.
+- **Callers in January.** PCC is closed through January 3, 2027, and lists no new intake sessions (see Task 6). I did not call the number or look up its hours.
 - **After printing.** Paper cannot be updated. If the web address stops working or a fact changes, old copies will be wrong.
 
-## Task 6: Write three social media posts (new round, try 2)
+## Task 6: Write three social media posts (reopened January 1, 2027, try 1)
 
-**Files changed:** `posts.md`, `work/build-notes.md` (the line at the top and this section), and this task's status in `work/tasks.md`. I did not change `index.html`, the flyer, the video script, the tests, or the image. The Tester updated `tests/test_task6_posts.py` after try 1.
+**Files changed:** `posts.md` (Post 2 only), `design/instagram-post-2.png` (replaced), `design/design-philosophy.md` (rewritten to fit the new image), `work/build-notes.md`, and this task's status in `work/tasks.md`.
 
 **Date:** January 1, 2027
 
-**Result:** the posts now tell people to call PCC at 971-722-6255. I posted nothing and contacted no one. That nothing was posted earlier rests on `work/status.md`.
+**Result:** the Instagram post has the user's new opening line and a new image to match. I posted nothing and contacted no one.
 
-### What changed in try 2
+### The Instagram change (reopened, try 1)
+
+The user asked for a new opening, approved the wording below, and agreed to replace the draft image. The team lead passed this on.
+
+| Place in Post 2 | Old | New |
+|---|---|---|
+| Opening line | "There may be help with the cost of a GED® and what comes next." | "No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you." |
+| Main point | "There may be ways to lower the cost." | "No high school diploma? There may be help with the cost of a GED and what comes next." This keeps it different from the Facebook post. |
+| Length | 603 characters | 675 characters |
+| Image note | About the old draft | About the new version, which the Tester has not checked |
+
+The rest of the caption, and the Facebook and LinkedIn posts, did not change.
+
+**Do the new claims hold up?**
+
+| Claim | Result | Where it is in `index.html` | Source |
+|---|---|---|---|
+| A GED can open the door to more education | Matches | Headline, and "Why earn a GED?" | https://www.pcc.edu/ged/ says many community colleges and universities accept it. Opened January 1, 2027 |
+| A GED can open the door to higher paying jobs | Supported with "can", but not word for word | The headline says "a better job". "Why earn a GED?" says "More education often goes with higher pay", with $966 and $770 | PCC says many employers accept a GED, but I found nothing about pay on its GED page. The pay figures are from BLS, which refused my request again (error 403). They rest on the user's check on December 26, 2026 |
+| PCC can help you | Matches. The page is more exact: it says PCC can help you get ready for the test | Pitch under the headline | https://www.pcc.edu/ged/, opened January 1, 2027 |
+
+The pay figures compare people with and without a high school diploma. The page does not give a separate figure for people with a GED.
+
+### The new image
+
+The user asked for the flyer's graphic on the Instagram image (passed on by the team lead). It replaces the 24 small doors. I first made a new version with the 24 doors, but it was never committed, and this one replaced it.
+
+- **Drawing:** the open door, mountain, sun, path, and floor light. The script copies the shapes straight from `flyer.html`, so it is the same graphic, only larger. `flyer.html` did not change.
+- **Background:** PCC Turquoise behind the drawing, as on the flyer, so the navy door and white frame both show. The words sit on Panther Navy below it.
+- **Easy to read:** all the words are white on navy (contrast 11.47, from Task 2). No words are on turquoise.
+- **Words:** "No high school diploma? A GED® can open doors.", "j-p08.github.io/program-marketing", and "Student class project. Not an official PCC post."
+- **Size:** 1080 x 1350. The web address and student note are the same size as in the 24-door version made earlier today, which is clearly larger than in the December 30 draft.
+- **Checked:** I looked at it at full size and at 390 pixels wide, about the width of a phone. Nothing is cut off or overlapping, and both small lines are readable. I moved the drawing a little to the right so it looks balanced. I did not see it on a real phone.
+- **No** PCC logo, and no username or folder path inside the file.
+- **How it was made:** a small script and Chrome, with the font Instrument Sans from the canvas-design skill folder. Nothing was installed. The script is in a temporary folder, not in the project.
+- **Design notes:** `design/design-philosophy.md` described the repeated doors, so I rewrote it, following the canvas-design skill.
+- **Old version:** the December 30 draft is in git history, in commit `3607c65`. It is also still what people see online until the next upload.
+
+### Test results (reopened, try 1)
+
+All 89 tests passed on January 1, 2027, with no failures. I did not edit any tests. No test checks the picture itself, so the Tester needs to look at it.
+
+### Before it was reopened: what changed in try 2
 
 The Tester sent try 1 back with one fix: the LinkedIn post labeled calling PCC as the "First step", but PCC's GED page and the web page say step 1 is applying. All changes are in `posts.md`.
 
@@ -424,7 +502,7 @@ The posts should tell people to call PCC instead of applying. This came during t
 | Instagram | Added "Questions about costs or getting started? Call PCC at 971-722-6255." The scholarship line did not change. |
 | LinkedIn | Opened with (replaced in try 2) "First step: Call PCC at 971-722-6255. Ask how to get started with GED® classes at Portland Community College (PCC)." The list of steps is gone. The intake session facts stay. "See all four steps:" is now "See what PCC offers:". The main point is now calling PCC. |
 
-### Test results (try 2)
+### Test results (earlier try 2)
 
 All 87 tests passed on January 1, 2027, including `test_calling_is_not_labeled_as_a_step`, which failed in try 1. I did not edit any tests. The 4 failures from try 1 are also gone, because the Tester updated those tests for the user's decision.
 
@@ -453,12 +531,12 @@ Drafts only. Nothing was posted, and no social media account was opened. The use
 ### How to try it
 
 1. Open `posts.md`. The text to copy is inside the three boxes. The phone number is in all three.
-2. Open `design/instagram-post-2.png` to see the draft image.
+2. Open `design/instagram-post-2.png` to see the new image. Look at it on a phone too, if possible.
 3. In the project folder, run `python3 -B -m unittest tests/test_task6_posts.py`. All 16 should pass.
 
 ### Fact sources
 
-One fact was added: PCC's phone number. I opened every source below on January 1, 2027. Each fact matches both its source and `index.html`. The advice to call is the user's choice, as explained above. Try 2 added no facts, so I did not open the sources again for it. The Tester also opened them today.
+One fact was added in the earlier tries: PCC's phone number. The claims in the new Instagram opening are in their own table above. I opened every source below on January 1, 2027. Each fact matches both its source and `index.html`. The advice to call is the user's choice, as explained above. Try 2 added no facts, so I did not open the sources again for it. The Tester also opened them today.
 
 | Fact in the posts | Post | Where it is in `index.html` | Source | Date checked |
 |---|---|---|---|---|
@@ -478,19 +556,20 @@ One fact was added: PCC's phone number. I opened every source below on January 1
 
 ### Checked on January 1, 2027
 
-- **Tests:** all 87 passed in try 2.
+- **Tests:** see "Test results (reopened, try 1)" above.
 - **Posts:** there are exactly three. Each has its own main point, a platform, a date on the right weekday, and the full web address once. None has a student story.
-- **Length:** Facebook 477, Instagram 603, and LinkedIn 458 characters, counted by a script. All are under their limits.
+- **Length:** Facebook 477, Instagram 675, and LinkedIn 458 characters, counted by a script. All are under their limits.
 - **Limits:** LinkedIn's help page says 3,000 (https://www.linkedin.com/help/linkedin/answer/a528176). Meta's developer page for Instagram says 2,200 (https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media).
 - **Web page:** the live page is identical to `index.html`, and `index.html` opens in Chrome.
-- **Draft image:** it is 1080 x 1350 pixels. Its words are "There may be help with the cost of a GED®.", the web address in short form, and "Student class project. Not an official PCC post." The cost message matches the post, and the short address opens the page. I saw no PCC logo.
+- **Image:** see "The new image" above.
 
 ### Unsure about
 
 - **Facebook's limit.** I did not check 63,206 today. The Tester's notes in `tests/test_task6_posts.py` say it was not found on a page from Meta. The post is 477 characters.
-- **The image is already public.** It is in the GitHub project and opens at the web address. I have not posted it on Instagram. The Tester checked it on January 1, 2027, and found the web address and student note small for a phone. Whether to use it is the user's decision.
+- **The old image is public.** It is in the GitHub project and opens at the web address. The new one is only on this computer until the next upload. The Tester has not checked the new one.
+- **"Higher paying jobs."** This is stronger than the web page's "a better job". See the claims table above.
 - **How the posts look.** I did not preview them in any app.
-- **Mixed messages.** The posts say to call, but the web page they link to says to apply first. The flyer and video script also still say "First step: Apply to PCC". The user plans to change the flyer as its own step.
+- **Mixed messages.** The posts say to call, but the web page they link to says to apply first. The video script also still says to apply first. The flyer was changed to calling later on January 1, 2027 (see Task 5).
 - **Phone hours.** I did not look up when PCC answers this number, and I did not call it. PCC is closed through January 3, 2027, before the first post's date.
 - **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`.
 - **Before posting.** Get the user's yes, and check PCC's GED page again that day.

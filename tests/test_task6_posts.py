@@ -9,7 +9,8 @@
 #
 # Updated January 1, 2027: the user decided the posts should tell people to call
 # PCC instead of applying. PCC's own step 1 is still "Apply to PCC", so the posts
-# must not label calling as a step.
+# must not label calling as a step. Later that day the user chose a new Instagram
+# opening and image. A person has to look at the image; only its size is tested.
 #
 # Limits checked December 27, 2026 (LinkedIn and Instagram again January 1, 2027):
 #   LinkedIn, 3,000: https://www.linkedin.com/help/linkedin/answer/a528176
@@ -21,6 +22,7 @@ import datetime
 import getpass
 import os
 import re
+import struct
 import unittest
 from html.parser import HTMLParser
 
@@ -29,6 +31,7 @@ PHONE = "971-722-6255"  # PCC's public GED number, on https://www.pcc.edu/ged/
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(PROJECT, "posts.md")
 PAGE = os.path.join(PROJECT, "index.html")
+IMAGE = "design/instagram-post-2.png"
 
 # The platforms and dates the user chose, and the length limit used here.
 PLAN = {
@@ -120,6 +123,9 @@ class Posts(unittest.TestCase):
                 ("Facebook", "reading, writing, math, social studies and science",
                  "reading, writing, math, social studies and science"),
                 ("Facebook", "in person or online", "Take classes in person or online"),
+                ("Instagram", "higher paying jobs", "More education often goes with higher pay."),
+                ("Instagram", "access to more education",
+                 "community colleges and universities accept a GED in place of a high school diploma"),
                 ("Instagram", "You may qualify for a class fee waiver.", "You may qualify for a class fee waiver."),
                 ("Instagram", "Ask at your intake session.", "Ask at your intake session."),
                 ("Instagram", "Free practice tests and free official GED tests may also be available.",
@@ -137,6 +143,21 @@ class Posts(unittest.TestCase):
             with self.subTest(post=name, fact=said):
                 self.assertIn(said, tidy(self.posts[name]))
                 self.assertIn(source, self.page)
+
+    def test_instagram_opening_is_the_one_the_user_chose(self):
+        # "can" matters: without it, this would promise a higher paying job.
+        self.assertEqual(self.posts["Instagram"].split("\n\n")[0],
+                         "No high school diploma? A GED® can open the doors of opportunity to higher "
+                         "paying jobs and access to more education. PCC can help you.")
+
+    def test_instagram_image_is_there_and_the_right_size(self):
+        self.assertIn(IMAGE, self.sections["Instagram"])
+        with open(os.path.join(PROJECT, IMAGE), "rb") as f:
+            data = f.read()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", data[16:24]), (1080, 1350))
+        self.assertNotIn(getpass.getuser().encode(), data)
+        self.assertNotIn(b"/Users/", data)
 
     def test_money_words_keep_their_limits(self):
         for name, post in self.posts.items():

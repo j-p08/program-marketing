@@ -27,10 +27,10 @@ https://j-p08.github.io/program-marketing/
 ## Post 2: Instagram
 
 - **Date:** Thursday, January 7, 2027
-- **Main point:** There may be ways to lower the cost.
+- **Main point:** No high school diploma? There may be help with the cost of a GED and what comes next.
 
 ```text
-There may be help with the cost of a GED® and what comes next.
+No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you.
 
 (Student class project, not an official PCC post.)
 
@@ -46,9 +46,9 @@ Learn more:
 https://j-p08.github.io/program-marketing/
 ```
 
-- **Length:** 603 characters. Instagram's limit is 2,200.
+- **Length:** 675 characters. Instagram's limit is 2,200.
 - **Link:** Links in Instagram captions can't be clicked. People can type the address, or you can also put it in the profile's website field.
-- **Image:** Instagram needs an image. A draft, made December 30, 2026, is in `design/instagram-post-2.png`. The Tester checked it on January 1, 2027: the wording matches the web page and it has no PCC logo, but the web address and student note are small on a phone. Whether to use it is the user's decision.
+- **Image:** Instagram needs an image. Use `design/instagram-post-2.png`. This new version, made January 1, 2027, has the open door from the flyer and says "No high school diploma? A GED® can open doors." The Tester checked it and the user approved it the same day. Do not use PCC's logo.
 
 ## Post 3: LinkedIn
 
