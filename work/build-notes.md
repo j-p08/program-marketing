@@ -2,7 +2,7 @@
 
 _The Builder writes here after each task._
 
-**Current task: Task 6, reopened (January 1, 2027).** Go to the "Task 6" section below. Task 5 (the flyer) is paused while the user decides on its wording. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
+**Current task: Task 5, the flyer (January 1, 2027).** Go to the "Task 5" section below. The user approved Task 6. The other sections are kept because later tasks need them: fact sources (Task 1), the final web address (Task 3), and how to rebuild the flyer (Task 5).
 
 ## Task 1: Check every fact on the page (new round, try 1)
 
@@ -308,21 +308,25 @@ No new facts were added. The message has no PCC facts to check except PCC's full
 
 **Date:** January 1, 2027
 
-**Result:** the flyer now tells people to call PCC at 971-722-6255 instead of applying.
+**Result:** the flyer has a new headline that matches the Instagram post, and it tells people to call PCC at 971-722-6255 instead of applying.
 
-### The user's decision (January 1, 2027, passed on by the team lead)
+### The user's decisions (January 1, 2027, passed on by the team lead)
 
-The user wants the flyer to refer people to call PCC rather than apply, and has seen the draft. I applied that draft exactly.
+1. Refer people to call PCC rather than apply.
+2. Change the big headline to match the new Instagram message.
+
+The user has seen a draft with both changes. `flyer.html` is identical to it.
 
 The Done means asks for "the first step". Here that is the user's chosen action, calling PCC. The flyer avoids the words "First step", because PCC's GED page and `index.html` list applying as step 1.
 
 ### What changed
 
-Only the box at the bottom:
+The headline at the top and the box at the bottom:
 
 | Part | Old | New |
 |---|---|---|
-| Heading | "First step: Apply to PCC" | "Ready to start? Call PCC" |
+| Headline | "Your GED® can open the door to a better job or college." | "No high school diploma? A GED® can open doors." |
+| Box heading | "First step: Apply to PCC" | "Ready to start? Call PCC" |
 | Phone number | Only in the small note at the bottom | Also in the box at 24pt, as a link that starts a call when tapped in the PDF |
 | Text | "Scan the code with your phone camera. It opens a student-made web page with the link to PCC's online application and all four steps to get started." | "Ask how to get started with GED classes." and "To learn more, scan the code with your phone camera. It opens a student-made web page." |
 
@@ -335,7 +339,7 @@ Two small CSS changes style the phone number: its color (navy) and its size. The
 | Done means point | What I saw |
 |---|---|
 | User said yes before any install | Nothing was installed. |
-| One letter-size page, readable | 1 page, 8.5 x 11 inches. I looked at a picture of the whole page: nothing is cut off or overlapping. All text is at least half an inch from every edge. The smallest text is still 12pt. |
+| One letter-size page, readable | 1 page, 8.5 x 11 inches. The headline fits on three lines: "No high school / diploma? A GED® can / open doors." I looked at a picture of the whole page: nothing is cut off or overlapping. All text is at least half an inch from every edge. The smallest text is still 12pt. |
 | Headline, offer, first step, web address | All there. The first step is calling PCC, as explained above. |
 | QR code opens the page | The QR drawing did not change. The computer's QR reader read the right address from the new PDF, in color and in black and white. The live page opens and is identical to `index.html`. **Not scanned with a phone since the rebuild.** |
 | Facts and colors match | Facts match the web page (table below). All four `SPEC.md` colors are in the PDF. |
@@ -345,12 +349,12 @@ I found no username or folder path in the PDF. `index.html` still opens in Chrom
 
 ### Tests that now fail (for the Tester)
 
-85 of 87 tests passed. These 2, both in `tests/test_task5_flyer.py`, fail because of the user's decision. I did not edit any tests.
+89 of 91 tests passed. These 2, both in `tests/test_task5_flyer.py`, fail because of the new headline. I did not edit any tests. The Tester had already updated this file for the change to calling.
 
 | Test | The one check that fails | Why |
 |---|---|---|
-| `test_headline_offer_first_step_and_address` | "First step: Apply to PCC" | The heading is now "Ready to start? Call PCC". |
-| `test_facts_are_on_both_flyer_and_web_page` | "Apply to PCC" | The flyer no longer says this. The web page still does. |
+| `test_headline_offer_first_step_and_address` | "Your GED® can open the door to a better job or college." | The flyer's headline is now "No high school diploma? A GED® can open doors." |
+| `test_facts_are_on_both_flyer_and_web_page` | The same old headline | It must be on both the flyer and the web page. It is now only on the web page. The new headline is not on the web page word for word, so swapping it into this list would fail too. |
 
 ### Earlier round (December 27, 2026): files made
 
@@ -395,11 +399,11 @@ The PDF's hidden details hold a title, the date and time, and the Chrome version
 
 ### Fact sources
 
-I opened every source below on January 1, 2027. Every fact also matches `index.html`. The scholarship wording is slightly shorter on the flyer, with the same meaning. The advice to call is the user's choice. PCC lists the number under "Get help", not as a step.
+I opened every source below on January 1, 2027. Every fact also matches `index.html`, though the headline uses different words. The scholarship wording is slightly shorter on the flyer, with the same meaning. The advice to call is the user's choice. PCC lists the number under "Get help", not as a step.
 
 | Fact on the flyer | Source | Date checked |
 |---|---|---|
-| Headline: a GED can open the door to a better job or college | https://www.pcc.edu/ged/ (accepted in place of a diploma by many employers, community colleges and universities) | January 1, 2027 |
+| Headline: without a high school diploma, a GED can open doors. On the web page: "can open the door to a better job or college" and "If you left school without a diploma, a GED gives you another way forward" | https://www.pcc.edu/ged/ (accepted in place of a diploma by many employers, community colleges and universities) | January 1, 2027 |
 | PCC helps you get ready for the test; classes in person or online | https://www.pcc.edu/ged/ | January 1, 2027 |
 | Classes cover reading, writing, math, social studies and science | https://www.pcc.edu/ged/ | January 1, 2027 |
 | You may qualify for a class fee waiver | https://www.pcc.edu/ged/ | January 1, 2027 |
@@ -418,7 +422,7 @@ I opened every source below on January 1, 2027. Every fact also matches `index.h
 ### Unsure about
 
 - **Phone and paper.** No agent can scan with a real phone or print on paper. The user's checks on December 27, 2026 were of the old version. The user needs to scan and print the new one, or decide that the old checks still count.
-- **Mixed messages.** The flyer says to call, but the web page it opens says step 1 is to apply.
+- **Mixed messages.** The flyer says to call, but the web page it opens says step 1 is to apply. The flyer and the web page also have different headlines now.
 - **"Details were checked in December 2026."** This note is still on the flyer. The facts were checked again on January 1, 2027, but I left the note alone because it was not part of the change.
 - **The name GED®.** PCC's website says it "may not be used without permission". This is still an open question in `work/status.md`. Ask the teacher before handing out many copies.
 - **Callers in January.** PCC is closed through January 3, 2027, and lists no new intake sessions (see Task 6). I did not call the number or look up its hours.

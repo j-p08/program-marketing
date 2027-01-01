@@ -7,6 +7,11 @@
 #
 # They cannot prove that a real phone scans the code, or that a paper copy looks
 # right. A person has to check those two things.
+#
+# Updated January 1, 2027: the user decided the flyer should tell people to call
+# PCC instead of applying. PCC's own step 1 is still "Apply to PCC", so the flyer
+# must not label calling as a step. The user also chose a new headline that is not
+# on the web page word for word, so its meaning is matched to words on the page.
 
 import getpass
 import json
@@ -18,6 +23,8 @@ import zlib
 from html.parser import HTMLParser
 
 URL = "https://j-p08.github.io/program-marketing/"
+PHONE = "971-722-6255"  # PCC's public GED number, on https://www.pcc.edu/ged/
+HEADLINE = "No high school diploma? A GED® can open doors."
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF = os.path.join(PROJECT, "flyer.pdf")
 SOURCE = os.path.join(PROJECT, "flyer.html")
@@ -140,8 +147,29 @@ class Flyer(unittest.TestCase):
         self.assertEqual(self.text, words(SOURCE))
 
     def test_headline_offer_first_step_and_address(self):
-        self.has("Your GED® can open the door to a better job or college.",
-                 "What PCC offers", "First step: Apply to PCC", URL)
+        self.assertEqual(re.findall(r"<h1>(.*?)</h1>", self.source), [HEADLINE])
+        self.assertTrue(self.text.startswith(squash(HEADLINE)))
+        self.has(HEADLINE,
+                 "What PCC offers", "Ready to start? Call PCC " + PHONE, URL)
+
+    def test_box_says_to_call_pcc(self):
+        box = re.search(r'<section class="start">(.*?)</section>', self.source, re.S).group(1)
+        self.assertEqual(re.findall(r"<h2>(.*?)</h2>", box), ["Ready to start? Call PCC"])
+        self.assertIn('href="tel:+1{}">{}</a>'.format(PHONE.replace("-", ""), PHONE), box)
+        # The link must be in the PDF too, and no other number may be linked or shown.
+        self.assertEqual(set(re.findall(rb"tel:[^)\s]*", self.raw + self.streams)),
+                         {b"tel:+1" + PHONE.replace("-", "").encode()})
+        shown = re.findall(r"(?:\+?1[-. ]*)?\(?\d{3}\)?[-. ]*\d{3}[-. ]*\d{4}", self.pdf["text"])
+        self.assertEqual(shown, [PHONE, PHONE])  # in the box and in the small print
+
+    def test_does_not_say_to_apply_to_pcc_or_call_it_a_step(self):
+        text = re.sub(r"\s+", " ", self.pdf["text"])
+        # The only "apply" allowed is in the scholarship sentences.
+        for words_allowed in ("you can apply for a scholarship of up to $1,500", "Eligibility rules apply."):
+            self.assertIn(words_allowed, text)
+            text = text.replace(words_allowed, "")
+        self.assertIsNone(re.search(r"\bappl(y|ying|ied|ies|ication)|\badmissions?\b", text, re.I))
+        self.assertIsNone(re.search(r"\bfirst step\b|\bstep (1|one)\b", text, re.I))
 
     def test_qr_code_holds_the_web_address(self):
         self.assertEqual(len(self.pdf["qr"]), 6)
@@ -158,8 +186,15 @@ class Flyer(unittest.TestCase):
 
     def test_facts_are_on_both_flyer_and_web_page(self):
         page = words(PAGE)
-        for fact in (
+        # What backs up the flyer's headline.
+        for support in (
                 "Your GED® can open the door to a better job or college.",
+                "Many employers, community colleges and universities accept a GED in place of a "
+                "high school diploma.",
+                "If you left school without a diploma, a GED gives you another way forward."):
+            with self.subTest(support=support):
+                self.assertIn(squash(support), page)
+        for fact in (
                 "Portland Community College can help you get ready for the test, in person or online.",
                 "Build your skills in reading, writing, math, social studies and science.",
                 "Take classes in person or online.",
@@ -167,7 +202,7 @@ class Flyer(unittest.TestCase):
                 "official GED tests may also be available.",
                 "apply for a scholarship of up to $1,500 toward PCC credit classes.",
                 "Eligibility rules apply",
-                "Apply to PCC", "971-722-6255",
+                "Call PCC", PHONE,
                 "GED® is a registered trademark of the American Council on Education."):
             with self.subTest(fact=fact):
                 self.assertIn(squash(fact), self.text)

@@ -70,13 +70,13 @@ A first version of the web page, `index.html`, already has all five parts from t
    - **Goal:** Make a one-page flyer, `flyer.pdf`, with a QR code that opens the web page.
    - **Done means:**
      - [x] Human gate: the user said yes before any tool was installed to make the PDF or QR code.
-     - [ ] `flyer.pdf` is one letter-size page, and all text is readable when printed.
-     - [ ] It has a headline, what PCC offers, the first step, and the web address.
-     - [ ] Scanning the QR code with a phone opens the page.
-     - [ ] Every fact matches the web page, and the colors match `SPEC.md`.
-     - [ ] It says it is a student project and has no PCC logo.
+     - [x] `flyer.pdf` is one letter-size page, and all text is readable when printed.
+     - [x] It has a headline, what PCC offers, the first step, and the web address.
+     - [x] Scanning the QR code with a phone opens the page.
+     - [x] Every fact matches the web page, and the colors match `SPEC.md`.
+     - [x] It says it is a student project and has no PCC logo.
    - **Depends on:** 3
-   - **Status:** waiting for the new wording
+   - **Status:** done
 
 6. **Write three social media posts**
    - **Goal:** Write three posts in `posts.md` that send people to the web page.

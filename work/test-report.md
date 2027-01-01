@@ -1,67 +1,53 @@
 # Test report
 
-- **Task:** 6, Write three social media posts (reopened for the new Instagram opening and image)
+- **Task:** 5, Make the flyer (reopened for "call PCC" and the new headline)
 - **Try:** 1 out of 3
 - **Date:** January 1, 2027
 
-**In short:** Pass. Your new Instagram opening holds up, the image uses the flyer's open door, and all 91 tests passed.
+**In short:** Escalate. I found nothing to fix on the new flyer, and all 91 tests pass. But a person needs to check a printed copy and scan the QR code with a phone. Nobody has done either for this version.
 
 ## Done means
 
 | Done means point | Pass or fail | What I saw |
 |---|---|---|
-| Exactly three posts, each with its own main point | Pass | Facebook: a GED can help, and PCC can help you get ready. Instagram: there may be help with the cost, for people without a diploma. LinkedIn: call PCC to ask how to get started. See "The openings are close" in "Other notes". |
-| Each post has a platform, a date, and the web address | Pass | Tuesday, January 5; Thursday, January 7; Tuesday, January 12, 2027. The weekdays are right. The full address is in each post once. The live page opens and is identical to `index.html`. |
-| Each post fits its platform's length limit | Pass | Facebook 477, Instagram 675, LinkedIn 458 characters. The limits are 2,200 for Instagram and 3,000 for LinkedIn. I have no source from Meta for Facebook's 63,206, but the post is also far under the 2,200 our test uses. |
-| Every fact matches the web page | Pass | See "The new opening" below. The other facts have not changed since I checked them against PCC's pages earlier today. |
-| No student stories, real or made up | Pass | I read all three. There are none. |
-| Human gate: nothing was posted without a yes from the user | Pass, based on records | `posts.md`, `work/status.md`, and the build notes say nothing was posted. All three dates are in the future, and I found no sign of posting in the command log. I can't see any social media account. |
+| Human gate: the user said yes before any tool was installed | Pass, not needed | The build notes say nothing was installed. I saw no sign of an install, but I can't see everything that was done on this computer. |
+| `flyer.pdf` is one letter-size page, and all text is readable when printed | **Could not check** the printed copy | The PDF is 1 page, 8.5 x 11 inches. I looked at a picture of the whole page: nothing is cut off or overlapping, and all the text is easy to read. The smallest text is 12pt, and all text is at least 0.45 inch from the edges. I can't print on paper. |
+| Headline, what PCC offers, the first step, and the web address | Pass | All are there. The headline is exactly "No high school diploma? A GED® can open doors." The first step is the action you chose: "Ready to start? Call PCC", with 971-722-6255 in large type. |
+| Scanning the QR code with a phone opens the page | **Could not check** with a phone | Two QR readers on this Mac both read exactly https://j-p08.github.io/program-marketing/. That page opens and is identical to `index.html`. I can't use a real phone. |
+| Every fact matches the web page, and the colors match `SPEC.md` | Pass | See "Fact check" below. All four `SPEC.md` colors are in the PDF. The door drawing also uses a few extra shades, and the paper is plain white. |
+| Says it is a student project and has no PCC logo | Pass | The bottom note says "Student class project. Not an official Portland Community College flyer." The only pictures are the door drawing and the QR code. |
 
-**Posts 1 and 3:** `git diff` shows no change since the last commit.
+**Is the PDF built from the current `flyer.html`?** Yes. I made a fresh PDF from `flyer.html` outside the project, and pictures of the two were identical.
 
-### The new opening
+**Do the headline's line breaks read well?** Yes. It breaks as "No high school / diploma? A GED® can / open doors." The question runs onto the second line, but it is easy to follow.
 
-"No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you."
+### Fact check
 
-| Claim | Result | Why |
+I opened PCC's pages earlier today. Only the headline has changed since then, so I did not open them again.
+
+| Fact on the flyer | Result | Source |
 |---|---|---|
-| Can open doors to higher paying jobs | **Matches in meaning.** Stronger words than the page, but supported | The web page says a GED can open the door to "a better job", that many employers accept it in place of a diploma, and that "More education often goes with higher pay", with $966 and $770 a week. GED's official website, https://www.ged.com/, says grads "can earn on average $9,000 more a year" and have "gone on to college and better jobs". |
-| Can open doors to more education | Matches | PCC says many community colleges and universities accept it: https://www.pcc.edu/ged/ |
-| PCC can help you | Matches | The page says PCC can help you get ready for the test. |
+| A GED can open doors for people without a high school diploma | Matches in meaning. The web page says a GED "can open the door to a better job or college" and that many employers, community colleges and universities accept it in place of a diploma | `index.html` and https://www.pcc.edu/ged/ |
+| PCC helps you get ready for the test, in person or online | Matches | https://www.pcc.edu/ged/ |
+| Reading, writing, math, social studies and science | Matches | https://www.pcc.edu/ged/ |
+| You may qualify for a class fee waiver | Matches | https://www.pcc.edu/ged/ |
+| Free practice tests and free official GED tests may also be available | Matches. PCC lists these for online classes and says to ask about eligibility | https://www.pcc.edu/ged/online/ |
+| Scholarship of up to $1,500 toward PCC credit classes, limited number, eligibility rules apply | Matches: "up to $1,500 over two terms", up to 16 each academic year | https://www.pcc.edu/ged/pcc-ged-completer-scholarship/ |
+| Phone 971-722-6255, shown twice, and the link that starts a call | Matches | https://www.pcc.edu/ged/ |
+| The code opens a student-made web page | Matches | https://j-p08.github.io/program-marketing/ |
+| GED® is a registered trademark of the American Council on Education | Matches | https://www.pcc.edu/ged/ |
 
-**Does the wording need to change? No.** The word "can" makes it a possibility, not a promise, so keep that word. Two limits to know about:
-
-- The GED website sells the test, so it is not a neutral source. I did not find how it worked out the $9,000, so don't add that number to a post.
-- The page's pay figures compare people with and without a high school diploma. They are not about GED holders. The BLS website refused my request again (error 403), so the figures rest on your check from December 26, 2026.
-
-If you ever want words closer to the page, "a better job" could replace "higher paying jobs". This is optional.
-
-### The image, `design/instagram-post-2.png`
-
-I looked at it at full size and at 390 pixels wide, about the width of a phone.
-
-| Check | Result |
-|---|---|
-| Same drawing as the flyer | Yes, by eye: the open door, mountain, sun, path, and floor light, with the same shades |
-| Size | 1080 x 1350 |
-| Headline | "No high school diploma? A GED® can open doors." It fits the caption. |
-| Web address | "j-p08.github.io/program-marketing" is right, and it opens the page |
-| Student note | "Student class project. Not an official PCC post." |
-| Colors | Turquoise `#008EAA`, navy `#003865`, and white `#FAFAFA` from `SPEC.md`. The other shades come from the flyer's drawing. |
-| Contrast | All the words are white on navy, 11.47 to 1. Normal text needs 4.5. |
-| Readable at phone width | Yes, including both small lines. They were too small in the December 30 draft. |
-| Cut off or overlapping | Nothing |
-| PCC logo | None |
-
-`design/design-philosophy.md` and the image note in `posts.md` both describe this image correctly.
+The flyer says to call PCC, while step 1 on the web page is "Apply to PCC". That is your decision, so I did not count it as a mismatch. The flyer never calls phoning a "first step".
 
 ### "Never" rules
 
-I found no invented facts, PCC logo, personal details, passwords, or API keys in `posts.md` or the image. The only phone number is PCC's public one.
+I found no invented facts, PCC logo, personal details, passwords, or API keys in `flyer.html` or `flyer.pdf`.
 
 ## Tests I ran
 
-All 89 tests passed before I changed anything. With my two new tests, **all 91 passed.**
+Before I changed any tests, 89 of 91 passed. The two failures were the ones the Builder reported. Both happened only because they expected the old headline.
+
+After my changes, **all 91 tests passed.**
 
 | Test | New or old | Result |
 |---|---|---|
@@ -69,21 +55,22 @@ All 89 tests passed before I changed anything. With my two new tests, **all 91 p
 | `tests/test_task2_page.py` (19 tests) | Old | All passed |
 | `tests/test_task3_online.py` (4 tests) | Old | All passed |
 | `tests/test_task4_readers.py` (7 tests) | Old | All passed |
-| `tests/test_task5_flyer.py` (15 tests) | Old. Its changes from earlier today are not committed yet | All passed |
-| `tests/test_task6_posts.py` (18 tests, for this task) | 15 old, 1 updated, 2 new | All passed |
+| `tests/test_task5_flyer.py` (15 tests, for this task) | 11 old, 2 updated, 2 added earlier today | All passed |
+| `tests/test_task6_posts.py` (18 tests) | Old | All passed |
 | `tests/test_task7_script.py` (15 tests) | Old | All passed |
 
-### Test changes, all in `tests/test_task6_posts.py`
+### Test changes, all in `tests/test_task5_flyer.py`
 
-Nothing was loosened.
+None of these are committed yet, so today's earlier changes are listed too. Nothing else was loosened.
 
 | Test | Change | Reason |
 |---|---|---|
-| `test_instagram_opening_is_the_one_the_user_chose` | New. The opening must be your exact words, including "can" | Checks the user's decision. I tried "will" in a copy, and the test caught it |
-| `test_instagram_image_is_there_and_the_right_size` | New. The image must exist, be 1080 x 1350, and hold no username or folder path | The image is now part of the post |
-| `test_facts_are_on_the_web_page` | Added "higher paying jobs" and "access to more education", each matched to its support on the web page | The opening has new claims |
+| `test_headline_offer_first_step_and_address` | **Now:** the main headline must be exactly the new one, and it must come first on the page. **Earlier today:** expects "Ready to start? Call PCC" and the number instead of "First step: Apply to PCC" | The user's new headline, and the choice to call |
+| `test_facts_are_on_both_flyer_and_web_page` | **Now:** the new headline is not on the web page word for word, so the test checks that three sentences backing it up are on the page. One is the old headline. **Earlier today:** expects "Call PCC" instead of "Apply to PCC" | Same decisions |
+| `test_box_says_to_call_pcc` | Added earlier today. Checks the box's heading, the exact number and its call link, and allows no other phone number | The choice to call |
+| `test_does_not_say_to_apply_to_pcc_or_call_it_a_step` | Added earlier today. "Apply" is allowed only in the scholarship sentences, and "first step" and "step 1" are not allowed | The choice to call |
 
-I also updated the notes at the top of the file.
+I also updated the notes at the top of the file. I tried the headline test on a copy that said "will open doors" instead of "can open doors", and it caught the change.
 
 ## What to fix
 
@@ -91,19 +78,22 @@ Nothing.
 
 ## Needs a person
 
-Nothing to check. The task still needs the user's approval before it is marked done and committed. Posting needs a separate yes.
+Please use the new `flyer.pdf`, with the headline "No high school diploma? A GED® can open doors."
+
+1. **Print it.** Print one copy at 100% ("Actual size"). Check that nothing is cut off and that you can read all the text, including the small note at the bottom.
+2. **Scan it.** Point your phone camera at the QR code on the printed copy. It should open https://j-p08.github.io/program-marketing/.
+
+Then tell the team lead what you saw for each one.
 
 ## Other notes
 
 These did not affect the verdict.
 
-- **The openings are close.** Facebook starts "A GED® can open the door to a better job or college", and Instagram now says nearly the same thing. The rest of the Instagram post is still about cost, but people may have to tap "more" to see it, and the image does not mention cost. This comes from the wording you chose, so it is up to you.
-- **Small note to update.** `posts.md` says the Tester has not checked the new image. That is now out of date.
-- **The old image is still online.** The public GitHub project shows the December 30 draft until the next upload.
-- **Mixed messages.** The posts say to call, but the web page and video script still say to apply first.
-- **Before posting.** PCC lists no intake session after December 9, 2026, so callers may have to wait. Check PCC's GED page again that day.
-- **The name GED®.** PCC's website says it "may not be used without permission". This is still open question 5 in `work/status.md`.
+- **"Details were checked in December 2026."** This is still true, and the details still match today. Changing the date is optional, but decide before you print.
+- **Mixed messages.** The flyer says to call, but the web page it opens says step 1 is to apply. The video script also still says to apply.
+- **Callers in January.** PCC is closed through January 3, 2027, and the last intake session it lists was December 9, 2026. I did not call the number or find its hours.
+- **The name GED®.** PCC's website says it "may not be used without permission". This is still open question 5 in `work/status.md`. Ask your teacher before handing out many copies.
 
 ## Verdict
 
-Pass. Every Done means point is met, the new opening is supported by the web page and GED's official website, the image is right, and all 91 tests pass. That nothing was posted rests on the project's records.
+Escalate. Everything I could check is right, and all 91 tests pass. The printed copy and the phone scan of this version need a person.

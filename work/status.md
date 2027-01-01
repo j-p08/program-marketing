@@ -2,13 +2,13 @@
 
 - **Current task:** Task 5, Make the flyer (reopened to say "call PCC" and to change the headline)
 - **Tries used:** 0 out of 3
-- **Last verdict:** None yet for the new flyer headline. Task 6 passed on January 1, 2027, and the user approved it the same day
-- **Next owner:** The Builder
+- **Last verdict:** Escalate (Task 5, January 1, 2027), only for the print check and phone scan. The user did both, said they work, and approved the flyer the same day
+- **Next owner:** The user, to say when to start Task 7 (Write the video script). The loop is stopped
 - **User's decision for the Instagram image (January 1, 2027):** use the flyer's graphic, the open door with the mountain and sun, in place of the rows of doors
 - **User's decision for the flyer (January 1, 2027):** change the big headline at the top to match the new Instagram message: "No high school diploma? A GED® can open doors." This starts after Task 6 is checked
 - **User's decision for the Instagram post (January 1, 2027):** the new opening is "No high school diploma? A GED® can open the doors of opportunity to higher paying jobs and access to more education. PCC can help you." The draft image should get a matching headline
 - **User's decision (January 1, 2027):** the flyer and the social media posts should tell people to call PCC at 971-722-6255 instead of applying. The posts change first (Task 6), then the flyer (Task 5)
-- **User's decision for Task 5 (December 30, 2026), now out of date:** their December 27, 2026 phone scan and print check counted for the old flyer. The new flyer needs both checks again
+- **User's decision for Task 5 (December 30, 2026), now out of date:** their December 27, 2026 phone scan and print check counted for the old flyer. The user did both checks again on the new flyer on January 1, 2027
 - **User's decision for Task 4 (December 28, 2026):** the three readers' answers from December 27, 2026 count for this round. The page has not changed since they read it
 - **Plan for this run:** the user asked to run the loop on the current task with the Builder and Tester, and stop at the first human gate
 
@@ -84,6 +84,9 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 6, try 1, Builder: remade the Instagram image with the flyer's open door on turquoise and the words on navy, and updated the design notes. All 89 tests pass. Ready for testing
 - January 1, 2027, Task 6, try 1, Tester: passed. The new opening is supported as long as it keeps the word "can", the image is right, and all 91 tests pass. Waiting for the user's approval
 - January 1, 2027, Task 6, team lead: the user approved the Instagram caption and image, so the task is marked done and committed. Nothing was posted or uploaded. The flyer headline (Task 5) is next
+- January 1, 2027, Task 5, try 1, Builder: changed the flyer headline to "No high school diploma? A GED® can open doors." and rebuilt flyer.pdf. Two older tests fail because they expect the old headline. Marked the task ready for testing
+- January 1, 2027, Task 5, try 1, Tester: escalated. Nothing wrong was found on the flyer, and all 91 tests pass after the flyer tests were updated for the new headline. The phone scan and the printed copy need a person
+- January 1, 2027, Task 5, team lead: the user said the printed copy and the phone scan both work, and approved the flyer, so the task is marked done and committed. Not uploaded. Task 7 is next and has not started
 
 ## Notes
 
@@ -123,7 +126,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved Task 6. Once the flyer (Task 5) has its new headline and is tested, the user will need to print one copy, scan its QR code, and approve it.
+Nothing right now. On January 1, 2027, the user approved Task 5 and Task 6.
 
 ## Open questions
 
