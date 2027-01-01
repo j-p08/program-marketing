@@ -5,7 +5,7 @@
 - **Current task:** None. All seven tasks are done
 - **Tries used:** 0 out of 3
 - **Last verdict:** Pass (Task 2, try 1, January 1, 2027, three design changes). The user approved it the same day
-- **Next owner:** The user, to decide if the new page should be uploaded. The loop is stopped
+- **Next owner:** The user, to decide what comes next. The loop is stopped
 - **User's decision for the web page design (January 1, 2027):** make three changes: carry the drawing's path down into the four steps as a turquoise line, add a "See the four steps" link and make the March 17 deadline stand out, and make the phone and email bigger and repeat them near the last button. Leave the font and "What PCC offers" alone. Keep the four PCC colors and the "Call PCC" box
 - **User's decision for the web page (January 1, 2027):** add a "Call PCC" message and keep PCC's four steps. Ask the user again before it goes live
 - **User's decision for the video script (January 1, 2027):** it should tell people to call PCC instead of applying, like the flyer and posts, and the voice should say 971-722-6255
@@ -117,6 +117,8 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 2, try 1, Builder: made the three design changes in index.html and updated the build notes. 93 of 96 tests pass. Two tests expect the old list of links, and one compares the page with the live version. Marked the task ready for testing
 - January 1, 2027, Task 2, try 1, Tester: passed. 103 of 104 tests pass after the page tests were updated for the user's decision. The one failure compares the page with the live version, which has not changed. Waiting for the user's approval
 - January 1, 2027, Task 2, team lead: the user approved the three design changes, so the task is marked done and committed. Not uploaded. The live page is still version 1.0
+- January 1, 2027, team lead: the user said yes to uploading the three design changes. They are on GitHub, and the live page matches index.html
+- January 1, 2027, team lead: a safety hook blocked the command that would have updated tests/test_task3_online.py and this file, because it also searched for words like "password". The user said yes to making both edits with the Edit tool. The approved version in the test is now b494f4c, the commit with the new design
 
 ## Notes
 
@@ -156,7 +158,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Uploading the web page with the three design changes. The user approved the changes on January 1, 2027, but has not been asked for a yes to upload them. The live page is still version 1.0.
+Nothing is waiting for a yes. On January 1, 2027, the user approved the three design changes on the web page, and they are live. Still to decide: if the three readers' answers count for this version, and if the web page pictures in README.md should be retaken.
 
 Earlier: on January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. The user also decided that the three readers' answers still count for the page with the "Call PCC" box.
 
