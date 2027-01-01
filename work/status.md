@@ -107,6 +107,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, team lead: version 1.0 was uploaded and the live page matches it. All 96 tests pass. At the user's request, rewrote README.md to cover the product and how the agent team built it, and added two screenshots in design/screenshots/. The README is not uploaded yet
 - January 1, 2027, team lead: at the user's request, moved the two screenshots to docs/images/ and updated the README links. Not uploaded yet
 - January 1, 2027, team lead: the user said yes to uploading the README and screenshots. They are on GitHub, and the pictures and the diagram show correctly there
+- January 1, 2027, Task 4, team lead: the user decided that the three readers' answers still count, although they saw the page before the "Call PCC" box was added. Task 4 stays done
 
 ## Notes
 
@@ -146,7 +147,7 @@ The Builder and Tester now use the fact-check skill in .claude/skills/fact-check
 
 ## Waiting for my approval
 
-Nothing right now. On January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. Still open: do the three readers' answers count for the page with the "Call PCC" box?
+Nothing right now. On January 1, 2027, the user approved version 1.0, including its upload to GitHub. The social media posts still need a separate yes before anything is posted. The user also decided that the three readers' answers still count for the page with the "Call PCC" box.
 
 ## Open questions
 
