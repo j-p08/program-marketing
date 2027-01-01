@@ -190,7 +190,12 @@ class VideoScript(unittest.TestCase):
         for folder, subfolders, names in os.walk(PROJECT):
             subfolders[:] = [s for s in subfolders if s != ".git"]
             for name in names:
-                self.assertFalse(name.lower().endswith(media), name)
+                # The user allowed this one file on January 1, 2027. It is a tour
+                # of the project in the README, not the campaign video.
+                path = os.path.relpath(os.path.join(folder, name), PROJECT)
+                if path == os.path.join("docs", "video", "project-video.mp4"):
+                    continue
+                self.assertFalse(name.lower().endswith(media), path)
 
 
 if __name__ == "__main__":

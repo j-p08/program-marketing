@@ -40,6 +40,8 @@ node_modules/
 *.mov
 *.avi
 *.mkv
+# The one video allowed: the project tour in the README
+!docs/video/project-video.mp4
 *.zip
 *.dmg
 *.psd

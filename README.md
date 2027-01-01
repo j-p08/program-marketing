@@ -8,6 +8,12 @@ A small marketing campaign that helps adults 18 to 40 without a high school dipl
 
 # Part 1: The product
 
+## Video tour
+
+Click the picture to open the video. It is 40 seconds long, with subtitles and no sound.
+
+<a href="docs/video/project-video.mp4"><img src="docs/images/video-cover.png" width="640" alt="Play the video tour of the project"></a>
+
 ## Screenshots
 
 **The web page on a computer**
