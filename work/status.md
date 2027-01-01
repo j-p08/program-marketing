@@ -104,6 +104,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 2, try 1, Builder: saved the notes and marked the task ready for testing. 90 of 92 tests pass. One test expects one less phone link, and one compares the page with the live version, which has not changed
 - January 1, 2027, Task 2, try 1, Tester: passed. 95 of 96 tests pass. The one failure compares the page with the live version and should pass after an upload. Waiting for the user's approval
 - January 1, 2027, version 1.0, team lead: the user approved version 1.0 and asked to commit, tag and upload it. Marked Task 2 done and set the approved version in tests/test_task3_online.py to the tag v1.0. Nothing was posted on social media
+- January 1, 2027, team lead: version 1.0 was uploaded and the live page matches it. All 96 tests pass. At the user's request, rewrote README.md to cover the product and how the agent team built it, and added two screenshots in design/screenshots/. The README is not uploaded yet
 
 ## Notes
 
