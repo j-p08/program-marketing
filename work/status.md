@@ -110,6 +110,7 @@ Format: `- Date, Task number, try number, agent: what happened`
 - January 1, 2027, Task 4, team lead: the user decided that the three readers' answers still count, although they saw the page before the "Call PCC" box was added. Task 4 stays done
 - January 1, 2027, team lead: joined the user's three screen recordings into docs/video/project-video.mp4, with the user's subtitles. The user approved the video, so it was added to README.md with a picture that links to it. Not uploaded yet
 - January 1, 2027, team lead: the user allowed this one video in .gitignore and in test_only_a_script (tests/test_task7_script.py). It is a tour of the project, not the campaign video, which has not been filmed. All other video files are still blocked
+- January 1, 2027, team lead: the user said yes to uploading the video and the README to GitHub, with the message "Day 12 done."
 
 ## Notes
 
